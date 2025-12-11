@@ -1,0 +1,28 @@
+1.5. Summary of Analytical Part
+
+
+The analytical work is done. What did we learn?
+
+Problem domain is clear. Typing skills matter. Existing tools have gaps. Personalisation lacking. AI potential untapped. Market opportunity exists for an enhanced typing test platform.
+
+Existing solutions analysed. TypeRacer for competition. Monkeytype for minimalism. 10FastFingers for simplicity. Keybr for learning. Each has strengths. None combines everything desired. Competition motivates some users. Clean interfaces help focus. Customisation increases engagement. AI-generated content offers novelty.
+
+Technology stack selected. Next.js for frontend - React's power with structure added. Firebase for backend - authentication, database, functions, hosting unified. Gemini API for content generation - cost-effective, ecosystem-aligned. TypeScript throughout - type safety worth the setup time.
+
+Decisions weren't random. Each choice backed by reasoning. Trade-offs acknowledged. Vendor lock-in accepted for development speed. NoSQL limitations understood. Framework opinions embraced for reduced decision fatigue.
+
+Requirements specified. Eight functional requirements covering core features. Six non-functional requirements defining quality targets. Five security requirements ensuring data protection. GDPR compliance mandatory for European deployment.
+
+Key findings summarised:
+- Typing practice platforms exist but leave room for differentiation
+- AI-generated content is the main innovation opportunity
+- Modern web technologies enable sophisticated single-developer projects
+- Firebase ecosystem reduces complexity significantly
+- Security and privacy must be designed in from the start
+
+Analytical foundation solid. Development can proceed with confidence. Next chapters cover the technical specification and implementation details.
+
+One observation from the analysis: simpler is often better. Many typing tools fail by adding too much. ZenType aims for focused functionality. Do a few things well. Not everything poorly.
+
+
+

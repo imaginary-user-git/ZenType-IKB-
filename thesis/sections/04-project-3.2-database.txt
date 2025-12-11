@@ -1,0 +1,188 @@
+3.2. Database Design
+
+
+Choosing a database for ZenType wasn't obvious. Traditional SQL databases are everywhere. They're battle-tested. But they come with overhead. Schema migrations. Server management. Scaling headaches. I wanted something different.
+
+Firebase Firestore is a NoSQL document database. No tables. No rigid schemas. Just collections of documents, like JSON files in folders. It sounds chaotic, but for a typing test application? It works beautifully.
+
+Why NoSQL? Typing test data isn't relational in the complex way that, say, accounting data is. A user has a profile. That profile has settings. The user takes tests and gets results. These relationships are straightforward. NoSQL handles them elegantly without the overhead of joins and foreign keys.
+
+Firestore also scales automatically. During thesis development, I'm the only user. In production, there might be thousands. Firestore doesn't care. It's designed to handle either. That's the serverless philosophy in action.
+
+
+3.2.1. Collection Structure
+
+After several iterations, ZenType's database settled into eleven collections. Some existed from day one. Others emerged as features grew.
+
+The profiles collection is the heart of user data. Every authenticated user gets one document here, keyed by their Firebase UID. It stores displayName, email, theme preferences, font preferences, and aggregated statistics. The stats object holds rank, testsCompleted, avgWpm, and avgAcc. When someone finishes a test, these stats get recalculated.
+
+Test content lives in the test_contents collection. This is where all 528 pre-made tests reside. Each document has text, difficulty, category, source, wordCount, and timeLimit. Categories include technology, customer_support, business_finance, and health_medical. Three difficulty levels per category. Four time durations. The math works out to 48 tests per category.
+
+The aiGeneratedTests collection mirrors test_contents but for AI-created tests. It adds userId (who created it), prompt (what they asked for), and generatedByAi flag. These tests can be reused but stay connected to their creator.
+
+Test results flow into the testResults collection. Every completed test creates a document here. Fields capture wpm, accuracy, timeSpent, mistakes, testText, and userInput. The testType field distinguishes between practice, ai, and custom tests. This collection grows constantly. It's the raw data behind all statistics and history views.
+
+Leaderboards split across three collections. leaderboard_all_time holds best-ever scores. leaderboard_weekly resets each week. leaderboard_daily resets each day. Splitting them makes queries fast. Daily leaderboard doesn't need to scan millions of historical records.
+
+Administrative features added three more collections. subscriptions tracks who has premium access and their AI test usage limits. adminAuditLog records every admin action for GDPR compliance. adminUsers stores preferences for administrators. These collections came during Phase 5 of development when the admin panel was built.
+
+The generate_ai_test_limiter collection handles rate limiting. Each user document tracks requestCount, lastRequest, and resetTime. When someone hits the daily limit, this is how the system knows.
+
+
+3.2.2. Data Schema Specification
+
+TypeScript interfaces define every document structure. This isn't just documentation. The codebase uses these interfaces for type checking. If code tries to access a field that doesn't exist, TypeScript catches it at compile time.
+
+The UserProfile interface shows the profile structure:
+
+- uid: string (matches the document ID)
+- email: string or null
+- username: string (display name)
+- photoURL: string, optional
+- createdAt: ISO timestamp string
+- bio: string, optional
+- preferredThemeId: string, defaults to 'neon-wave'
+- preferredFontId: string, defaults to 'fira-code'
+- settings: object with keyboardSounds, visualFeedback, autoSaveAiTests booleans
+- stats: object with rank, testsCompleted, avgWpm, avgAcc
+
+The PreMadeTest interface covers typing content:
+
+- id: string (document ID)
+- text: string (the actual content to type)
+- difficulty: 'Easy', 'Medium', or 'Hard'
+- category: string (technology, customer_support, etc.)
+- source: string (attribution)
+- wordCount: number (50, 100, 200, or 500)
+- timeLimit: number (seconds, calculated from word count)
+- createdAt: ISO timestamp string
+
+The TestResult interface captures performance:
+
+- id: string (document ID)
+- userId: string (links to profiles collection)
+- testId: string, optional (links to source test)
+- testType: 'practice', 'ai', or 'custom'
+- wpm: number (words per minute achieved)
+- accuracy: number (percentage, 0-100)
+- timeSpent: number (seconds)
+- mistakes: number (error count)
+- testText: string (the text that was typed)
+- userInput: string (what the user actually entered)
+- completedAt: ISO timestamp string
+
+The Subscription interface supports premium features:
+
+- userId: string (matches document ID)
+- tier: 'free' or 'premium'
+- status: 'active', 'cancelled', 'expired', or 'trial'
+- aiTestsUsedToday: number (resets daily)
+- aiTestDailyLimit: number (5 for free, -1 for unlimited)
+- aiTestResetDate: ISO string (midnight UTC reset)
+- stripeCustomerId: string, optional
+- stripeSubscriptionId: string, optional
+- startDate, endDate, cancelledAt: ISO strings
+- createdAt, updatedAt: ISO timestamps
+
+The AdminAuditLogEntry interface enforces GDPR compliance:
+
+- id: string (auto-generated)
+- timestamp: ISO string
+- adminUserId: string (who did it)
+- adminEmail: string (human-readable)
+- adminRole: 'admin' or 'superAdmin'
+- action: enum of action types like 'user_updated', 'subscription_cancelled'
+- targetUserId, targetUserEmail: optional strings
+- changes: array of {field, oldValue, newValue} objects
+- metadata: optional object with ipAddress, userAgent, reason
+- success: boolean
+- error: string, optional
+
+These interfaces live in /lib/types/database.ts. Every API route and component imports them. The result? Consistency across the codebase. If the schema changes, TypeScript shows every place that needs updating.
+
+
+3.2.3. Security Rules Design
+
+Firestore Security Rules act as the final gatekeeper. Even if application code has bugs, these rules protect data. They run on Firebase's servers before any read or write completes.
+
+The production rules follow a tiered access model. I'll walk through each tier.
+
+Tier One: Admin-Only Collections. The adminAuditLog and adminUsers collections block all client access entirely. The rule is simple: allow read, write: if false. No exceptions. These collections store sensitive operational data. Admin actions, user management history, GDPR audit trails. Only Cloud Functions running with the Firebase Admin SDK can touch them. The generate_ai_test_limiter collection follows the same pattern. Rate limiting logic runs server-side. Users shouldn't be able to reset their own limits.
+
+Tier Two: Restricted Write Collections. Subscriptions fall here. Users can read their own subscription status. They need to know if they're premium or free, how many AI tests they've used today. But writing? Blocked. The rule is: allow read: if request.auth != null && request.auth.uid == userId; allow write: if false. If users could write to their own subscription, they'd just upgrade themselves. Subscription changes happen through admin actions or Stripe webhooks. Both use server-side code.
+
+Tier Three: User-Owned Data. Profiles, testResults, and aiGeneratedTests live here. Users can read and write their own documents. The profile rule checks that the authenticated user's UID matches the document ID. The testResults rule checks that the userId field in the document matches the authenticated UID. Same for aiGeneratedTests. This prevents one user from reading another's test history or modifying someone else's profile.
+
+Tier Four: Public Read Collections. test_contents and all three leaderboard collections allow public reads. Anyone can browse practice tests without logging in. Leaderboards are public by design. But writing is blocked. Only server-side scripts can add new tests or update leaderboard positions.
+
+The fallback rule catches everything else: match /{document=**} { allow read, write: if false; }. Any collection not explicitly defined gets denied. This prevents accidents. If I forget to add rules for a new collection, it's locked down by default. Better to fail closed than fail open.
+
+During development, I used a temporary wildcard rule that allowed everything. That's gone now. The firestore.rules file in version control contains only production rules. Every deployment updates them automatically through Firebase CLI.
+
+
+3.2.4. Composite Index Design
+
+Firestore creates single-field indexes automatically. Query on userId? Index exists. Query on createdAt? Also exists. But combine them? That needs a composite index.
+
+The firestore.indexes.json file defines five composite indexes that the application requires.
+
+First index: testResults collection, userId ascending plus createdAt descending. This powers the history page. "Show me this user's tests, newest first." Without this index, the query would fail.
+
+Second index: testResults collection, userId ascending plus completedAt descending. Similar purpose but using a different timestamp field. Some queries use createdAt, others use completedAt. Both need indexes.
+
+Third index: leaderboard_daily collection, date ascending plus bestWpm descending. The daily leaderboard needs to filter by date then sort by score. "Show me today's top scores, highest first."
+
+Fourth index: leaderboard_weekly collection, weekStart ascending plus bestWpm descending. Same logic for weekly leaderboards. Filter by week, sort by WPM.
+
+Fifth index: aiGeneratedTests collection, userId ascending plus createdAt descending. Users can browse their AI-generated tests. "Show me my AI tests, newest first."
+
+Index creation isn't instant. When a new composite index is needed, Firebase takes 5-10 minutes to build it. The first deployment had a frustrating gotcha here. The application crashed because indexes weren't ready. Now I know to check the Firebase Console for index build status before testing new queries.
+
+The indexes file stays in version control. Running firebase deploy --only firestore:indexes updates them. If queries need new indexes, the deployment handles it automatically.
+
+
+3.2.5. Data Relationships and Flow
+
+Collections connect through references, not foreign keys. The userId field in testResults points to a document in profiles. But Firestore doesn't enforce this relationship. The application code does.
+
+When a user completes a test, several operations happen in sequence.
+
+First, a new document gets created in testResults. It captures wpm, accuracy, timeSpent, mistakes, the original text, and the user's input. The testType field distinguishes between practice, ai, and custom tests.
+
+Second, the user's profile gets updated. The testsCompleted counter increments. avgWpm and avgAcc get recalculated from all historical results. The rank field might change if the user crossed a threshold.
+
+Third, leaderboard collections might update. If the new score is a personal best, it updates leaderboard_all_time. Daily and weekly boards update regardless. The Cloud Function handling this checks existing records and updates only when necessary.
+
+Firestore supports batch writes for atomicity. Multiple documents update together or not at all. No partial updates that leave data inconsistent. When updating profile stats and leaderboard entries, I use batched writes. If any operation fails, they all roll back.
+
+The data flow creates natural read patterns. "Get all tests for user X" queries testResults with a where clause on userId. "Get user's best score" queries testResults filtered by userId and ordered by wpm descending, limited to one result. The composite indexes make these queries efficient.
+
+
+3.2.6. Data Recovery and Backup
+
+Pre-made test data can be regenerated from scratch. The generate-premade-tests.js script recreates all 528 tests deterministically. Categories, difficulties, word counts, time limits. Run the script, get identical content. This was intentional. Test content shouldn't be precious.
+
+User data is different. Test results and profiles represent actual user activity. That data can't be regenerated. Firestore backups happen automatically as part of Firebase's infrastructure. Point-in-time recovery protects against accidental deletion.
+
+The recreate-firestore-collections.js script handles collection structure recreation. It doesn't restore user data but ensures the right collections exist with proper configuration and sample documents. Useful for setting up development environments.
+
+Schema documentation serves as the ultimate reference. The FIRESTORE_SCHEMA.md file in the docs folder shows exactly what each collection should contain. TypeScript interfaces in /lib/types/database.ts provide machine-readable verification. If something goes wrong, these sources define what "correct" looks like.
+
+
+3.2.7. Lessons Learned
+
+Building the database taught me several things worth documenting.
+
+First lesson: collection naming matters more than you'd think. Early in development, I called the test library "preMadeTests". Later, the API used "test_contents". The mismatch caused confusion and bugs. Now there's one source of truth: the FIRESTORE_SCHEMA.md file. All code references it.
+
+Second lesson: security rules need testing. The Firebase Console has a "Rules Playground" feature. You can simulate reads and writes from different authentication states. I found multiple bugs this way before they reached production. A rule that looks correct in the file might behave unexpectedly.
+
+Third lesson: indexes aren't optional. Forgetting a composite index doesn't cause a graceful fallback. The query simply fails. Hard. During early testing, several features broke because I hadn't defined the required indexes. Now I add index definitions before writing the queries that need them.
+
+Fourth lesson: batch writes prevent data corruption. Early versions updated profiles and leaderboards in separate calls. Sometimes the profile updated but the leaderboard didn't. Users saw inconsistent data. Switching to batch writes eliminated the problem.
+
+The database design evolved through iteration. The version documented here reflects months of refinement. Earlier versions had fewer collections, simpler schemas, and security holes. Each deployment taught me something new.
+
+
+
+

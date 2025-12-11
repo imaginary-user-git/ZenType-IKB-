@@ -1,0 +1,42 @@
+4.8. Testing and Quality Assurance
+
+I'll be honest - I didn't write a massive automated test suite. The project timeline didn't allow for comprehensive unit test coverage of every component. But that doesn't mean quality took a backseat. I relied heavily on manual testing with Playwright MCP browser automation, which gave me something unit tests can't: real browser verification of actual user flows.
+
+
+4.8.1. Testing Strategy
+
+My approach was practical rather than textbook. Instead of striving for 80% code coverage with unit tests, I focused on testing the things that would actually break the user experience. That meant browser-based verification of core flows: login, test taking, result saving, theme switching, AI generation.
+
+Playwright MCP became my main testing tool. It's a Model Context Protocol wrapper around Playwright that lets me automate browser actions and capture snapshots. Every time I made a significant change, I ran through the verification flow: load home page, click "Begin Your Practice," select a test, start typing, verify stats update, finish test, confirm results saved. That sequence caught more bugs than unit tests would have.
+
+For API endpoints, I tested manually using curl and the browser's developer tools. Each endpoint got a basic verification: correct response shape, proper error codes for invalid input, authentication working as expected. The admin endpoints got extra attention since unauthorized access there would be a security issue.
+
+Firebase emulators helped test database operations locally. I could verify that Firestore queries returned the right documents without hitting production data. This was especially useful for testing the delete-user-data extension configuration - I didn't want to discover bugs by accidentally deleting real user accounts.
+
+
+4.8.2. Test Results Summary
+
+The most thorough verification happened on October 28, 2025, after removing the virtual keyboard feature. I ran 12 distinct browser tests and all passed. The test sequence covered home page load, navigation to test page, practice test selection, test interface launch, theme switching during active test, font switching during active test, and screenshot verification of the final state.
+
+A separate production test on November 3, 2025 revealed an issue I wouldn't have caught otherwise. The frontend was running outdated code while the backend had the latest changes. The virtual keyboard I'd supposedly removed was still visible in production. This kind of deployment synchronization problem doesn't show up in unit tests - you need actual browser verification against the live environment.
+
+AI generation testing focused on the happy path and error cases. Generate a test with topic "technology," verify text appears, start typing. Generate with an invalid difficulty value, verify the error message is helpful. Push the rate limiter by generating 6 tests in quick succession (5 is the free tier limit), verify the 6th request fails with a clear rate-limit message.
+
+GDPR features got their own verification pass. Account deletion: create test account, populate with data, delete account, verify Firestore is empty. Data export: log in, request export, verify the downloaded JSON includes test results and consent records. Cookie consent: clear localStorage, reload page, verify banner appears, accept cookies, reload, verify banner doesn't reappear.
+
+
+4.8.3. Known Limitations
+
+The test coverage has gaps. Complex components like the typing engine don't have automated tests verifying every edge case - what happens if the user pastes text instead of typing, what if they type faster than the timer updates, what if they have a flaky internet connection mid-test. These scenarios got manual testing but not repeatable automated verification.
+
+The deployment synchronization issue from the production test taught me something important. Testing locally isn't enough. The same code can behave differently after Firebase App Hosting builds it. I've since added a deployment checklist that includes verifying the live site after every deploy, but that's still a manual step.
+
+
+4.8.4. Lessons Learned
+
+Playwright MCP turned out to be more valuable than I expected. The ability to script browser interactions and get accessibility snapshots caught UI bugs that would have slipped through pure API testing. When the theme selector stopped working after a React upgrade, the Playwright test failed immediately because the expected dropdown items weren't appearing.
+
+One thing I'd do differently: invest time upfront in a proper staging environment. Testing directly in production, even with test accounts, adds risk. A staging environment with the same Firebase configuration but separate data would let me run destructive tests (like account deletion) without worrying about hitting real infrastructure.
+
+
+

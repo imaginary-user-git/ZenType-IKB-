@@ -1,0 +1,79 @@
+4.2. Core Feature Implementation
+
+
+The typing test page is where users spend most of their time. Everything else - authentication, history, settings - exists to support that core experience. Getting it right meant obsessing over milliseconds of delay and pixel-perfect character matching. Here's how the main features actually work under the hood.
+
+
+4.2.1. Typing Engine Implementation
+
+The typing engine lives primarily in app/test/page.tsx. At over 2000 lines, it's the largest file in the project. Probably too large, honestly. But splitting it created more problems than it solved - state management became messy when components couldn't see each other's data.
+
+State management uses React's useState and useRef hooks extensively. Core state includes the text to type, current user input, cursor position, error count, and timer status. Each keystroke triggers state updates that propagate through the component.
+
+Character comparison happens on every input change. The userInput state gets compared character by character against textToType. When a mismatch occurs, the errors counter increments and a sound plays through the useKeyboardSound hook. Correct characters get highlighted in one color, errors in another. The cursor visually advances through the text.
+
+The timer uses setInterval with a ref to store the interval ID. Status transitions matter - waiting means the timer hasn't started, running means the countdown is active, finished means time's up or the user completed the text. The useEffect cleanup function clears the interval to prevent memory leaks when the component unmounts.
+
+Real-time WPM calculation updates continuously during the test. Standard formula: characters typed divided by five, divided by minutes elapsed. Net WPM subtracts errors from raw WPM. Both values display live so users see their performance as they type.
+
+Focus management required careful handling. An invisible input field captures keystrokes. The inputRef stays focused throughout the test. If the user clicks outside, the component refocuses the input. This workaround solved issues with keyboard events not registering when focus wandered.
+
+The results view appears after test completion. Final WPM, accuracy percentage, and error count display prominently. A button offers to restart with the same text or generate new content. Results get saved to Firestore through an API call that runs in the background.
+
+
+4.2.2. Test Content Management
+
+Three modes provide test content: practice mode with pre-made tests, AI mode with generated content, and simple mode with custom text.
+
+Practice mode fetches pre-made tests from the /api/v1/tests endpoint. Pagination loads 20 tests at a time with a "load more" button. Filters for difficulty and time limit narrow results. The tests come from Firestore's premadeTests collection, created through admin scripts rather than manual entry.
+
+AI mode calls the Gemini API through a Cloud Function. Users specify a topic and difficulty level. The generate request goes to /api/v1/generate, which wraps the Firebase callable function. Rate limiting checks happen server-side before the Gemini call. Generated content returns with a test ID for tracking.
+
+The AI generation flow has multiple failure points. Network errors, API rate limits, content filtering, invalid JSON responses - each needs handling. The isGenerating state shows a loading spinner while the request processes. Error messages appear if generation fails, with suggestions to try again or switch to practice mode.
+
+Simple mode lets users paste their own text. A textarea accepts input with a character limit. Basic validation checks for minimum length. When submitted, the text becomes the test content without any API calls. Useful for users who want to practice specific passages.
+
+Tab switching between modes preserves state where possible. If a user generates an AI test, switches to practice mode, then returns to AI mode, the generated test reappears rather than requiring regeneration. This required careful state management to avoid losing user-generated content.
+
+
+4.2.3. User Authentication Implementation
+
+Authentication wraps the entire application through AuthProvider in context/AuthProvider.tsx. Every page can access user state through the useAuth hook without prop drilling.
+
+Firebase Authentication handles the actual auth flows. Email/password registration, Google OAuth, password reset - Firebase provides all of these out of the box. The AuthProvider just listens for state changes and maintains user and profile objects in React context.
+
+The auth state listener uses onAuthStateChanged from Firebase. When auth state changes - login, logout, token refresh - the callback updates local state. This keeps the UI synchronized with Firebase's auth state without manual refresh.
+
+Profile management happens alongside auth. When a user authenticates, the provider checks Firestore for an existing profile document. If none exists, it creates one automatically. This handles edge cases where users authenticate before a profile gets created.
+
+Real-time profile updates use Firestore's onSnapshot listener. If the user's profile changes elsewhere - admin panel, different browser tab - the local state updates immediately. The listener attaches after initial profile load and detaches on component unmount.
+
+Loading state prevents UI flashing. While auth state resolves, isLoading stays true. Components can show loading spinners instead of incorrectly displaying unauthenticated state before Firebase responds.
+
+Protected routes check authentication in page components. Dashboard, history, settings - these redirect to login if user is null after loading completes. The middleware.ts file handles some route protection, but most happens in individual pages.
+
+
+4.2.4. Performance Metrics Calculation
+
+WPM calculation follows the standard formula used by most typing test platforms. One word equals five characters including spaces. Characters typed divided by five gives words. Words divided by minutes elapsed gives WPM. Simple math, but getting it right matters.
+
+Raw WPM counts every character typed regardless of accuracy. Net WPM subtracts errors. Different platforms use different error penalties - ZenType subtracts one word per error, matching MonkeyType's approach. This prevents users from mashing keys randomly to inflate scores.
+
+Accuracy calculates as correct characters divided by total characters typed, expressed as a percentage. Characters are counted only up to the current position in the text. Typing beyond the text length doesn't count toward totals.
+
+Time tracking starts on the first keystroke, not when the test loads. This matches user expectations - they don't want the timer ticking while they read the passage. A status of waiting means keystrokes will trigger the timer start. Once running, the countdown proceeds regardless of typing.
+
+Results storage sends final metrics to Firestore through the API. The test result includes WPM, accuracy, errors, duration, text length, timestamp, and user ID. This data powers the history page and leaderboard features.
+
+Consistency metrics weren't implemented in the initial version but could be added. Standard deviation of WPM across the test would show how steady the typing pace was. Some users type in bursts, others maintain consistent speed. The data for this exists in keystroke timing but isn't currently analyzed.
+
+
+4.2.5. Summary
+
+The core features work together as an integrated system. Authentication provides user identity. The typing engine captures input and calculates metrics. Content management delivers text to type. Results storage preserves performance data.
+
+Building these features taught me how user experience depends on technical details users never see. A 50 millisecond delay on keystroke response feels laggy. State management bugs cause UI glitches that destroy trust. Error handling prevents frustrating dead ends.
+
+The 2000-line test page is probably the biggest code smell in the project. It works, but modifications require understanding the entire file. Refactoring into smaller components remains on the to-do list, but the risk of breaking something functional keeps getting prioritized below new features. Technical debt accumulates.
+
+

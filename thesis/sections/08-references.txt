@@ -1,0 +1,276 @@
+LIST OF REFERENCES
+
+
+Official Technical Documentation:
+
+1. Firebase. (2024). Firebase Documentation. Google LLC. Retrieved from https://firebase.google.com/docs
+
+2. Firebase. (2024). Firebase Authentication: Custom Claims and Security Rules. Google LLC. Retrieved from https://firebase.google.com/docs/auth/admin/custom-claims
+
+3. Firebase. (2024). Cloud Firestore Security Rules. Google LLC. Retrieved from https://firebase.google.com/docs/firestore/security/overview
+
+4. Firebase. (2024). Firebase App Hosting Documentation. Google LLC. Retrieved from https://firebase.google.com/docs/app-hosting
+
+5. Firebase. (2024). Delete User Data Extension (v0.1.25). Firebase Extensions. Retrieved from https://extensions.dev/extensions/firebase/delete-user-data
+
+6. Google Cloud. (2024). Gemini API Documentation. Google LLC. Retrieved from https://ai.google.dev/docs
+
+7. Google Cloud. (2024). Google Cloud Audit Logs. Google LLC. Retrieved from https://cloud.google.com/logging/docs/audit
+
+8. Google Cloud. (2024). Secret Manager Documentation. Google LLC. Retrieved from https://cloud.google.com/secret-manager/docs
+
+9. Next.js. (2024). Next.js Documentation. Vercel. Retrieved from https://nextjs.org/docs
+
+10. Next.js. (2024). Next.js Production Checklist. Vercel. Retrieved from https://nextjs.org/docs/app/guides/production-checklist
+
+11. TypeScript. (2024). TypeScript Documentation. Microsoft. Retrieved from https://www.typescriptlang.org/docs/
+
+12. Radix UI. (2024). Radix Primitives Documentation. WorkOS. Retrieved from https://www.radix-ui.com/primitives/docs
+
+13. shadcn/ui. (2024). shadcn/ui Component Documentation. Retrieved from https://ui.shadcn.com/docs
+
+14. 21st.dev. (2024). 21st.dev Component Library. Retrieved from https://21st.dev
+
+15. Recharts. (2024). Recharts Documentation. Retrieved from https://recharts.org/en-US
+
+
+Legal and Regulatory Sources:
+
+16. European Parliament and Council of the European Union. (2016). Regulation (EU) 2016/679 (General Data Protection Regulation - GDPR). Official Journal of the European Union.
+
+17. Firebase. (2024). Firebase Terms of Service. Google LLC. Retrieved from https://firebase.google.com/terms
+
+18. Firebase. (2024). Firebase Privacy Policy. Google LLC. Retrieved from https://firebase.google.com/support/privacy
+
+19. Firebase. (2024). Firebase Data Processing Terms. Google LLC. Retrieved from https://firebase.google.com/terms/data-processing-terms
+
+
+Industry Research and Statistics:
+
+20. National Skills Coalition. (2023). Closing the Digital Skill Divide: New Report Finds 92% of Jobs Require Digital Skills, One-Third of Workers Have Low or No Digital Skills. Retrieved from https://nationalskillscoalition.org/news/press-releases/new-report-92-of-jobs-require-digital-skills-one-third-of-workers-have-low-or-no-digital-skills-due-to-historic-underinvestment-structural-inequities/
+
+21. Pew Research Center. (2023, March 30). About a third of U.S. workers who can work from home now do so all the time. Retrieved from https://www.pewresearch.org/short-reads/2023/03/30/about-a-third-of-us-workers-who-can-work-from-home-do-so-all-the-time/
+
+22. Tech.co. (2024). The Impact of Technology on the Workplace Report. Retrieved from https://images.tech.co/wp-content/uploads/techco-impact-of-tech-workplace-report-2024.pdf
+
+23. McKinsey & Company. (2024). The State of AI in Early 2024: Gen AI Adoption Spikes and Starts to Generate Value. McKinsey Global Survey on AI. Retrieved from https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai-2024
+
+24. Flexera. (2024). 2024 State of the Cloud Report: Cloud Computing Trends. Retrieved from https://www.flexera.com/blog/finops/cloud-computing-trends-flexera-2024-state-of-the-cloud-report/
+
+25. Krook, D. (2024). 20 Technology in the Workplace Statistics, Trends, and Predictions. Auvik FranklyIT Blog. Retrieved from https://www.auvik.com/franklyit/blog/technology-in-the-workplace-statistics/
+
+
+Competitor Platform Analysis:
+
+26. Monkeytype. (2024). Monkeytype - Open Source Typing Test. Retrieved from https://monkeytype.com/
+
+27. TypingClub. (2024). TypingClub Typing Practice. Retrieved from https://www.typingclub.com/
+
+28. Keybr. (2024). Keybr Typing Practice. Retrieved from https://www.keybr.com/
+
+29. 10FastFingers. (2024). 10FastFingers Typing Test. Retrieved from https://10fastfingers.com/
+
+
+Multimedia Learning Resources:
+
+Firebase & Backend:
+
+30. Firebase. (2021). What is Firebase Authentication? [Video]. YouTube. Retrieved from https://www.youtube.com/watch?v=vBUk293QSKY
+
+31. Firebase. (2020). 15 Minutes to Learn Security Rules [Podcast Episode]. The Firebase Podcast. Retrieved from https://firebasepodcast.libsyn.com/15-minutes-to-learn-security-rules
+
+32. Firebase. (2024). Security Rules deep dive [Video]. YouTube. Retrieved from https://www.youtube.com/watch?v=TglPc74M3DM
+
+33. Firebase. (2022). Introduction to Firebase Security Rules [Video]. YouTube. Retrieved from https://www.youtube.com/watch?v=QEuu9X9L-MU
+
+34. Swiftful Thinking. (2023). Firebase Security Rules Tutorial [Video]. YouTube. Retrieved from https://www.youtube.com/watch?v=ysvmtLCYou0
+
+35. Fireship. (2022). Firebase Ultimate Beginner's Guide [Video]. YouTube. Retrieved from https://www.youtube.com/watch?v=9kRgVxULbag
+
+36. Google Firebase. (2024). Cloud Functions V2 Complete Tutorial [Video]. YouTube. Retrieved from https://www.youtube.com/watch?v=ibKlmoXYABs
+
+37. Firebase. (2024). Deploy Next.js and Angular Apps with Firebase App Hosting [Video]. YouTube. Retrieved from https://www.youtube.com/watch?v=XEhd9a9YhSk
+
+
+Next.js & React Framework:
+
+38. Code With Antonio. (2024). Full Stack Next.js 14 with Firebase Tutorial [Video]. YouTube. Retrieved from https://www.youtube.com/watch?v=lkjrUW8fI40
+
+39. ByteGrad. (2024). Next.js 14/15 App Router Crash Course [Video]. YouTube. Retrieved from https://www.youtube.com/watch?v=VL7cCTfFRGs
+
+40. Programming with Mosh. (2024). React Hooks Tutorial - 8 Hooks Explained [Video]. YouTube. Retrieved from https://www.youtube.com/watch?v=DfTTn6gKPG4
+
+
+TypeScript & Validation:
+
+41. Coder One. (2024). TypeScript Full Course for Beginners [Video]. YouTube. Retrieved from https://www.youtube.com/watch?v=gieEQFIfgYc
+
+42. Web Dev Simplified. (2023). Learn Zod In 30 Minutes [Video]. YouTube. Retrieved from https://www.youtube.com/watch?v=L6BE-U3oy80
+
+43. Web Dev Simplified. (2022). Zod Makes TypeScript Even Better [Video]. YouTube. Retrieved from https://www.youtube.com/watch?v=9UVPk0Ulm6U
+
+44. Stacky Patel. (2024). Zod Validation Tutorial for Beginners [Full Course] [Video]. YouTube. Retrieved from https://www.youtube.com/watch?v=IcyjtsAdKRs
+
+
+UI Component Libraries:
+
+45. Lama Dev. (2025). Ultimate ShadCN Tutorial [Video]. YouTube. Retrieved from https://www.youtube.com/watch?v=SjsQdfvxjL8
+
+46. freeCodeCamp.org. (2024). Shadcn Component Library Course [Video]. YouTube. Retrieved from https://www.youtube.com/watch?v=oidnyW71W0A
+
+47. Dave Gray. (2024). Build UI Component Library with shadcn/ui [Video]. YouTube. Retrieved from https://www.youtube.com/watch?v=v0_AT8zaLo8
+
+48. Josh tried coding. (2024). Radix UI Tutorial - Create Customizable UI Components [Video]. YouTube. Retrieved from https://www.youtube.com/watch?v=D-NDIy6A1Zw
+
+49. Radix UI. (2024). Introduction to Radix UI Primitives and Themes [Video]. YouTube. Retrieved from https://www.youtube.com/watch?v=eU4_Ngt9FvY
+
+50. Tim Takes Tech. (2024). Lucide Icons in React/Next.js Project [Video]. YouTube. Retrieved from https://www.youtube.com/watch?v=FncLJLfXRDM
+
+
+Styling & CSS:
+
+51. Tailwind Labs. (2024). Tailwind CSS Tutorial - From Zero to Hero [Video]. YouTube. Retrieved from https://www.youtube.com/watch?v=DenUCuq4G04
+
+52. Coding with Dawid. (2024). Complete Tailwind CSS Tutorial [Video]. YouTube. Retrieved from https://www.youtube.com/watch?v=tS7upsfuxmo
+
+
+Data Visualization:
+
+53. CodeSnaps. (2022). Build Charts in React With Recharts in 7 Minutes [Video]. YouTube. Retrieved from https://www.youtube.com/watch?v=Fu_YFp-9xoQ
+
+54. Monsterlessons Academy. (2023). React Charts with Recharts: Is It the Ultimate Tool? [Video]. YouTube. Retrieved from https://www.youtube.com/watch?v=CO8STI6kNwo
+
+55. ui-code-tv. (2020). Recharts Tutorial: Create a Great Looking Line Chart [Video]. YouTube. Retrieved from https://www.youtube.com/watch?v=z1KuuHLOY9c
+
+
+Testing & Automation:
+
+56. LambdaTest. (2024). Playwright Tutorial for Beginners [Video]. YouTube. Retrieved from https://www.youtube.com/watch?v=4_m3HsaNwOE
+
+57. Testing Mini Bytes. (2024). Playwright Complete Course [Video]. YouTube. Retrieved from https://www.youtube.com/playlist?list=PL9ok7C7Yn9A_D19opBsqHLGMnJRQJcLh8
+
+
+AI & MCP Integration:
+
+58. Google for Developers. (2024). Gemini API Integration Tutorial [Video]. YouTube. Retrieved from https://www.youtube.com/watch?v=P68moBUMFOg
+
+59. Cole Medin. (2024). Anthropic's Model Context Protocol (MCP) is a GAME CHANGER [Video]. YouTube. Retrieved from https://www.youtube.com/watch?v=VNb4tGAHgos
+
+60. AICodeKing. (2024). Build Your First AI Agent with Claude MCP [Video]. YouTube. Retrieved from https://www.youtube.com/watch?v=2BBmymwJzIc
+
+61. AI Explained. (2024). Model Context Protocol (MCP) Explained in 20 Minutes [Video]. YouTube. Retrieved from https://www.youtube.com/watch?v=N3vHJcHBS-w
+
+62. AI Hero. (2024). Get Started With The Model Context Protocol - 2 Minute Tutorial [Video]. YouTube. Retrieved from https://www.youtube.com/watch?v=MC2BwMGFRx4
+
+63. Code With Vince. (2024). Firecrawl MCP Web Scraping Tutorial [Video]. YouTube. Retrieved from https://www.youtube.com/watch?v=2GHRDoFquOo
+
+
+Package Management & Build Tools:
+
+64. Coding in Public. (2022). Get Started with pnpm [Video]. YouTube. Retrieved from https://www.youtube.com/watch?v=MvbReZDSKHI
+
+65. Theo - t3.gg. (2023). I Finally Changed Package Managers (npm vs pnpm) [Video]. YouTube. Retrieved from https://www.youtube.com/watch?v=ZIKDJBrk56k
+
+66. Software Developer Diaries. (2022). How JavaScript Package Managers Work: npm vs. yarn vs. pnpm [Video]. YouTube. Retrieved from https://www.youtube.com/watch?v=XyPNw_3jsLY
+
+
+Deployment & DevOps:
+
+67. CodeHelp - by Babbar. (2024). Deploy Your Front-End Web Application on VERCEL 2024 [Video]. YouTube. Retrieved from https://www.youtube.com/watch?v=b2bIdtSwDhc
+
+68. Guilherme Toti. (2024). How to Deploy a NEXT.JS App to Vercel in 2024 [Video]. YouTube. Retrieved from https://www.youtube.com/watch?v=Q7ma4yXGA_s
+
+69. Abraham E. Tavarez. (2024). Next.js 14 App Deployment (Vercel) 2024 [Video]. YouTube. Retrieved from https://www.youtube.com/watch?v=freAbXHN_-k
+
+
+GDPR & Privacy Implementation:
+
+70. Coding Tech. (2024). GDPR Practical Guide for Developers [Video]. YouTube. Retrieved from https://www.youtube.com/watch?v=lGgw_WReFKY
+
+
+Performance Optimization Resources:
+
+71. Jerry, H. (2024). Optimizing React Apps for Performance: A Comprehensive Guide. Dev.to. Retrieved from https://dev.to/humjerry/optimizing-react-apps-for-performance-a-comprehensive-guide-2jff
+
+
+Project Internal Documentation (IKB - Internal Knowledge Base):
+
+72. ZenType IKB. (2025). MAIN.md - Central Documentation Index. docs/MAIN.md
+
+73. ZenType IKB. (2025). FIRESTORE_SCHEMA.md - Database Schema Documentation. docs/FIRESTORE_SCHEMA.md
+
+74. ZenType IKB. (2025). API_DESIGN_DOCUMENTATION.md - API Architecture. docs/API_DESIGN_DOCUMENTATION.md
+
+75. ZenType IKB. (2025). API_ENDPOINTS.md - API Routes Reference. docs/API_ENDPOINTS.md
+
+76. ZenType IKB. (2025). privacy/privacy.prd.md - GDPR Requirements. docs/privacy/privacy.prd.md
+
+77. ZenType IKB. (2025). privacy/gdpr-data-processing.md - Data Processing Documentation. docs/privacy/gdpr-data-processing.md
+
+78. ZenType IKB. (2025). account-deletion/account-deletion.prd.md - Account Deletion Requirements. docs/account-deletion/account-deletion.prd.md
+
+79. ZenType IKB. (2025). admin-panel/admin-panel.prd.md - Admin Panel Requirements. docs/admin-panel/admin-panel.prd.md
+
+80. ZenType IKB. (2025). admin-panel/admin-panel.scope.md - Admin Panel Scope. docs/admin-panel/admin-panel.scope.md
+
+81. ZenType IKB. (2025). admin-panel/admin-panel.current.md - Implementation Status. docs/admin-panel/admin-panel.current.md
+
+82. ZenType IKB. (2025). admin-panel/AUDIT_LOGGING_SPECIFICATION.md - Audit System. docs/admin-panel/AUDIT_LOGGING_SPECIFICATION.md
+
+83. ZenType IKB. (2025). theme-system/theme-system.prd.md - Theme System Requirements. docs/theme-system/theme-system.prd.md
+
+84. ZenType IKB. (2025). optimization/optimization.prd.md - Performance Optimization Plan. docs/optimization/optimization.prd.md
+
+85. ZenType IKB. (2025). optimization/OPTIMIZATION_COMPLETE.md - Optimization Results. docs/optimization/OPTIMIZATION_COMPLETE.md
+
+86. ZenType IKB. (2025). firebase-migration/migration.current.md - Firebase Migration Status. docs/firebase-migration/migration.current.md
+
+87. ZenType IKB. (2025). WPM_ACCURACY_ANALYSIS.md - WPM Calculation Documentation. docs/WPM_ACCURACY_ANALYSIS.md
+
+88. ZenType IKB. (2025). MONKEYTYPE_BEHAVIOR_FIX.md - Typing UX Documentation. docs/MONKEYTYPE_BEHAVIOR_FIX.md
+
+89. ZenType IKB. (2025). WORD_BASED_TYPING_IMPLEMENTATION_COMPLETE.md - Typing Engine. docs/WORD_BASED_TYPING_IMPLEMENTATION_COMPLETE.md
+
+90. ZenType IKB. (2025). MODAL_SYSTEM_IMPLEMENTATION.md - Error Handling System. docs/MODAL_SYSTEM_IMPLEMENTATION.md
+
+91. ZenType IKB. (2025). AI_TEST_GENERATION_GUIDE.md - AI Generation Documentation. docs/AI_TEST_GENERATION_GUIDE.md
+
+92. ZenType IKB. (2025). DEBUG_GUIDE.md - Debugging System. docs/DEBUG_GUIDE.md
+
+93. ZenType IKB. (2025). DEPLOYMENT_GUIDE.md - Deployment Procedures. docs/DEPLOYMENT_GUIDE.md
+
+94. ZenType IKB. (2025). FIREBASE_APP_HOSTING_PRODUCTION_DEPLOYMENT_NOV_2025.md - Production Deployment. docs/FIREBASE_APP_HOSTING_PRODUCTION_DEPLOYMENT_NOV_2025.md
+
+
+Source Code Files Referenced:
+
+95. ZenType Source. (2025). lib/firebase-admin.ts - Firebase Admin SDK Configuration
+
+96. ZenType Source. (2025). lib/admin-middleware.ts - Admin Authorization Middleware
+
+97. ZenType Source. (2025). functions/src/index.ts - Cloud Functions (generateAiTest, submitTestResult)
+
+98. ZenType Source. (2025). functions/src/subscription-rate-limiter.ts - Rate Limiting Implementation
+
+99. ZenType Source. (2025). firestore.rules - Firestore Security Rules
+
+100. ZenType Source. (2025). app/login/page.tsx - Authentication Flow Implementation
+
+101. ZenType Source. (2025). app/settings/page.tsx - User Settings with Account Deletion
+
+102. ZenType Source. (2025). app/api/v1/user/export-data/route.ts - GDPR Data Export API
+
+103. ZenType Source. (2025). app/api/v1/user/delete-account/route.ts - Account Deletion API
+
+104. ZenType Source. (2025). components/privacy/cookie-consent-banner.tsx - Cookie Consent System
+
+105. ZenType Source. (2025). context/AuthProvider.tsx - Authentication Context
+
+106. ZenType Source. (2025). hooks/useUserPreferences.ts - Theme/Font System Hook
+
+107. ZenType Source. (2025). next.config.mjs - Next.js Configuration
+
+108. ZenType Source. (2025). apphosting.yaml - Firebase App Hosting Configuration
+
+109. ZenType Source. (2025). firebase.json - Firebase Project Configuration
+

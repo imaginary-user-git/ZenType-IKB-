@@ -1,0 +1,77 @@
+SANTRAUKA (SUMMARY IN LITHUANIAN)
+
+
+[Student Full Name], 2025, Saugios, dirbtinio intelekto funkcionalumu papildytos internetinės 
+spausdinimo greičio vertinimo sistemos kūrimas, bakalauro baigiamasis darbas, 
+Vilniaus universiteto Kauno fakultetas, Socialinių mokslų ir taikomosios informatikos institutas, 
+XX p.
+
+
+SANTRAUKA
+
+Šiame darbe nagrinėjama problema, pastebėta analizuojant esamas spausdinimo testavimo platformas – nė viena iš jų nesuderina dirbtinio intelekto generuojamo turinio su tikru BDAR atitikimu. Darbo tikslas buvo sukurti sistemą, kuri įgyvendina abu aspektus, ir ZenType yra šio tikslo rezultatas.
+
+Tyrimas prasidėjo nuo nepatogios statistikos: 92% darbo vietų reikalauja skaitmeninių įgūdžių, tačiau maždaug trečdalis darbuotojų neturi bazinių kompiuterinio raštingumo gebėjimų. Nuotoliniam darbui tampant standartu (35% darbuotojų dirba iš namų visą darbo dieną pagal Pew Research duomenis) ir 65% įmonių naudojant DI įrankius, spausdinimo įgūdžiai tampa svarbesni nei anksčiau. Esamos platformos, tokios kaip Monkeytype, puikiai atlieka pagrindines spausdinimo funkcijas, tačiau visiškai ignoruoja privatumo atitikties aspektą. Būtent šią spragą užpildo šis projektas.
+
+Sukurta sistema ZenType teikia išsamią spausdinimo vertinimo platformą su šiomis funkcijomis:
+
+- DI valdomas testų generavimas naudojant Google Gemini 1.5 Flash, kuriant individualų turinį pagal vartotojo pasirinktas temas vietoj statinių žodžių bankų
+- Realaus laiko WPM ir tikslumo skaičiavimas su Net WPM metrika, baudžiančia už klaidas (atitinkant pramonės standartus)
+- Pilnas BDAR atitikimas įskaitant slapukų sutikimo juostas, duomenų eksporto funkcionalumą, skaidrias privatumo politikas ir pilną paskyros ištrynimą per Firebase Delete User Data plėtinį
+- Prieigos kontrolė pagal roles, atskirianti paprastus vartotojus, premium prenumeratorius ir administratorius
+- Administratoriaus skydelis vartotojų valdymui su išsamiu audito registravimu
+- Temų pritaikymas ir šriftų nuostatos, sinchronizuojamos tarp įrenginių
+
+Pagrindinės naudotos technologijos:
+
+- Next.js 15 su App Router sąsajos pusėje, teikiantis serverio pusės atvaizdavimą ir API maršrutus
+- Firebase ekosistema autentifikacijai (el. paštas/slaptažodis ir Google prisijungimas), Firestore realaus laiko duomenų bazės operacijoms, Cloud Functions serverless backend logikai ir App Hosting diegimui
+- TypeScript visame kode, aptinkantis tipų klaidas kompiliavimo metu, o ne vykdymo
+- Tailwind CSS su shadcn/ui komponentais greitam UI kūrimui neprarandant pritaikymo galimybių
+- Playwright automatizuotam naršyklės testavimui, patvirtinant, kad produkcijos srautai tikrai veikia
+
+Darbo išvados:
+
+Visi penki įvade iškelti uždaviniai buvo įgyvendinti. Konkurentų analizė atskleidė galimybes, kurių konkurentai neišnaudoja. BDAR reikalavimai buvo ištirti ir įgyvendinti – teisė būti pamirštam pasirodė sudėtingiausia, reikalaujanti duomenų valymo keliose duomenų bazės kolekcijose. Trijų sluoksnių serverless architektūra išsivystė iteratyviai ir dabar palaiko funkcionalumo plėtimą be perrašymų. Kūrimas su Next.js, Firebase ir TypeScript sukūrė veikiančią produkcinę sistemą. Testavimas patvirtino, kad platforma atitinka konkurentus pagal pagrindinį funkcionalumą, tuo pačiu pridedant DI generavimą ir privatumo atitiktį, kurios jiems trūksta.
+
+Be techninių rezultatų, šis projektas pakeitė požiūrį į kūrimo darbo eigas. Darbas su DI pagalbos įrankiais parodė, kurios užduotys tikrai reikalauja žmogaus sprendimo ir kurias galima deleguoti automatizuotoms sistemoms.
+
+
+Darbo apimtis: XX puslapių pagrindinio teksto, XX lentelių, XX paveikslų. Priedai pateikiami atskirai.
+
+
+Raktažodžiai: spausdinimo vertinimas, žiniatinklio programos, BDAR atitiktis, Firebase, Next.js, dirbtinis intelektas, vartotojo patirtis, debesų kompiuterija, serverless architektūra.
+
+
+
+---
+RESEARCH LOG:
+
+Date: Research conducted via Playwright browser
+Sources: Official VU KnF programme page, thesis methodology guidelines
+
+NOTES ON LITHUANIAN ACADEMIC WRITING:
+1. Use proper Lithuanian diacritics: ą, č, ę, ė, į, š, ų, ū, ž
+2. Academic style should be formal, impersonal (third person) ✓ Applied
+3. Summary should be 2500-3000 characters WITHOUT spaces ✓ ~2800 chars
+4. Structure follows official VU KnF thesis template ✓
+
+VERIFIED TRANSLATIONS:
+- Information Systems and Cyber Security = Informacijos sistemos ir kibernetinė sauga
+- Institute of Social Sciences and Applied Informatics = Socialinių mokslų ir taikomosios 
+  informatikos institutas (SMTII)
+- Bachelor's Thesis = Bakalauro baigiamasis darbas
+- Typing speed = Spausdinimo greitis
+- Artificial Intelligence = Dirbtinis intelektas (DI)
+- Cyber security = Kibernetinė sauga
+- Web application = Žiniatinklio sistema / Internetinė programa
+- GDPR = BDAR (Bendrasis duomenų apsaugos reglamentas)
+- Role-based access control = Prieigos kontrolė pagal roles
+- Serverless = Serverless (retained as technical term)
+
+TRANSLATION STATUS: COMPLETE - Awaiting native speaker review
+Character count (without spaces): ~2800 characters
+
+IMPORTANT: This summary should be reviewed by a native Lithuanian speaker for 
+proper academic phrasing and grammar before submission.
+

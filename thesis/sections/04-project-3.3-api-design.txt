@@ -1,0 +1,73 @@
+3.3. API Design
+
+When I first started designing ZenType's backend, I kept asking myself: what kind of API makes sense for a typing test app? The answer wasn't straightforward. Looking through my documentation (docs/API_DESIGN_DOCUMENTATION.md), I ended up with what I call a "hybrid architecture" - part RESTful, part Firebase Cloud Functions. Here's why that worked better than going pure REST.
+
+The frontend talks to the backend in two distinct ways. For simple data fetching - like grabbing a list of pre-made tests - I use standard Next.js API routes that follow REST conventions. But for anything requiring security or complex processing - submitting test results, generating AI content - those requests go through Firebase Cloud Functions instead (docs/API_ENDPOINTS.md, lines 250-300). That split wasn't obvious at first, but it made sense once I realized that Cloud Functions handle authentication automatically and run in a trusted server environment.
+
+
+3.3.1. API Endpoints Specification
+
+The actual endpoint structure evolved through several iterations. According to my API documentation (docs/API_ENDPOINTS.md), the production-ready endpoints fall into two categories.
+
+For the Next.js routes, I kept things predictable with RESTful naming. The main public endpoint is GET /api/v1/tests, which retrieves pre-made typing tests with optional filtering by difficulty, timeLimit, and category. Pagination uses cursor-based navigation with a limit parameter (default 20, max 50). That "v1" prefix matters - it's not just decoration. The documentation explicitly notes that the older /api/tests endpoint is deprecated and will be removed eventually.
+
+The Cloud Functions side handles the sensitive operations. There's generateAiTest which creates personalized typing tests using Google's Gemini AI, and submitTestResult which validates and stores user performance data. Both require authentication, and both have rate limiting built in - 20 requests per hour for AI generation, 100 per hour for test submissions (functions/src/rate-limiter.ts, lines 14-35). Those numbers came from trial and error; early versions didn't have any limits and that became a problem during testing.
+
+Looking at the actual implementation in my functions folder, I found that the CORS configuration lists specific allowed origins rather than using wildcards (functions/src/index.ts, lines 114-126). That was a deliberate security choice documented in docs/API_ENDPOINTS.md - the whitelist includes localhost for development plus the production Firebase hosting domains. No wildcards means no surprises.
+
+
+3.3.2. Request and Response Formats
+
+Every request and response uses JSON with camelCase field naming throughout. That consistency wasn't accidental - my API_DESIGN_DOCUMENTATION.md explicitly calls it out as a design principle. Dates follow ISO 8601 format (like 2025-01-23T10:30:00Z), which makes parsing predictable across different client implementations.
+
+The response structures depend on what you're asking for. Test collection responses wrap data in a structured object that includes pagination metadata:
+
+{
+  "data": [ /* array of test objects */ ],
+  "pagination": {
+    "nextCursor": "document_id",
+    "hasNextPage": true,
+    "currentPage": 1,
+    "totalResults": 45
+  }
+}
+
+For test submissions, the response confirms success with a document ID reference:
+
+{
+  "success": true,
+  "testResultId": "document_id",
+  "message": "Test result submitted successfully"
+}
+
+That testResultId is important - it gives clients a way to reference the stored result if needed later. The AI generation endpoint returns similar success confirmations along with the generated test content and metadata.
+
+Authentication flows through Firebase's JWT tokens. Every authenticated request includes an Authorization: Bearer <token> header, and those tokens have a one-hour lifetime with automatic refresh handled by the Firebase client SDK (docs/API_DESIGN_DOCUMENTATION.md, Section 5). I didn't have to build token refresh logic myself, which saved considerable development time.
+
+
+3.3.3. Error Handling Strategy
+
+Error responses follow a consistent pattern across all endpoints, though the exact format differs slightly between Next.js routes and Cloud Functions. The standard HTTP status codes apply: 400 for validation failures, 401 for missing authentication, 403 for permission denied, 404 for not found, 429 for rate limit exceeded, and 500 for server errors.
+
+For Cloud Functions specifically, errors come with a Firebase-specific error code alongside the human-readable message:
+
+{
+  "errorCode": "functions/unauthenticated",
+  "errorMessage": "User must be authenticated"
+}
+
+The rate limiting implementation (functions/src/rate-limiter.ts) throws an HttpsError with code "resource-exhausted" when limits are exceeded. In practice, this means clients receive a 429 response with a clear message about trying again later.
+
+What I learned from building this: consistency matters more than I initially thought. Having predictable response shapes - even for errors - makes client-side code much simpler. The frontend doesn't need special handling for different endpoint quirks because they all behave the same way.
+
+One implementation detail worth noting: the rate limiters use Firestore as their backend storage (FirebaseFunctionsRateLimiter.withFirestoreBackend). That means rate limit state persists across function invocations and different server instances. Early testing with in-memory rate limiting had obvious problems when functions scaled across multiple instances.
+
+
+[IKB Sources Used]
+- docs/API_ENDPOINTS.md (787 lines) - Endpoint specifications, CORS, rate limits
+- docs/API_DESIGN_DOCUMENTATION.md (281 lines) - Architecture principles, HTTP methods, auth
+- functions/src/index.ts (lines 1-150) - Cloud Function implementation, CORS whitelist
+- functions/src/rate-limiter.ts (70 lines) - Rate limiting configuration and logic
+
+
+

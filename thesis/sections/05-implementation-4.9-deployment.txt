@@ -1,0 +1,39 @@
+4.9. Deployment
+
+Getting ZenType from my laptop to a live URL was more complex than I expected. The Firebase ecosystem offers multiple deployment paths, and figuring out which components go where took some trial and error.
+
+
+4.9.1. Firebase App Hosting Configuration
+
+Firebase App Hosting handles the Next.js frontend. It's relatively new - Google's answer to Vercel for hosting React/Next.js applications. The service connects directly to my GitHub repository and triggers a build whenever I push to the master branch.
+
+The configuration lives in apphosting.yaml. This file defines environment variables, Cloud Run settings, and secret references. Public variables like NEXT_PUBLIC_FIREBASE_API_KEY get their values directly in the YAML file. Secrets like GEMINI_API_KEY reference Cloud Secret Manager instead of storing sensitive values in git.
+
+The runConfig section controls Cloud Run behavior. I set minInstances to 0, which means the service scales down completely when nobody's using it. That keeps costs minimal during development. The downside is cold starts - the first request after idle takes longer because Cloud Run needs to spin up an instance. For a typing test app where users spend most of their time actually typing, this tradeoff works fine.
+
+Authentication between the frontend and Firebase services uses Application Default Credentials. In production, Firebase App Hosting automatically provides a service account that has the necessary permissions. My firebase-admin.ts file checks process.env.NODE_ENV and skips credential configuration in production, relying on the built-in service account instead. This was cleaner than managing service account JSON files in secret storage.
+
+Cloud Functions deploy separately using firebase deploy --only functions. They run in us-central1 while the frontend runs in europe-west4 (Netherlands). The geographic split isn't ideal, but Cloud Functions require regions that support all the features I use, and europe-west1 was having issues during my deployment window.
+
+
+4.9.2. Production Verification
+
+Every deployment gets a Playwright verification pass. I learned this lesson after a November 3rd deployment where the frontend and backend got out of sync. The virtual keyboard I'd removed locally was still visible in production because the frontend hadn't rebuilt.
+
+The current production URL is zentype-v1--solotype-23c1f.europe-west4.hosted.app. That unwieldy domain is Firebase App Hosting's default - I'll eventually set up a custom domain, but for a thesis project the default works.
+
+After each deployment, I run through the core flows: load home page, navigate to test, select practice test, verify stats update during typing, finish test, confirm results appear in history. The GDPR flows get tested too: cookie banner appearance, consent saving, data export, account deletion (on a test account).
+
+CORS configuration bit me early on. Cloud Functions need explicit permission to accept requests from specific origins. When I created the zentype-v1 backend, the functions were still only allowing requests from zentype-v0. The fix was updating the CORS array in each function's deployment configuration to include both domains.
+
+One deployment checklist item I added: verify that environment variables actually made it to production. The Firebase Console shows which secrets are configured, but it doesn't show if they have the right values. I check this by triggering an AI test generation - if the GEMINI_API_KEY is wrong, that request fails immediately.
+
+
+4.9.3. Rollback Process
+
+Firebase App Hosting keeps previous builds available. If a deployment breaks something, I can roll back to the previous version through the Firebase Console. I've used this twice - once when a Next.js upgrade broke server-side rendering, and once when I accidentally deleted a critical API route. Both times I was back to a working state within minutes.
+
+Cloud Functions have their own rollback mechanism through function versions. Each deployment creates a new version, and I can revert to previous versions if needed. The functions console shows traffic allocation, making it possible to gradually shift traffic between versions rather than doing an all-or-nothing switch.
+
+
+

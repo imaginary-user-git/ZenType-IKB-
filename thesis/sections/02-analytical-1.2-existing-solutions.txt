@@ -1,0 +1,105 @@
+1.2. Analysis of Existing Solutions
+
+
+This section looks at what's already out there. Four major platforms. Each with strengths. Each with gaps. Understanding them helps position ZenType.
+
+
+1.2.1. MonkeyType
+
+MonkeyType is the gold standard. Open source. Hosted at monkeytype.com. Massive community. Over 40 million tests completed. Numbers speak for themselves.
+
+What it does well. Clean interface. Minimal distractions. Dark mode default. Customisation everywhere. Font choices. Theme options. Sound effects toggleable. Feels premium despite being free.
+
+Test modes. Timed tests - 15, 30, 60, 120 seconds. Word count tests - 10, 25, 50, 100 words. Quote mode with real passages. Custom text input. Zen mode for practice. Options for days.
+
+Metrics handled right. WPM calculation matches industry standard. Net WPM with error penalties. Accuracy percentage. Consistency score. Raw vs adjusted comparisons. Detailed results breakdown.
+
+Account features. Progress history. Personal bests. Leaderboards. Profile customisation. All free. Supported by donations.
+
+What's missing? No AI content generation. Static text library. Gets repetitive for heavy users. No GDPR-specific controls visible. European users might wonder about their data. Mobile experience weak.
+
+Technical stack. Frontend-focused. Minimal backend. Fast loading. Responsive design. GitHub repo well-maintained.
+
+
+1.2.2. TypeRacer
+
+TypeRacer takes a different approach. Competition-focused. Real-time racing against others. Gamification heavy.
+
+The concept. You're a car. Other players are cars. Type faster, car moves faster. First to finish wins. Simple. Addictive.
+
+Content source. Quotes from books, movies, songs. Licensed content in some cases. Variety exists but limited pool. Repeat passages common for regular users.
+
+Account system. Free tier available. Premium unlocks features. Ad removal. Private races. Advanced stats. Subscription model.
+
+Strengths. Social aspect. Competition motivates. Instant matchmaking. Active player base. Fun factor high.
+
+Weaknesses. Interface dated. Looks like 2010. Ads intrusive on free tier. No offline mode. Mobile app exists but clunky. No AI features. Privacy policy generic.
+
+Technical notes. Older tech stack. WebSocket for real-time racing. Server-dependent. Latency matters for competitive play.
+
+
+1.2.3. Keybr
+
+Keybr does something different. Adaptive learning. Algorithm-driven practice. Focuses on weak spots.
+
+How it works. Starts with home row keys. Adds new keys based on performance. Struggles with 'j'? More 'j' practice. Smart progression. Personalised automatically.
+
+Generated text. Algorithm creates pronounceable nonsense. Not real words always. Focuses on letter patterns. Weird but effective for learning.
+
+Visual feedback. Real-time finger position hints. Keyboard overlay. Accuracy heat maps. Performance graphs over time.
+
+Account features. Free with account. Progress syncs across devices. No premium tier. Donation-supported.
+
+What's good. Excellent for beginners. Systematic skill building. Scientific approach. No fluff.
+
+What's lacking. Not fun for experienced typists. Nonsense text gets boring. No real passages. No competition features. Interface functional but dated. AI? None.
+
+
+1.2.4. 10FastFingers
+
+10FastFingers is straightforward. Speed testing. Typing competitions. Multiple languages.
+
+Core offering. One-minute typing tests. Random common words. Simple scoring. Leaderboards by language.
+
+Language support. Impressive coverage. 50+ languages. Localised word lists. Good for non-English practice.
+
+Competition mode. Daily races. Multiplayer typing tests. Rankings and achievements. Community active.
+
+Interface. Clean enough. Ads present. Free tier functional. Premium removes ads, adds features.
+
+Limitations. No AI content. Static word lists. Gets predictable. Mobile experience poor. Account features basic. Privacy controls minimal.
+
+
+1.2.5. Comparative Analysis Summary
+
+Patterns emerge from this analysis.
+
+Common strengths across platforms:
+- WPM and accuracy measurement standardised
+- Some form of progress tracking
+- Free tiers available
+- Active user communities
+
+Common gaps:
+- No AI content generation. None of them.
+- GDPR compliance unclear or absent
+- Mobile experiences weak across board
+- Static content eventually exhausted
+
+Feature comparison matrix:
+
+| Feature | MonkeyType | TypeRacer | Keybr | 10FastFingers |
+|---------|------------|-----------|-------|---------------|
+| AI Content | No | No | No | No |
+| GDPR Controls | Limited | No | No | No |
+| Real-time Racing | No | Yes | No | Yes |
+| Adaptive Learning | No | No | Yes | No |
+| Custom Themes | Yes | Limited | Limited | No |
+| Mobile App | No | Yes | No | No |
+| Open Source | Yes | No | No | No |
+| Account Deletion | Unclear | Unclear | Unclear | Unclear |
+
+Market opportunity confirmed. AI-generated content is the differentiator. GDPR compliance is the trust builder. Combining MonkeyType's UX quality with AI freshness and privacy transparency - that's the gap ZenType fills.
+
+
+

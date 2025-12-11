@@ -1,0 +1,59 @@
+LIST OF ABBREVIATIONS
+
+
+Abbreviation    Full Form
+
+AI              Artificial Intelligence
+API             Application Programming Interface
+B04             Study Direction Code for Informatics Engineering
+CORS            Cross-Origin Resource Sharing
+CRUD            Create, Read, Update, Delete
+DB              Database
+DBMS            Database Management System
+ECTS            European Credit Transfer and Accumulation System
+GDPR            General Data Protection Regulation
+HTTP            Hypertext Transfer Protocol
+HTTPS           Hypertext Transfer Protocol Secure
+IS              Information System
+ISSAI           Institute of Social Sciences and Applied Informatics
+JSON            JavaScript Object Notation
+JWT             JSON Web Token
+KnF             Kaunas Faculty (Kauno fakultetas)
+LLM             Large Language Model
+NoSQL           Non-Relational Database
+RBAC            Role-Based Access Control
+REST            Representational State Transfer
+SDK             Software Development Kit
+SPA             Single Page Application
+SSR             Server-Side Rendering
+TLS             Transport Layer Security
+UI              User Interface
+UID             Unique Identifier
+URL             Uniform Resource Locator
+UX              User Experience
+VU              Vilnius University (Vilniaus universitetas)
+WPM             Words Per Minute
+
+
+
+---
+RESEARCH LOG:
+
+Date: Research conducted via Playwright browser
+Sources: Official VU documentation, project IKB
+
+ADDITIONS FROM RESEARCH:
+- B04: Added - official study direction code for Informatics Engineering
+- ECTS: Added - European credit system (210 ECTS for programme)
+- HTTP/HTTPS: Added - used throughout the web application
+- ISSAI: Added - Institute name abbreviation
+- KnF: Added - Common abbreviation for Kaunas Faculty
+- SPA: Added - Single Page Application architecture used
+- TLS: Added - Transport Layer Security for connections
+- URL: Added - Basic web terminology used throughout
+- VU: Added - Common abbreviation for Vilnius University
+
+NOTE: The abbreviations should appear in the thesis in the order they first 
+appear in the text, OR alphabetically - check supervisor preference.
+Current list is arranged alphabetically.
+

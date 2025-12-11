@@ -1,0 +1,2192 @@
+<?xml version="1.0" ?>
+<b:Sources SelectedStyle="\APASixthEditionOfficeOnline.xsl" StyleName="APA" xmlns:b="http://schemas.microsoft.com/office/word/2004/10/bibliography">
+  
+  <!-- Source 1: National Skills Coalition -->
+  <b:Source>
+    <b:Tag>NSC2023</b:Tag>
+    <b:SourceType>Report</b:SourceType>
+    <b:Guid>{00000000-0000-0000-0000-000000000001}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>National Skills Coalition</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Closing the Digital Skill Divide</b:Title>
+    <b:Year>2023</b:Year>
+    <b:City>Washington, D.C.</b:City>
+    <b:Publisher>National Skills Coalition</b:Publisher>
+    <b:URL>https://nationalskillscoalition.org/wp-content/uploads/2023/03/NSC-DigitalDivideSkinny-Report.pdf</b:URL>
+  </b:Source>
+
+  <!-- Source 2: Pew Research Center -->
+  <b:Source>
+    <b:Tag>Pew2023</b:Tag>
+    <b:SourceType>Website</b:SourceType>
+    <b:Guid>{00000000-0000-0000-0000-000000000002}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Pew Research Center</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>About a third of U.S. workers who can work from home now do so all the time</b:Title>
+    <b:Year>2023</b:Year>
+    <b:Month>March</b:Month>
+    <b:Day>30</b:Day>
+    <b:URL>https://www.pewresearch.org/short-reads/2023/03/30/about-a-third-of-us-workers-who-can-work-from-home-do-so-all-the-time/</b:URL>
+  </b:Source>
+
+  <!-- Source 3: Tech.co -->
+  <b:Source>
+    <b:Tag>TechCo2024</b:Tag>
+    <b:SourceType>Website</b:SourceType>
+    <b:Guid>{00000000-0000-0000-0000-000000000003}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Tech.co</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>The Impact of Technology on the Workplace: 2024 Report</b:Title>
+    <b:Year>2024</b:Year>
+    <b:URL>https://tech.co/news/fully-remote-companies-productive</b:URL>
+  </b:Source>
+
+  <!-- Source 4: Similarweb -->
+  <b:Source>
+    <b:Tag>Similarweb2025</b:Tag>
+    <b:SourceType>ElectronicSource</b:SourceType>
+    <b:Guid>{00000000-0000-0000-0000-000000000004}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Similarweb</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>monkeytype.com Traffic Analytics</b:Title>
+    <b:Year>2025</b:Year>
+    <b:Month>October</b:Month>
+    <b:URL>https://www.similarweb.com/website/monkeytype.com/</b:URL>
+  </b:Source>
+
+  <!-- Source 5: World Economic Forum (Digital Skills) -->
+  <b:Source>
+    <b:Tag>WEF2023</b:Tag>
+    <b:SourceType>ArticleInAPeriodical</b:SourceType>
+    <b:Guid>{00000000-0000-0000-0000-000000000005}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>World Economic Forum</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>5 ways we can develop the digital skills our economy needs</b:Title>
+    <b:Year>2023</b:Year>
+    <b:Month>January</b:Month>
+    <b:Day>16</b:Day>
+    <b:URL>https://www.weforum.org/stories/2023/01/5-ways-develop-digital-skills-davos2023/</b:URL>
+  </b:Source>
+
+  <!-- Source 6: Ratatype (Typing Speeds) -->
+  <b:Source>
+    <b:Tag>Ratatype2025</b:Tag>
+    <b:SourceType>ElectronicSource</b:SourceType>
+    <b:Guid>{00000000-0000-0000-0000-000000000006}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Ratatype</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Average Typing Speed</b:Title>
+    <b:Year>2025</b:Year>
+    <b:URL>https://www.ratatype.com/learn/average-typing-speed/</b:URL>
+  </b:Source>
+
+  <!-- Source 7: NCRA (Court Reporter Speeds) -->
+  <b:Source>
+    <b:Tag>NCRA2025</b:Tag>
+    <b:SourceType>ElectronicSource</b:SourceType>
+    <b:Guid>{00000000-0000-0000-0000-000000000007}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>National Court Reporters Association</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>NCRA Certifications</b:Title>
+    <b:Year>2025</b:Year>
+    <b:URL>https://www.ncra.org/certification</b:URL>
+  </b:Source>
+
+  <!-- Source 8: Van Weerdenburg et al. (Touch Typing Study) -->
+  <b:Source>
+    <b:Tag>VanWeerdenburg2019</b:Tag>
+    <b:SourceType>JournalArticle</b:SourceType>
+    <b:Guid>{00000000-0000-0000-0000-000000000008}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Van Weerdenburg</b:Last>
+            <b:First>M.</b:First>
+          </b:Person>
+          <b:Person>
+            <b:Last>Timmers</b:Last>
+            <b:First>E.</b:First>
+          </b:Person>
+          <b:Person>
+            <b:Last>Verhoeven</b:Last>
+            <b:First>L.</b:First>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Touch-typing for better spelling and narrative-writing skills on the computer</b:Title>
+    <b:JournalName>Journal of Computer Assisted Learning</b:JournalName>
+    <b:Year>2019</b:Year>
+    <b:Volume>35</b:Volume>
+    <b:Issue>1</b:Issue>
+    <b:Pages>143-152</b:Pages>
+  </b:Source>
+
+  <!-- Source 9: OpenAI (ChatGPT Launch) -->
+  <b:Source>
+    <b:Tag>OpenAI2022</b:Tag>
+    <b:SourceType>ElectronicSource</b:SourceType>
+    <b:Guid>{00000000-0000-0000-0000-000000000009}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>OpenAI</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Introducing ChatGPT</b:Title>
+    <b:Year>2022</b:Year>
+    <b:Month>November</b:Month>
+    <b:Day>30</b:Day>
+    <b:URL>https://openai.com/index/chatgpt/</b:URL>
+  </b:Source>
+
+  <!-- Source 10: MonkeyType (Tests Completed) -->
+  <b:Source>
+    <b:Tag>MonkeyType2025</b:Tag>
+    <b:SourceType>ElectronicSource</b:SourceType>
+    <b:Guid>{00000000-0000-0000-0000-000000000010}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>MonkeyType</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>MonkeyType Leaderboards and Statistics</b:Title>
+    <b:Year>2025</b:Year>
+    <b:URL>https://monkeytype.com/leaderboards</b:URL>
+  </b:Source>
+
+  <!-- Source 11: 10FastFingers (Languages) -->
+  <b:Source>
+    <b:Tag>10FastFingers2025</b:Tag>
+    <b:SourceType>ElectronicSource</b:SourceType>
+    <b:Guid>{00000000-0000-0000-0000-000000000011}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>10FastFingers</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Typing Test in 50+ Languages</b:Title>
+    <b:Year>2025</b:Year>
+    <b:URL>https://10fastfingers.com/</b:URL>
+  </b:Source>
+
+  <!-- Source 12: Next.js (App Router) -->
+  <b:Source>
+    <b:Tag>NextJS2022</b:Tag>
+    <b:SourceType>ElectronicSource</b:SourceType>
+    <b:Guid>{00000000-0000-0000-0000-000000000012}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Vercel</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Next.js 13: Layouts, React Server Components, and Streaming</b:Title>
+    <b:Year>2022</b:Year>
+    <b:Month>October</b:Month>
+    <b:Day>25</b:Day>
+    <b:URL>https://nextjs.org/blog/next-13</b:URL>
+  </b:Source>
+
+  <!-- Source 13: GDPR (Article 17) -->
+  <b:Source>
+    <b:Tag>GDPR2016</b:Tag>
+    <b:SourceType>ArticleInAPeriodical</b:SourceType>
+    <b:Guid>{00000000-0000-0000-0000-000000000013}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>European Parliament and Council of the European Union</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Regulation (EU) 2016/679 (General Data Protection Regulation)</b:Title>
+    <b:Year>2016</b:Year>
+    <b:Month>April</b:Month>
+    <b:Day>27</b:Day>
+    <b:URL>https://gdpr-info.eu/art-17-gdpr/</b:URL>
+  </b:Source>
+
+
+  <b:Source>
+    <b:Tag>Firebase2024</b:Tag>
+    <b:SourceType>ElectronicSource</b:SourceType>
+    <b:Guid>{6B97468E-98E8-4CE5-A9F1-F6461680F048}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Firebase</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Firebase Documentation</b:Title>
+    <b:Year>2024</b:Year>
+    <b:Publisher>Google LLC</b:Publisher>
+    <b:URL>https://firebase.google.com/docs</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>Firebase2024_1</b:Tag>
+    <b:SourceType>ElectronicSource</b:SourceType>
+    <b:Guid>{240C2146-336D-4163-BCED-056E1F7C287E}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Firebase</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Firebase Authentication: Custom Claims and Security Rules</b:Title>
+    <b:Year>2024</b:Year>
+    <b:Publisher>Google LLC</b:Publisher>
+    <b:URL>https://firebase.google.com/docs/auth/admin/custom-claims</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>Firebase2024_2</b:Tag>
+    <b:SourceType>ElectronicSource</b:SourceType>
+    <b:Guid>{630DAEC0-9F8E-4394-84C0-8E987D2D7D86}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Firebase</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Cloud Firestore Security Rules</b:Title>
+    <b:Year>2024</b:Year>
+    <b:Publisher>Google LLC</b:Publisher>
+    <b:URL>https://firebase.google.com/docs/firestore/security/overview</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>Firebase2024_3</b:Tag>
+    <b:SourceType>ElectronicSource</b:SourceType>
+    <b:Guid>{FAEA99AE-A193-4EAF-8F3C-5A9574BEEE0F}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Firebase</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Firebase App Hosting Documentation</b:Title>
+    <b:Year>2024</b:Year>
+    <b:Publisher>Google LLC</b:Publisher>
+    <b:URL>https://firebase.google.com/docs/app-hosting</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>Firebase2024_4</b:Tag>
+    <b:SourceType>ElectronicSource</b:SourceType>
+    <b:Guid>{347CE16E-7793-4E3A-89BB-E7499A58495F}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Firebase</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Delete User Data Extension (v0.1.25)</b:Title>
+    <b:Year>2024</b:Year>
+    <b:Publisher>Firebase Extensions</b:Publisher>
+    <b:URL>https://extensions.dev/extensions/firebase/delete-user-data</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>Google2024</b:Tag>
+    <b:SourceType>ElectronicSource</b:SourceType>
+    <b:Guid>{8E4C301F-6364-4E08-9746-7D63DE694955}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Google Cloud</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Gemini API Documentation</b:Title>
+    <b:Year>2024</b:Year>
+    <b:Publisher>Google LLC</b:Publisher>
+    <b:URL>https://ai.google.dev/docs</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>Google2024_1</b:Tag>
+    <b:SourceType>ElectronicSource</b:SourceType>
+    <b:Guid>{33C0E786-4C51-4F0C-9238-D7741DB40CF9}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Google Cloud</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Google Cloud Audit Logs</b:Title>
+    <b:Year>2024</b:Year>
+    <b:Publisher>Google LLC</b:Publisher>
+    <b:URL>https://cloud.google.com/logging/docs/audit</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>Google2024_2</b:Tag>
+    <b:SourceType>ElectronicSource</b:SourceType>
+    <b:Guid>{4A45FBB9-C5F1-4B80-80F1-C18FF7367ACA}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Google Cloud</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Secret Manager Documentation</b:Title>
+    <b:Year>2024</b:Year>
+    <b:Publisher>Google LLC</b:Publisher>
+    <b:URL>https://cloud.google.com/secret-manager/docs</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>Nextjs2024</b:Tag>
+    <b:SourceType>ElectronicSource</b:SourceType>
+    <b:Guid>{BB7EF11D-721C-4EE1-98F7-F544786E6FD0}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Next.js</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Next.js Documentation</b:Title>
+    <b:Year>2024</b:Year>
+    <b:Publisher>Vercel</b:Publisher>
+    <b:URL>https://nextjs.org/docs</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>Nextjs2024_1</b:Tag>
+    <b:SourceType>ElectronicSource</b:SourceType>
+    <b:Guid>{FB55F2A9-5000-4EB1-BD7F-3AF6D551EA11}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Next.js</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Next.js Production Checklist</b:Title>
+    <b:Year>2024</b:Year>
+    <b:Publisher>Vercel</b:Publisher>
+    <b:URL>https://nextjs.org/docs/app/guides/production-checklist</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>TypeScript2024</b:Tag>
+    <b:SourceType>ElectronicSource</b:SourceType>
+    <b:Guid>{D95509C2-6BDF-4E6B-9762-12510A6DC455}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>TypeScript</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>TypeScript Documentation</b:Title>
+    <b:Year>2024</b:Year>
+    <b:Publisher>Microsoft</b:Publisher>
+    <b:URL>https://www.typescriptlang.org/docs/</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>Radix2024</b:Tag>
+    <b:SourceType>ElectronicSource</b:SourceType>
+    <b:Guid>{0D086BEE-8C70-488F-B667-EB895C774187}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Radix UI</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Radix Primitives Documentation</b:Title>
+    <b:Year>2024</b:Year>
+    <b:Publisher>WorkOS</b:Publisher>
+    <b:URL>https://www.radix-ui.com/primitives/docs</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>shadcnui2024</b:Tag>
+    <b:SourceType>ElectronicSource</b:SourceType>
+    <b:Guid>{D63B667D-68AF-44A3-B781-693C89BB15DF}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>shadcn/ui</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>shadcn/ui Component Documentation</b:Title>
+    <b:Year>2024</b:Year>
+    <b:URL>https://ui.shadcn.com/docs</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>stdev2024</b:Tag>
+    <b:SourceType>ElectronicSource</b:SourceType>
+    <b:Guid>{D3E01965-DC35-4F1A-81AA-FE1E0B8AF26D}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>21st.dev</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>21st.dev Component Library</b:Title>
+    <b:Year>2024</b:Year>
+    <b:URL>https://21st.dev</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>Recharts2024</b:Tag>
+    <b:SourceType>ElectronicSource</b:SourceType>
+    <b:Guid>{44599A22-F590-4ECC-A761-045362738D10}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Recharts</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Recharts Documentation</b:Title>
+    <b:Year>2024</b:Year>
+    <b:URL>https://recharts.org/en-US</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>European2016</b:Tag>
+    <b:SourceType>ArticleInAPeriodical</b:SourceType>
+    <b:Guid>{4D75D273-565D-4928-8AFE-790A373D827F}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>European Parliament and Council of the European Union</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Regulation (EU) 2016/679 (General Data Protection Regulation - GDPR)</b:Title>
+    <b:Year>2016</b:Year>
+    <b:Publisher>Official Journal of the European Union</b:Publisher>
+  </b:Source>
+  <b:Source>
+    <b:Tag>Firebase2024_5</b:Tag>
+    <b:SourceType>ElectronicSource</b:SourceType>
+    <b:Guid>{B0E0F9F3-26D7-464E-9111-61AE5D140D49}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Firebase</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Firebase Terms of Service</b:Title>
+    <b:Year>2024</b:Year>
+    <b:Publisher>Google LLC</b:Publisher>
+    <b:URL>https://firebase.google.com/terms</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>Firebase2024_6</b:Tag>
+    <b:SourceType>ElectronicSource</b:SourceType>
+    <b:Guid>{CE599FC9-DBC2-48AD-9EB3-DEB36D6018D8}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Firebase</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Firebase Privacy Policy</b:Title>
+    <b:Year>2024</b:Year>
+    <b:Publisher>Google LLC</b:Publisher>
+    <b:URL>https://firebase.google.com/support/privacy</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>Firebase2024_7</b:Tag>
+    <b:SourceType>ElectronicSource</b:SourceType>
+    <b:Guid>{FB17D8EB-57EE-4529-87F7-644F8313E3E3}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Firebase</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Firebase Data Processing Terms</b:Title>
+    <b:Year>2024</b:Year>
+    <b:Publisher>Google LLC</b:Publisher>
+    <b:URL>https://firebase.google.com/terms/data-processing-terms</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>National2023</b:Tag>
+    <b:SourceType>Report</b:SourceType>
+    <b:Guid>{E1719F57-EBBE-4B67-BB5C-399AC744E5A1}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>National Skills Coalition</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Closing the Digital Skill Divide: New Report Finds 92% of Jobs Require Digital Skills, One-Third of Workers Have Low or No Digital Skills</b:Title>
+    <b:Year>2023</b:Year>
+    <b:URL>https://nationalskillscoalition.org/news/press-releases/new-report-92-of-jobs-require-digital-skills-one-third-of-workers-have-low-or-no-digital-skills-due-to-historic-underinvestment-structural-inequities/</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>Pew2023_1</b:Tag>
+    <b:SourceType>ElectronicSource</b:SourceType>
+    <b:Guid>{090FC215-45E1-457B-A7CE-4A2F731DCE3A}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Pew Research Center</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>About a third of U.S</b:Title>
+    <b:Year>2023</b:Year>
+    <b:Month>March</b:Month>
+    <b:Day>30</b:Day>
+    <b:Publisher>workers who can work from home now do so all the time</b:Publisher>
+    <b:URL>https://www.pewresearch.org/short-reads/2023/03/30/about-a-third-of-us-workers-who-can-work-from-home-do-so-all-the-time/</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>Techco2024</b:Tag>
+    <b:SourceType>Report</b:SourceType>
+    <b:Guid>{E4E56D27-C11E-4E99-8C96-42F9B5BBB817}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Tech.co</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>The Impact of Technology on the Workplace Report</b:Title>
+    <b:Year>2024</b:Year>
+    <b:URL>https://images.tech.co/wp-content/uploads/techco-impact-of-tech-workplace-report-2024.pdf</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>McKinsey2024</b:Tag>
+    <b:SourceType>ElectronicSource</b:SourceType>
+    <b:Guid>{A60ACF19-405A-497D-A94E-25C983E57183}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>McKinsey &amp; Company</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>The State of AI in Early 2024: Gen AI Adoption Spikes and Starts to Generate Value</b:Title>
+    <b:Year>2024</b:Year>
+    <b:Publisher>McKinsey Global Survey on AI</b:Publisher>
+    <b:URL>https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai-2024</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>Flexera2024</b:Tag>
+    <b:SourceType>Report</b:SourceType>
+    <b:Guid>{0E7D9A30-DCDB-4F63-9B90-8F6E6334AB4D}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Flexera</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>2024 State of the Cloud Report: Cloud Computing Trends</b:Title>
+    <b:Year>2024</b:Year>
+    <b:URL>https://www.flexera.com/blog/finops/cloud-computing-trends-flexera-2024-state-of-the-cloud-report/</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>Krook2024</b:Tag>
+    <b:SourceType>ElectronicSource</b:SourceType>
+    <b:Guid>{92ADD921-6034-48A3-B0F3-E51C83A89ACC}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Krook, D</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>20 Technology in the Workplace Statistics, Trends, and Predictions</b:Title>
+    <b:Year>2024</b:Year>
+    <b:Publisher>Auvik FranklyIT Blog</b:Publisher>
+    <b:URL>https://www.auvik.com/franklyit/blog/technology-in-the-workplace-statistics/</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>Monkeytype2024</b:Tag>
+    <b:SourceType>ElectronicSource</b:SourceType>
+    <b:Guid>{014D9542-0880-4A3A-93FA-B899DDC9D00B}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Monkeytype</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Monkeytype - Open Source Typing Test</b:Title>
+    <b:Year>2024</b:Year>
+    <b:URL>https://monkeytype.com/</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>TypingClub2024</b:Tag>
+    <b:SourceType>ElectronicSource</b:SourceType>
+    <b:Guid>{312810FD-8396-496D-82D4-0314D325F7DC}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>TypingClub</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>TypingClub Typing Practice</b:Title>
+    <b:Year>2024</b:Year>
+    <b:URL>https://www.typingclub.com/</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>Keybr2024</b:Tag>
+    <b:SourceType>ElectronicSource</b:SourceType>
+    <b:Guid>{AEA5468D-DD1E-4BB1-ABC1-47C1C2899212}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Keybr</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Keybr Typing Practice</b:Title>
+    <b:Year>2024</b:Year>
+    <b:URL>https://www.keybr.com/</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>FastFingers2024</b:Tag>
+    <b:SourceType>ElectronicSource</b:SourceType>
+    <b:Guid>{7B805698-BE4E-4DBA-896A-B6F0B6A12889}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>10FastFingers</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>10FastFingers Typing Test</b:Title>
+    <b:Year>2024</b:Year>
+    <b:URL>https://10fastfingers.com/</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>Firebase2021</b:Tag>
+    <b:SourceType>Film</b:SourceType>
+    <b:Guid>{C4567C4C-111E-43A6-95D2-5FE63EF9A1F0}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Firebase</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>What is Firebase Authentication? [Video]</b:Title>
+    <b:Year>2021</b:Year>
+    <b:Publisher>YouTube</b:Publisher>
+    <b:URL>https://www.youtube.com/watch?v=vBUk293QSKY</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>Firebase2020</b:Tag>
+    <b:SourceType>SoundRecording</b:SourceType>
+    <b:Guid>{A197D27A-C852-4BC5-A16E-3AF498263B8A}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Firebase</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>15 Minutes to Learn Security Rules [Podcast Episode]</b:Title>
+    <b:Year>2020</b:Year>
+    <b:Publisher>The Firebase Podcast</b:Publisher>
+    <b:URL>https://firebasepodcast.libsyn.com/15-minutes-to-learn-security-rules</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>Firebase2024_8</b:Tag>
+    <b:SourceType>Film</b:SourceType>
+    <b:Guid>{C63EA173-5417-484C-A0B3-0E346C546F17}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Firebase</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Security Rules deep dive [Video]</b:Title>
+    <b:Year>2024</b:Year>
+    <b:Publisher>YouTube</b:Publisher>
+    <b:URL>https://www.youtube.com/watch?v=TglPc74M3DM</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>Firebase2022</b:Tag>
+    <b:SourceType>Film</b:SourceType>
+    <b:Guid>{29DF0B41-6934-447C-98A7-D4F26DCED455}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Firebase</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Introduction to Firebase Security Rules [Video]</b:Title>
+    <b:Year>2022</b:Year>
+    <b:Publisher>YouTube</b:Publisher>
+    <b:URL>https://www.youtube.com/watch?v=QEuu9X9L-MU</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>Swiftful2023</b:Tag>
+    <b:SourceType>Film</b:SourceType>
+    <b:Guid>{BADCA1C0-35FA-4110-AE1F-E07265A9D81A}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Swiftful Thinking</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Firebase Security Rules Tutorial [Video]</b:Title>
+    <b:Year>2023</b:Year>
+    <b:Publisher>YouTube</b:Publisher>
+    <b:URL>https://www.youtube.com/watch?v=ysvmtLCYou0</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>Fireship2022</b:Tag>
+    <b:SourceType>Film</b:SourceType>
+    <b:Guid>{ACA88F02-5B6B-4D8B-BF62-7CF4E59BDD34}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Fireship</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Firebase Ultimate Beginner&apos;s Guide [Video]</b:Title>
+    <b:Year>2022</b:Year>
+    <b:Publisher>YouTube</b:Publisher>
+    <b:URL>https://www.youtube.com/watch?v=9kRgVxULbag</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>Google2024_3</b:Tag>
+    <b:SourceType>Film</b:SourceType>
+    <b:Guid>{3129FAEA-5B9A-4A02-9787-41A3728CA900}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Google Firebase</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Cloud Functions V2 Complete Tutorial [Video]</b:Title>
+    <b:Year>2024</b:Year>
+    <b:Publisher>YouTube</b:Publisher>
+    <b:URL>https://www.youtube.com/watch?v=ibKlmoXYABs</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>Firebase2024_9</b:Tag>
+    <b:SourceType>Film</b:SourceType>
+    <b:Guid>{F7704C1D-787B-4EA2-8450-243D982E96EF}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Firebase</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Deploy Next.js and Angular Apps with Firebase App Hosting [Video]</b:Title>
+    <b:Year>2024</b:Year>
+    <b:Publisher>YouTube</b:Publisher>
+    <b:URL>https://www.youtube.com/watch?v=XEhd9a9YhSk</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>Code2024</b:Tag>
+    <b:SourceType>Film</b:SourceType>
+    <b:Guid>{EB113D6B-6637-4F11-9F5B-EAF0A08EA118}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Code With Antonio</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Full Stack Next.js 14 with Firebase Tutorial [Video]</b:Title>
+    <b:Year>2024</b:Year>
+    <b:Publisher>YouTube</b:Publisher>
+    <b:URL>https://www.youtube.com/watch?v=lkjrUW8fI40</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>ByteGrad2024</b:Tag>
+    <b:SourceType>Film</b:SourceType>
+    <b:Guid>{E4DD87A4-9A38-4EAB-9AEB-9206067CB9FA}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>ByteGrad</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Next.js 14/15 App Router Crash Course [Video]</b:Title>
+    <b:Year>2024</b:Year>
+    <b:Publisher>YouTube</b:Publisher>
+    <b:URL>https://www.youtube.com/watch?v=VL7cCTfFRGs</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>Programming2024</b:Tag>
+    <b:SourceType>Film</b:SourceType>
+    <b:Guid>{15CA5B33-1CEB-47E5-8116-3FC64683C115}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Programming with Mosh</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>React Hooks Tutorial - 8 Hooks Explained [Video]</b:Title>
+    <b:Year>2024</b:Year>
+    <b:Publisher>YouTube</b:Publisher>
+    <b:URL>https://www.youtube.com/watch?v=DfTTn6gKPG4</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>Coder2024</b:Tag>
+    <b:SourceType>Film</b:SourceType>
+    <b:Guid>{F7A798FC-9CED-4B78-B2F4-7978F0113AE6}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Coder One</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>TypeScript Full Course for Beginners [Video]</b:Title>
+    <b:Year>2024</b:Year>
+    <b:Publisher>YouTube</b:Publisher>
+    <b:URL>https://www.youtube.com/watch?v=gieEQFIfgYc</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>Web2023</b:Tag>
+    <b:SourceType>Film</b:SourceType>
+    <b:Guid>{32BBDFB9-A42F-4525-95E8-5F065810CABD}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Web Dev Simplified</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Learn Zod In 30 Minutes [Video]</b:Title>
+    <b:Year>2023</b:Year>
+    <b:Publisher>YouTube</b:Publisher>
+    <b:URL>https://www.youtube.com/watch?v=L6BE-U3oy80</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>Web2022</b:Tag>
+    <b:SourceType>Film</b:SourceType>
+    <b:Guid>{A8AA5600-4F47-49A4-8131-E618FBEAAA19}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Web Dev Simplified</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Zod Makes TypeScript Even Better [Video]</b:Title>
+    <b:Year>2022</b:Year>
+    <b:Publisher>YouTube</b:Publisher>
+    <b:URL>https://www.youtube.com/watch?v=9UVPk0Ulm6U</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>Stacky2024</b:Tag>
+    <b:SourceType>Film</b:SourceType>
+    <b:Guid>{AE04077C-04F7-46D1-8C90-9311125264B8}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Stacky Patel</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Zod Validation Tutorial for Beginners [Full Course] [Video]</b:Title>
+    <b:Year>2024</b:Year>
+    <b:Publisher>YouTube</b:Publisher>
+    <b:URL>https://www.youtube.com/watch?v=IcyjtsAdKRs</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>Lama2025</b:Tag>
+    <b:SourceType>Film</b:SourceType>
+    <b:Guid>{7586E79C-2D74-49CF-AB8A-33C58F9C6E6B}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Lama Dev</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Ultimate ShadCN Tutorial [Video]</b:Title>
+    <b:Year>2025</b:Year>
+    <b:Publisher>YouTube</b:Publisher>
+    <b:URL>https://www.youtube.com/watch?v=SjsQdfvxjL8</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>freeCodeCamporg2024</b:Tag>
+    <b:SourceType>Film</b:SourceType>
+    <b:Guid>{6C0FE795-6624-4AE1-B371-325E4AE4F522}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>freeCodeCamp.org</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Shadcn Component Library Course [Video]</b:Title>
+    <b:Year>2024</b:Year>
+    <b:Publisher>YouTube</b:Publisher>
+    <b:URL>https://www.youtube.com/watch?v=oidnyW71W0A</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>Dave2024</b:Tag>
+    <b:SourceType>Film</b:SourceType>
+    <b:Guid>{38960BF4-6CC6-4044-871C-157F60DCDFC3}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Dave Gray</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Build UI Component Library with shadcn/ui [Video]</b:Title>
+    <b:Year>2024</b:Year>
+    <b:Publisher>YouTube</b:Publisher>
+    <b:URL>https://www.youtube.com/watch?v=v0_AT8zaLo8</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>Josh2024</b:Tag>
+    <b:SourceType>Film</b:SourceType>
+    <b:Guid>{6F643406-52F8-4744-AA07-D155348E61A1}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Josh tried coding</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Radix UI Tutorial - Create Customizable UI Components [Video]</b:Title>
+    <b:Year>2024</b:Year>
+    <b:Publisher>YouTube</b:Publisher>
+    <b:URL>https://www.youtube.com/watch?v=D-NDIy6A1Zw</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>Radix2024_1</b:Tag>
+    <b:SourceType>Film</b:SourceType>
+    <b:Guid>{F6CE2552-5454-4DC4-823E-26F96711353A}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Radix UI</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Introduction to Radix UI Primitives and Themes [Video]</b:Title>
+    <b:Year>2024</b:Year>
+    <b:Publisher>YouTube</b:Publisher>
+    <b:URL>https://www.youtube.com/watch?v=eU4_Ngt9FvY</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>Tim2024</b:Tag>
+    <b:SourceType>Film</b:SourceType>
+    <b:Guid>{BCF4311D-0C87-4B69-9CE9-6C4B1871EF8D}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Tim Takes Tech</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Lucide Icons in React/Next.js Project [Video]</b:Title>
+    <b:Year>2024</b:Year>
+    <b:Publisher>YouTube</b:Publisher>
+    <b:URL>https://www.youtube.com/watch?v=FncLJLfXRDM</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>Tailwind2024</b:Tag>
+    <b:SourceType>Film</b:SourceType>
+    <b:Guid>{7FC214AC-D618-45CF-A467-F93BB0A1B5DD}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Tailwind Labs</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Tailwind CSS Tutorial - From Zero to Hero [Video]</b:Title>
+    <b:Year>2024</b:Year>
+    <b:Publisher>YouTube</b:Publisher>
+    <b:URL>https://www.youtube.com/watch?v=DenUCuq4G04</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>Coding2024</b:Tag>
+    <b:SourceType>Film</b:SourceType>
+    <b:Guid>{E402B5CC-A423-401A-B53F-5AE22D450BB0}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Coding with Dawid</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Complete Tailwind CSS Tutorial [Video]</b:Title>
+    <b:Year>2024</b:Year>
+    <b:Publisher>YouTube</b:Publisher>
+    <b:URL>https://www.youtube.com/watch?v=tS7upsfuxmo</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>CodeSnaps2022</b:Tag>
+    <b:SourceType>Film</b:SourceType>
+    <b:Guid>{CB679DD6-7ABE-4322-BFCB-468863126793}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>CodeSnaps</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Build Charts in React With Recharts in 7 Minutes [Video]</b:Title>
+    <b:Year>2022</b:Year>
+    <b:Publisher>YouTube</b:Publisher>
+    <b:URL>https://www.youtube.com/watch?v=Fu_YFp-9xoQ</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>Monsterlessons2023</b:Tag>
+    <b:SourceType>Film</b:SourceType>
+    <b:Guid>{0D17A00E-0DAD-42B6-9F61-C950F930097C}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Monsterlessons Academy</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>React Charts with Recharts: Is It the Ultimate Tool? [Video]</b:Title>
+    <b:Year>2023</b:Year>
+    <b:Publisher>YouTube</b:Publisher>
+    <b:URL>https://www.youtube.com/watch?v=CO8STI6kNwo</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>uicodetv2020</b:Tag>
+    <b:SourceType>Film</b:SourceType>
+    <b:Guid>{922CF1DA-AEBC-42B5-984D-23C3D2338902}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>ui-code-tv</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Recharts Tutorial: Create a Great Looking Line Chart [Video]</b:Title>
+    <b:Year>2020</b:Year>
+    <b:Publisher>YouTube</b:Publisher>
+    <b:URL>https://www.youtube.com/watch?v=z1KuuHLOY9c</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>LambdaTest2024</b:Tag>
+    <b:SourceType>Film</b:SourceType>
+    <b:Guid>{5E3C2933-AAE8-4A31-8976-8A87B979E2FE}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>LambdaTest</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Playwright Tutorial for Beginners [Video]</b:Title>
+    <b:Year>2024</b:Year>
+    <b:Publisher>YouTube</b:Publisher>
+    <b:URL>https://www.youtube.com/watch?v=4_m3HsaNwOE</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>Testing2024</b:Tag>
+    <b:SourceType>Film</b:SourceType>
+    <b:Guid>{1E7D171C-D472-43A6-B916-F883AFBA387F}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Testing Mini Bytes</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Playwright Complete Course [Video]</b:Title>
+    <b:Year>2024</b:Year>
+    <b:Publisher>YouTube</b:Publisher>
+    <b:URL>https://www.youtube.com/playlist?list=PL9ok7C7Yn9A_D19opBsqHLGMnJRQJcLh8</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>Google2024_4</b:Tag>
+    <b:SourceType>Film</b:SourceType>
+    <b:Guid>{66415B12-B388-4D3D-95B6-C91318FF1200}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Google for Developers</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Gemini API Integration Tutorial [Video]</b:Title>
+    <b:Year>2024</b:Year>
+    <b:Publisher>YouTube</b:Publisher>
+    <b:URL>https://www.youtube.com/watch?v=P68moBUMFOg</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>Cole2024</b:Tag>
+    <b:SourceType>Film</b:SourceType>
+    <b:Guid>{0D41BB4F-875C-4610-A954-8BDC3A511E36}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Cole Medin</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Anthropic&apos;s Model Context Protocol (MCP) is a GAME CHANGER [Video]</b:Title>
+    <b:Year>2024</b:Year>
+    <b:Publisher>YouTube</b:Publisher>
+    <b:URL>https://www.youtube.com/watch?v=VNb4tGAHgos</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>AICodeKing2024</b:Tag>
+    <b:SourceType>Film</b:SourceType>
+    <b:Guid>{8FEAFBD3-2AFD-4FA6-B413-FFA2D07AD5E7}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>AICodeKing</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Build Your First AI Agent with Claude MCP [Video]</b:Title>
+    <b:Year>2024</b:Year>
+    <b:Publisher>YouTube</b:Publisher>
+    <b:URL>https://www.youtube.com/watch?v=2BBmymwJzIc</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>AI2024</b:Tag>
+    <b:SourceType>Film</b:SourceType>
+    <b:Guid>{12499FD3-C3FA-49FF-B54E-6632F39736E1}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>AI Explained</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Model Context Protocol (MCP) Explained in 20 Minutes [Video]</b:Title>
+    <b:Year>2024</b:Year>
+    <b:Publisher>YouTube</b:Publisher>
+    <b:URL>https://www.youtube.com/watch?v=N3vHJcHBS-w</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>AI2024_1</b:Tag>
+    <b:SourceType>Film</b:SourceType>
+    <b:Guid>{F01E3EC3-F2A3-40A2-AE48-59E077D2530F}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>AI Hero</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Get Started With The Model Context Protocol - 2 Minute Tutorial [Video]</b:Title>
+    <b:Year>2024</b:Year>
+    <b:Publisher>YouTube</b:Publisher>
+    <b:URL>https://www.youtube.com/watch?v=MC2BwMGFRx4</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>Code2024_1</b:Tag>
+    <b:SourceType>Film</b:SourceType>
+    <b:Guid>{F993F895-55D1-47A0-B90D-569C98AFDD02}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Code With Vince</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Firecrawl MCP Web Scraping Tutorial [Video]</b:Title>
+    <b:Year>2024</b:Year>
+    <b:Publisher>YouTube</b:Publisher>
+    <b:URL>https://www.youtube.com/watch?v=2GHRDoFquOo</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>Coding2022</b:Tag>
+    <b:SourceType>Film</b:SourceType>
+    <b:Guid>{426F307D-08B3-4E0A-8CE3-C61AC1A18086}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Coding in Public</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Get Started with pnpm [Video]</b:Title>
+    <b:Year>2022</b:Year>
+    <b:Publisher>YouTube</b:Publisher>
+    <b:URL>https://www.youtube.com/watch?v=MvbReZDSKHI</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>Theo2023</b:Tag>
+    <b:SourceType>Film</b:SourceType>
+    <b:Guid>{48B1D010-0864-486F-9C00-639F847FC583}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Theo - t3.gg</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>I Finally Changed Package Managers (npm vs pnpm) [Video]</b:Title>
+    <b:Year>2023</b:Year>
+    <b:Publisher>YouTube</b:Publisher>
+    <b:URL>https://www.youtube.com/watch?v=ZIKDJBrk56k</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>Software2022</b:Tag>
+    <b:SourceType>Film</b:SourceType>
+    <b:Guid>{A2E3CD11-6B2E-4334-A376-4E65C6867876}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Software Developer Diaries</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>How JavaScript Package Managers Work: npm vs</b:Title>
+    <b:Year>2022</b:Year>
+    <b:Publisher>yarn vs</b:Publisher>
+    <b:URL>https://www.youtube.com/watch?v=XyPNw_3jsLY</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>CodeHelp2024</b:Tag>
+    <b:SourceType>Film</b:SourceType>
+    <b:Guid>{6AC11B24-1840-475C-9F59-DD74ADF72CFE}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>CodeHelp - by Babbar</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Deploy Your Front-End Web Application on VERCEL 2024 [Video]</b:Title>
+    <b:Year>2024</b:Year>
+    <b:Publisher>YouTube</b:Publisher>
+    <b:URL>https://www.youtube.com/watch?v=b2bIdtSwDhc</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>Guilherme2024</b:Tag>
+    <b:SourceType>Film</b:SourceType>
+    <b:Guid>{00B2190C-4288-4BD1-A882-1BC623914AEB}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Guilherme Toti</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>How to Deploy a NEXT.JS App to Vercel in 2024 [Video]</b:Title>
+    <b:Year>2024</b:Year>
+    <b:Publisher>YouTube</b:Publisher>
+    <b:URL>https://www.youtube.com/watch?v=Q7ma4yXGA_s</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>Abraham2024</b:Tag>
+    <b:SourceType>Film</b:SourceType>
+    <b:Guid>{56163A50-87B8-4FEA-9E53-81A04A6C36E7}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Abraham E. Tavarez</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Next.js 14 App Deployment (Vercel) 2024 [Video]</b:Title>
+    <b:Year>2024</b:Year>
+    <b:Publisher>YouTube</b:Publisher>
+    <b:URL>https://www.youtube.com/watch?v=freAbXHN_-k</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>Coding2024_1</b:Tag>
+    <b:SourceType>ArticleInAPeriodical</b:SourceType>
+    <b:Guid>{95DDD5B0-17EE-4B08-B5F3-F7311C02ADFF}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Coding Tech</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>GDPR Practical Guide for Developers [Video]</b:Title>
+    <b:Year>2024</b:Year>
+    <b:Publisher>YouTube</b:Publisher>
+    <b:URL>https://www.youtube.com/watch?v=lGgw_WReFKY</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>Jerry2024</b:Tag>
+    <b:SourceType>ElectronicSource</b:SourceType>
+    <b:Guid>{CA745528-8526-4D66-BC6E-2C9D4ABE84B1}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>Jerry, H</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>Optimizing React Apps for Performance: A Comprehensive Guide</b:Title>
+    <b:Year>2024</b:Year>
+    <b:Publisher>Dev.to</b:Publisher>
+    <b:URL>https://dev.to/humjerry/optimizing-react-apps-for-performance-a-comprehensive-guide-2jff</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>ZenType2025</b:Tag>
+    <b:SourceType>Misc</b:SourceType>
+    <b:Guid>{0D1F92A0-19E6-4235-969D-F050EB138217}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>ZenType IKB</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>MAIN.md - Central Documentation Index</b:Title>
+    <b:Year>2025</b:Year>
+    <b:URL>https://github.com/imaginary-user-git/ZenType-ikb/MAIN.md</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>ZenType2025_1</b:Tag>
+    <b:SourceType>Misc</b:SourceType>
+    <b:Guid>{F16E25E1-C4BF-4573-B9E0-62EE78733C06}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>ZenType IKB</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>FIRESTORE_SCHEMA.md - Database Schema Documentation</b:Title>
+    <b:Year>2025</b:Year>
+    <b:URL>https://github.com/imaginary-user-git/ZenType-ikb/FIRESTORE_SCHEMA.md</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>ZenType2025_2</b:Tag>
+    <b:SourceType>Misc</b:SourceType>
+    <b:Guid>{9726106C-DA2B-4DC7-B29F-F7301D508B5E}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>ZenType IKB</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>API_DESIGN_DOCUMENTATION.md - API Architecture</b:Title>
+    <b:Year>2025</b:Year>
+    <b:URL>https://github.com/imaginary-user-git/ZenType-ikb/API_DESIGN_DOCUMENTATION.md</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>ZenType2025_3</b:Tag>
+    <b:SourceType>Misc</b:SourceType>
+    <b:Guid>{6B16CE46-7198-4E53-8462-FF3D0F3D0214}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>ZenType IKB</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>API_ENDPOINTS.md - API Routes Reference</b:Title>
+    <b:Year>2025</b:Year>
+    <b:URL>https://github.com/imaginary-user-git/ZenType-ikb/API_ENDPOINTS.md</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>ZenType2025_4</b:Tag>
+    <b:SourceType>ArticleInAPeriodical</b:SourceType>
+    <b:Guid>{C09736BF-D4B2-44F9-A039-A67DFF647545}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>ZenType IKB</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>privacy/privacy.prd.md - GDPR Requirements</b:Title>
+    <b:Year>2025</b:Year>
+    <b:URL>https://github.com/imaginary-user-git/ZenType-ikb/privacy/privacy.prd.md</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>ZenType2025_5</b:Tag>
+    <b:SourceType>Misc</b:SourceType>
+    <b:Guid>{0C702722-25D1-4F83-B5FF-6460D3901C40}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>ZenType IKB</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>privacy/gdpr-data-processing.md - Data Processing Documentation</b:Title>
+    <b:Year>2025</b:Year>
+    <b:URL>https://github.com/imaginary-user-git/ZenType-ikb/privacy/gdpr-data-processing.md</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>ZenType2025_6</b:Tag>
+    <b:SourceType>Misc</b:SourceType>
+    <b:Guid>{4100258E-4100-4C05-85BB-0E9087C56980}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>ZenType IKB</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>account-deletion/account-deletion.prd.md - Account Deletion Requirements</b:Title>
+    <b:Year>2025</b:Year>
+    <b:URL>https://github.com/imaginary-user-git/ZenType-ikb/account-deletion/account-deletion.prd.md</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>ZenType2025_7</b:Tag>
+    <b:SourceType>Misc</b:SourceType>
+    <b:Guid>{DB588F87-128D-45EA-A638-E86F0AAAD732}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>ZenType IKB</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>admin-panel/admin-panel.prd.md - Admin Panel Requirements</b:Title>
+    <b:Year>2025</b:Year>
+    <b:URL>https://github.com/imaginary-user-git/ZenType-ikb/admin-panel/admin-panel.prd.md</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>ZenType2025_8</b:Tag>
+    <b:SourceType>Misc</b:SourceType>
+    <b:Guid>{776CF698-DC9D-4D5E-A029-71362416E99E}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>ZenType IKB</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>admin-panel/admin-panel.scope.md - Admin Panel Scope</b:Title>
+    <b:Year>2025</b:Year>
+    <b:URL>https://github.com/imaginary-user-git/ZenType-ikb/admin-panel/admin-panel.scope.md</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>ZenType2025_9</b:Tag>
+    <b:SourceType>Misc</b:SourceType>
+    <b:Guid>{80E1EEC4-F803-46A2-AD9C-21AF7499F920}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>ZenType IKB</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>admin-panel/admin-panel.current.md - Implementation Status</b:Title>
+    <b:Year>2025</b:Year>
+    <b:URL>https://github.com/imaginary-user-git/ZenType-ikb/admin-panel/admin-panel.current.md</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>ZenType2025_10</b:Tag>
+    <b:SourceType>Misc</b:SourceType>
+    <b:Guid>{14E1615E-0922-4D7E-B720-0025BF42E043}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>ZenType IKB</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>admin-panel/AUDIT_LOGGING_SPECIFICATION.md - Audit System</b:Title>
+    <b:Year>2025</b:Year>
+    <b:URL>https://github.com/imaginary-user-git/ZenType-ikb/admin-panel/AUDIT_LOGGING_SPECIFICATION.md</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>ZenType2025_11</b:Tag>
+    <b:SourceType>Misc</b:SourceType>
+    <b:Guid>{6AA3CC18-4A6A-450E-B5F1-1A53258F065C}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>ZenType IKB</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>theme-system/theme-system.prd.md - Theme System Requirements</b:Title>
+    <b:Year>2025</b:Year>
+    <b:URL>https://github.com/imaginary-user-git/ZenType-ikb/theme-system/theme-system.prd.md</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>ZenType2025_12</b:Tag>
+    <b:SourceType>Misc</b:SourceType>
+    <b:Guid>{1F60E60B-7918-4A55-85B8-3EC925AA36F4}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>ZenType IKB</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>optimization/optimization.prd.md - Performance Optimization Plan</b:Title>
+    <b:Year>2025</b:Year>
+    <b:URL>https://github.com/imaginary-user-git/ZenType-ikb/optimization/optimization.prd.md</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>ZenType2025_13</b:Tag>
+    <b:SourceType>Misc</b:SourceType>
+    <b:Guid>{FE993352-F893-47AE-A990-6439E2493B57}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>ZenType IKB</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>optimization/OPTIMIZATION_COMPLETE.md - Optimization Results</b:Title>
+    <b:Year>2025</b:Year>
+    <b:URL>https://github.com/imaginary-user-git/ZenType-ikb/optimization/OPTIMIZATION_COMPLETE.md</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>ZenType2025_14</b:Tag>
+    <b:SourceType>Misc</b:SourceType>
+    <b:Guid>{C13CB01B-15EB-4A71-BD63-2888F707C650}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>ZenType IKB</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>firebase-migration/migration.current.md - Firebase Migration Status</b:Title>
+    <b:Year>2025</b:Year>
+    <b:URL>https://github.com/imaginary-user-git/ZenType-ikb/firebase-migration/migration.current.md</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>ZenType2025_15</b:Tag>
+    <b:SourceType>Misc</b:SourceType>
+    <b:Guid>{DE555AFE-316E-4DAD-B16C-48C38E58BBEB}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>ZenType IKB</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>WPM_ACCURACY_ANALYSIS.md - WPM Calculation Documentation</b:Title>
+    <b:Year>2025</b:Year>
+    <b:URL>https://github.com/imaginary-user-git/ZenType-ikb/WPM_ACCURACY_ANALYSIS.md</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>ZenType2025_16</b:Tag>
+    <b:SourceType>Misc</b:SourceType>
+    <b:Guid>{EBB7D33C-3330-47F8-BC09-A2A2653CE621}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>ZenType IKB</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>MONKEYTYPE_BEHAVIOR_FIX.md - Typing UX Documentation</b:Title>
+    <b:Year>2025</b:Year>
+    <b:URL>https://github.com/imaginary-user-git/ZenType-ikb/MONKEYTYPE_BEHAVIOR_FIX.md</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>ZenType2025_17</b:Tag>
+    <b:SourceType>Misc</b:SourceType>
+    <b:Guid>{D851B3DF-E7A2-4095-AF1D-998685BA4712}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>ZenType IKB</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>WORD_BASED_TYPING_IMPLEMENTATION_COMPLETE.md - Typing Engine</b:Title>
+    <b:Year>2025</b:Year>
+    <b:URL>https://github.com/imaginary-user-git/ZenType-ikb/WORD_BASED_TYPING_IMPLEMENTATION_COMPLETE.md</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>ZenType2025_18</b:Tag>
+    <b:SourceType>Misc</b:SourceType>
+    <b:Guid>{A90766C6-CBCF-4525-9DF4-754433693913}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>ZenType IKB</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>MODAL_SYSTEM_IMPLEMENTATION.md - Error Handling System</b:Title>
+    <b:Year>2025</b:Year>
+    <b:URL>https://github.com/imaginary-user-git/ZenType-ikb/MODAL_SYSTEM_IMPLEMENTATION.md</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>ZenType2025_19</b:Tag>
+    <b:SourceType>Misc</b:SourceType>
+    <b:Guid>{54A2FBD7-24CA-499F-B564-7E7366E3C512}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>ZenType IKB</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>AI_TEST_GENERATION_GUIDE.md - AI Generation Documentation</b:Title>
+    <b:Year>2025</b:Year>
+    <b:URL>https://github.com/imaginary-user-git/ZenType-ikb/AI_TEST_GENERATION_GUIDE.md</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>ZenType2025_20</b:Tag>
+    <b:SourceType>Misc</b:SourceType>
+    <b:Guid>{4118B70C-BEEA-4F68-A616-A567E620D8C5}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>ZenType IKB</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>DEBUG_GUIDE.md - Debugging System</b:Title>
+    <b:Year>2025</b:Year>
+    <b:URL>https://github.com/imaginary-user-git/ZenType-ikb/DEBUG_GUIDE.md</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>ZenType2025_21</b:Tag>
+    <b:SourceType>Misc</b:SourceType>
+    <b:Guid>{F0ACBD96-99D4-40BD-B9B8-CB000C43B8DD}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>ZenType IKB</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>DEPLOYMENT_GUIDE.md - Deployment Procedures</b:Title>
+    <b:Year>2025</b:Year>
+    <b:URL>https://github.com/imaginary-user-git/ZenType-ikb/DEPLOYMENT_GUIDE.md</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>ZenType2025_22</b:Tag>
+    <b:SourceType>Misc</b:SourceType>
+    <b:Guid>{DE85BA0A-DC53-4A05-ADA2-F538C555F1BE}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>ZenType IKB</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>FIREBASE_APP_HOSTING_PRODUCTION_DEPLOYMENT_NOV_2025.md - Production Deployment</b:Title>
+    <b:Year>2025</b:Year>
+    <b:URL>https://github.com/imaginary-user-git/ZenType-ikb/FIREBASE_APP_HOSTING_PRODUCTION_DEPLOYMENT_NOV_2025.md Source Code Files Referenced:</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>ZenType2025_23</b:Tag>
+    <b:SourceType>Misc</b:SourceType>
+    <b:Guid>{A12AFE36-A64C-4E97-8E5F-E7C7D6075D0D}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>ZenType Source</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>lib/firebase-admin.ts - Firebase Admin SDK Configuration</b:Title>
+    <b:Year>2025</b:Year>
+    <b:URL>https://github.com/imaginary-user-git/ZenType-ikb/lib/firebase-admin.ts</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>ZenType2025_24</b:Tag>
+    <b:SourceType>Misc</b:SourceType>
+    <b:Guid>{EF3B52A0-55D5-4A48-80A6-22982726B2FD}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>ZenType Source</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>lib/admin-middleware.ts - Admin Authorization Middleware</b:Title>
+    <b:Year>2025</b:Year>
+    <b:URL>https://github.com/imaginary-user-git/ZenType-ikb/lib/admin-middleware.ts</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>ZenType2025_25</b:Tag>
+    <b:SourceType>Misc</b:SourceType>
+    <b:Guid>{7C55B8EA-EE42-4898-85F8-0B2ED07C97E2}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>ZenType Source</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>functions/src/index.ts - Cloud Functions (generateAiTest, submitTestResult)</b:Title>
+    <b:Year>2025</b:Year>
+    <b:URL>https://github.com/imaginary-user-git/ZenType-ikb/functions/src/index.ts</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>ZenType2025_26</b:Tag>
+    <b:SourceType>Misc</b:SourceType>
+    <b:Guid>{0504A710-BC0D-4FA8-A3D8-9C0024310ED8}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>ZenType Source</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>functions/src/subscription-rate-limiter.ts - Rate Limiting Implementation</b:Title>
+    <b:Year>2025</b:Year>
+    <b:URL>https://github.com/imaginary-user-git/ZenType-ikb/functions/src/subscription-rate-limiter.ts</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>ZenType2025_27</b:Tag>
+    <b:SourceType>Misc</b:SourceType>
+    <b:Guid>{411F79F5-0A24-42FA-98E6-7C086075ACCB}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>ZenType Source</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>firestore.rules - Firestore Security Rules</b:Title>
+    <b:Year>2025</b:Year>
+    <b:URL>https://github.com/imaginary-user-git/ZenType-ikb/firestore.rules</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>ZenType2025_28</b:Tag>
+    <b:SourceType>Misc</b:SourceType>
+    <b:Guid>{F6879E4D-51D7-41BD-B52B-4390F9A24F9F}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>ZenType Source</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>app/login/page.tsx - Authentication Flow Implementation</b:Title>
+    <b:Year>2025</b:Year>
+    <b:URL>https://github.com/imaginary-user-git/ZenType-ikb/app/login/page.tsx</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>ZenType2025_29</b:Tag>
+    <b:SourceType>Misc</b:SourceType>
+    <b:Guid>{39ED5787-7A5D-4161-B9AF-AB71543DA7EF}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>ZenType Source</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>app/settings/page.tsx - User Settings with Account Deletion</b:Title>
+    <b:Year>2025</b:Year>
+    <b:URL>https://github.com/imaginary-user-git/ZenType-ikb/app/settings/page.tsx</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>ZenType2025_30</b:Tag>
+    <b:SourceType>ArticleInAPeriodical</b:SourceType>
+    <b:Guid>{6D5BD6D1-9FBB-499F-B9DC-5F4DF17349EB}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>ZenType Source</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>app/api/v1/user/export-data/route.ts - GDPR Data Export API</b:Title>
+    <b:Year>2025</b:Year>
+    <b:URL>https://github.com/imaginary-user-git/ZenType-ikb/app/api/v1/user/export-data/route.ts</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>ZenType2025_31</b:Tag>
+    <b:SourceType>Misc</b:SourceType>
+    <b:Guid>{20AA23AE-143E-4B83-BBCC-A9AEBF9BEBE1}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>ZenType Source</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>app/api/v1/user/delete-account/route.ts - Account Deletion API</b:Title>
+    <b:Year>2025</b:Year>
+    <b:URL>https://github.com/imaginary-user-git/ZenType-ikb/app/api/v1/user/delete-account/route.ts</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>ZenType2025_32</b:Tag>
+    <b:SourceType>Misc</b:SourceType>
+    <b:Guid>{B80C5C93-68F3-4E4E-B5FC-1B105D81AD36}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>ZenType Source</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>components/privacy/cookie-consent-banner.tsx - Cookie Consent System</b:Title>
+    <b:Year>2025</b:Year>
+    <b:URL>https://github.com/imaginary-user-git/ZenType-ikb/components/privacy/cookie-consent-banner.tsx</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>ZenType2025_33</b:Tag>
+    <b:SourceType>Misc</b:SourceType>
+    <b:Guid>{F8B3137E-F9C4-4D17-AFA9-BA43069E21D2}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>ZenType Source</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>context/AuthProvider.tsx - Authentication Context</b:Title>
+    <b:Year>2025</b:Year>
+    <b:URL>https://github.com/imaginary-user-git/ZenType-ikb/context/AuthProvider.tsx</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>ZenType2025_34</b:Tag>
+    <b:SourceType>Misc</b:SourceType>
+    <b:Guid>{2DF793F3-CE8F-4798-B91A-E408C3B31E0B}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>ZenType Source</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>hooks/useUserPreferences.ts - Theme/Font System Hook</b:Title>
+    <b:Year>2025</b:Year>
+    <b:URL>https://github.com/imaginary-user-git/ZenType-ikb/hooks/useUserPreferences.ts</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>ZenType2025_35</b:Tag>
+    <b:SourceType>Misc</b:SourceType>
+    <b:Guid>{DCECC99D-B16C-4614-8D8B-4BA9B0D99827}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>ZenType Source</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>next.config.mjs - Next.js Configuration</b:Title>
+    <b:Year>2025</b:Year>
+    <b:URL>https://github.com/imaginary-user-git/ZenType-ikb/next.config.mjs</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>ZenType2025_36</b:Tag>
+    <b:SourceType>Misc</b:SourceType>
+    <b:Guid>{ED39E564-2EB6-411C-8C51-51F525151CB8}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>ZenType Source</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>apphosting.yaml - Firebase App Hosting Configuration</b:Title>
+    <b:Year>2025</b:Year>
+    <b:URL>https://github.com/imaginary-user-git/ZenType-ikb/apphosting.yaml</b:URL>
+  </b:Source>
+  <b:Source>
+    <b:Tag>ZenType2025_37</b:Tag>
+    <b:SourceType>Misc</b:SourceType>
+    <b:Guid>{BDCBCAB4-35DE-4B10-84F6-6D4B1899240F}</b:Guid>
+    <b:Author>
+      <b:Author>
+        <b:NameList>
+          <b:Person>
+            <b:Last>ZenType Source</b:Last>
+          </b:Person>
+        </b:NameList>
+      </b:Author>
+    </b:Author>
+    <b:Title>firebase.json - Firebase Project Configuration</b:Title>
+    <b:Year>2025</b:Year>
+    <b:URL>https://github.com/imaginary-user-git/ZenType-ikb/firebase.json</b:URL>
+  </b:Source>
+</b:Sources>

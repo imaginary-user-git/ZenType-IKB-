@@ -1,0 +1,70 @@
+TITLE PAGE
+
+
+VILNIUS UNIVERSITY
+KAUNAS FACULTY
+INSTITUTE OF SOCIAL SCIENCES AND APPLIED INFORMATICS
+
+
+
+[Student Full Name]
+
+
+
+DEVELOPMENT OF A SECURE, AI-ENHANCED WEB-BASED 
+TYPING PERFORMANCE ASSESSMENT SYSTEM
+
+
+
+Bachelor's Thesis
+
+Information Systems and Cyber Security Study Programme
+State code 6121BX003
+
+
+
+Supervisor: [Title, Name Surname]
+
+
+
+Kaunas, 2025
+
+
+
+---
+RESEARCH LOG:
+
+Source: Official VU programme documents (vu.lt, apply.vu.lt, epublications.vu.lt)
+Date verified: Research conducted via Playwright browser
+
+KEY FINDINGS VERIFIED:
+1. State code: 6121BX003 (NOT 6121BX012 as initially stated)
+   - Confirmed in multiple official VU PDFs and application system
+   - Example: "6121BX003. B. Computing. B04 Informatics Engineering. 
+     Information Systems and Cyber Security (in Kaunas)"
+
+2. Programme details:
+   - Study field: Computing (Informatics Sciences)
+   - Study direction: Informatics Engineering (B04)
+   - Qualification: Bachelor of Computing (Informatikos mokslų bakalauras)
+   - Duration: 3.5 years (210 ECTS credits)
+   - Language: English
+   - Faculty: Kaunas Faculty (VU KnF)
+   - Institute: Institute of Social Sciences and Applied Informatics (ISSAI)
+
+3. University details:
+   - Full name: Vilniaus universitetas (Vilnius University)
+   - Institutional Code: 211950810
+   - Erasmus Code: LT VILNIUS01
+   - Address: Muitinės g. 8, LT-44280 Kaunas
+
+4. Study Programme Committee Chair (2025):
+   - Doc. dr. Ilona Veitaitė
+
+Sources consulted:
+- https://www.knf.vu.lt/stojantiesiems/bakalauro-studijos/informacijos-sistemos-ir-kibernetine-sauga-anglu-k
+- https://www.vu.lt/en/studies/bachelor-and-integrated-studies/information-systems-and-cyber-security
+- https://apply.vu.lt/courses/course/74-information-systems-and-cyber-security
+- Official VU programme lists (PDF documents)
+- Published bachelor's thesis from epublications.vu.lt showing correct format
+

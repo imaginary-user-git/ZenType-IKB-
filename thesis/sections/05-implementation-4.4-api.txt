@@ -1,0 +1,51 @@
+4.4. API Implementation
+
+
+Building the API felt like constructing two parallel systems that needed to work together seamlessly. Next.js API Routes handle most client requests, but Firebase Cloud Functions take over whenever security requirements get serious. The split made sense once I understood why, but getting there took some false starts.
+
+
+4.4.1. API Route Handlers
+
+Next.js places API routes inside the app/api folder. Each route.ts file exports functions named after HTTP methods. Export a GET function, you handle GET requests. Export POST, you handle POST. The framework figures out the routing from the folder structure.
+
+The v1/tests route demonstrates the pattern. It lives at app/api/v1/tests/route.ts and handles GET requests for practice tests. Query parameters come from request.nextUrl.searchParams. Difficulty, timeLimit, category - each parameter filters the Firestore query. Pagination uses cursor-based approach because offset pagination becomes expensive with large datasets.
+
+Request handling follows a consistent flow. Extract parameters first, validate them, build the database query, execute it, transform the results, return JSON. Error handling wraps the entire sequence. If anything fails, the response includes an error message and appropriate HTTP status code.
+
+Logging happens at key points throughout each handler. Request received, parameters extracted, query built, results returned. These logs became essential during debugging when requests failed mysteriously. The structured-logger module formats them consistently with correlation IDs that trace requests through the system.
+
+Response structures stay consistent across endpoints. Success responses include the data and any pagination tokens. Error responses include error codes and human-readable messages. Clients can rely on these shapes without checking which endpoint they called.
+
+CORS configuration lives at the framework level. Next.js API routes on Vercel are same-origin by default, which prevents cross-site request forgery without additional configuration. Firebase Cloud Functions handle their own CORS for the callable functions through Firebase's built-in mechanisms.
+
+
+4.4.2. Cloud Functions
+
+Some operations can't run in API routes. Anything that needs elevated permissions, writes to protected collections, or calls external APIs with secrets goes through Cloud Functions. The functions folder contains its own Node.js project with separate package.json and TypeScript configuration.
+
+Firebase's onCall trigger creates callable functions that the client invokes through the Firebase SDK rather than raw HTTP requests. Authentication happens automatically - Firebase validates the JWT and provides the user's UID to the function. No manual token verification needed.
+
+The AI test generation function demonstrates the pattern. Client calls it through the callable interface. Function receives context with the authenticated user's information. It checks rate limits by querying the subscriptions collection. If the user has remaining quota, it proceeds. If not, it throws an HttpsError with an appropriate code.
+
+Secret management uses Firebase's defineSecret function. The Gemini API key never appears in code or version control. Firebase injects it at runtime based on environment configuration. Accessing the secret requires declaring it as a dependency when defining the function.
+
+Error handling in Cloud Functions works differently than in API routes. Throwing HttpsError with specific codes like unauthenticated, invalid-argument, or resource-exhausted communicates the problem to clients in a structured way. The Firebase SDK on the client side interprets these codes and provides useful error messages.
+
+The onDocumentCreated trigger runs whenever new documents appear in specified collections. Test results trigger leaderboard updates. Creating a result document automatically runs the function that recalculates rankings. This event-driven approach keeps the leaderboard current without requiring explicit API calls.
+
+Global options at the top of the functions file set constraints. MaxInstances limits concurrent function invocations to control costs. Region setting places functions in europe-west4 for GDPR compliance, keeping data processing within European datacenters.
+
+Deployment happens separately from the Next.js application. Firebase CLI deploys functions to Firebase's infrastructure. The two systems - Vercel hosting the Next.js app and Firebase running the functions - communicate through HTTP calls and database triggers.
+
+
+4.4.3. Summary
+
+The API architecture splits responsibilities based on trust and capability requirements. Public data queries go through Next.js API routes where authentication is optional and database access follows security rules. Protected operations requiring elevated permissions flow through Cloud Functions where server-side logic enforces business rules.
+
+This hybrid approach emerged from practical needs. Early versions put everything in API routes, which worked until I needed to write to admin-only collections. Moving those operations to Cloud Functions solved the permission problem while keeping simple queries fast and straightforward in API routes.
+
+The separation creates some complexity. Two deployment pipelines, two logging systems, two ways of handling errors. But the security guarantees make the tradeoff worthwhile. Users can't upgrade their own subscriptions by crafting malicious requests because subscription writes happen exclusively in Cloud Functions that verify admin claims.
+
+
+
+

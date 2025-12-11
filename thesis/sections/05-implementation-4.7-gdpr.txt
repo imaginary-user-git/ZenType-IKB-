@@ -1,0 +1,57 @@
+4.7. GDPR Compliance Implementation
+
+Honestly, I thought GDPR would be the easy part. Throw up a cookie banner, add a delete button somewhere, done. That's not how it works. When I dug into the actual regulation, I found myself reading about data portability, consent audit trails, and something called the Right to Erasure. Each one needed real implementation work, not just UI checkboxes.
+
+
+4.7.1. Firebase Delete User Data Extension
+
+Here's where I got lucky. Firebase has an extension called Delete User Data that handles most of the heavy lifting for account deletion. I initially tried building a manual deletion flow - query each collection, find matching documents, delete them one by one. That approach broke on my second test when I realized I'd forgotten about the subscriptions collection. Miss one collection and you're technically non-compliant.
+
+So I installed the official extension instead. It runs in europe-west1 (Belgium), which matters because that's EU territory and my users are mostly European. When someone deletes their Firebase Auth account, the extension automatically triggers and wipes their data from Firestore.
+
+The configuration took some thought. I pointed it at four paths: profiles/{UID}, testResults/{UID}, aiGeneratedTests/{UID}, and subscriptions/{UID}. But what about future collections? That's where auto-discovery comes in. I enabled it with depth 5, and told it to search for fields like userId, uid, and createdBy. If I add a new collection next month and forget to update the deletion config, the extension should still catch it.
+
+Three Cloud Functions power this thing: clearData kicks off the process, handleSearch hunts for orphaned data, and handleDeletion actually removes documents. They run in parallel, which keeps deletion fast even for users with hundreds of test results.
+
+
+4.7.2. User Self-Deletion Flow
+
+The extension is great, but users need a way to trigger it. I put the delete button in Settings (app/settings/page.tsx) with several safeguards because account deletion is permanent and I really didn't want support emails from people who misclicked.
+
+The first safeguard is dead simple: type DELETE to confirm. Can't accidentally fat-finger that one. The second safeguard is re-authentication. Password users enter their password, Google OAuth users go through a popup. I detect which type they are from user.providerData[0].providerId and show the right UI.
+
+That re-authentication isn't just theatrics. My API checks the auth_time claim on incoming tokens. If someone authenticated more than five minutes ago, the delete request fails. This blocks an attacker who somehow grabbed an old session token - they'd still need the actual password to complete deletion.
+
+After re-authentication succeeds, the frontend calls my delete-account endpoint with a fresh ID token. Server-side, I verify everything again (never trust the client), log the action for GDPR audit purposes, then call getAuth(app).deleteUser(uid). That one call triggers the extension, and all the user's Firestore data disappears automatically.
+
+I spent way too much time on error messages. Wrong password, too many attempts, popup closed, popup blocked - each case needed its own human-readable explanation. The goal was telling users what to do next, not just "Error occurred."
+
+
+4.7.3. Cookie Consent System
+
+My cookie banner follows CookieYes patterns that our IT department suggested. It shows up after a one-second delay - that pause prevents the page from shifting around while the banner loads.
+
+I set up four consent categories: strictly necessary (always on, users can't disable it), functional (saves theme preferences), analytics (Google Analytics), and advertising (not used yet but the infrastructure exists). Users get three options: accept all, accept necessary only, or open settings and pick exactly what they want.
+
+Consent saves to localStorage immediately so the banner disappears fast. When users are logged in, it also syncs to Firestore with a full audit trail: timestamp, IP address, user agent, and a version number for the consent schema. That trail proves when consent was granted and what exactly the user agreed to.
+
+One thing I got right from day one: no pre-checked boxes for optional consent. GDPR explicitly prohibits that trick. Everything starts at false except strictly necessary.
+
+
+4.7.4. Data Export
+
+People have the right to download their own data - that's Article 15. My export endpoint (app/api/v1/user/export-data/route.ts) pulls from every relevant collection: profile, test results, AI-generated tests, consent records, even auth metadata like account creation date.
+
+The response is a JSON file with extra GDPR fields: when the export happened, which regulation applies, legal basis for each data category, and info about the data processor (Google Cloud Platform running in EU). Content-Disposition forces the browser to download it as a file.
+
+Security-wise, the endpoint only returns data where userId equals the authenticated user. You can't request someone else's export - the ID token check prevents that server-side.
+
+
+4.7.5. Summary
+
+Looking back, the Firebase extension saved me weeks of debugging. Cascading deletion, handling partial failures, finding orphaned documents - the extension deals with all of that.
+
+Cookie consent and data export took longer than expected. Not because the code was complicated, but because getting the UX right is tricky. Clear explanations, helpful error messages, flows that actually make sense to users who've never heard of GDPR. That's where the real time went.
+
+
+

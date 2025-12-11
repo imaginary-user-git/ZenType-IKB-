@@ -1,0 +1,141 @@
+1.4. Requirements for the New System
+
+
+Analytical work led here. Problem understood. Solutions examined. Technologies picked. Now what should the system actually do? This section gets specific.
+
+Requirements matter. Vague goals produce vague results. "Make it good" isn't a requirement. "Users must complete a typing test in under 60 seconds" is. Clear targets. Measurable outcomes.
+
+
+1.4.1. Functional Requirements
+
+What the system must do. Core behaviours. User interactions. Feature checklist.
+
+FR1: User Registration and Authentication
+- Users create accounts with email and password
+- Google Sign-In supported as alternative
+- Password reset via email available
+- Account deletion fully removes user data
+- Email verification optional but encouraged
+
+FR2: Typing Test Execution
+- Tests present text passages for users to type
+- Real-time character comparison shows errors immediately
+- Timer tracks duration (configurable: 30s, 60s, 120s, or text-complete)
+- Test can be paused (optional feature)
+- Test can be abandoned without saving
+
+FR3: Performance Calculation
+- Words Per Minute (WPM) calculated on test completion
+- Accuracy percentage tracked
+- Raw WPM vs corrected WPM both available
+- Results displayed immediately after test ends
+
+FR4: AI-Generated Content
+- Users can request custom topic passages
+- AI generates appropriate difficulty text
+- Content suitable for typing practice (no problematic material)
+- Fallback to premade passages if AI fails
+
+FR5: History and Progress Tracking
+- All completed tests stored in user profile
+- Historical performance viewable (graphs, lists)
+- Progress over time visible
+- Statistics summarised (average WPM, best score, tests taken)
+
+FR6: Leaderboards
+- Global rankings by WPM
+- Filtering by time period (daily, weekly, all-time)
+- Anonymous participation option (display name configurable)
+
+FR7: User Preferences
+- Theme selection (dark/light mode)
+- Sound effects toggle
+- Keyboard layout options
+- Difficulty preferences saved
+
+FR8: Responsive Interface
+- Works on desktop browsers
+- Works on tablet devices
+- Mobile support for viewing (typing on phone impractical but possible)
+
+
+1.4.2. Non-Functional Requirements
+
+How the system should perform. Quality attributes. Not features but standards.
+
+NFR1: Performance
+- Test page loads in under 3 seconds on average connection
+- Keystroke processing latency under 50ms
+- API responses under 500ms for non-AI requests
+- AI text generation under 5 seconds
+
+NFR2: Availability
+- System available 99% uptime monthly
+- Firebase handles most reliability concerns
+- Graceful degradation if AI service unavailable
+- Offline mode not required (typing tests need fresh content)
+
+NFR3: Scalability
+- Handles 100 concurrent users minimum
+- Firebase auto-scaling for traffic spikes
+- Database structure supports growth to 10,000+ users
+- Cloud Functions scale with demand
+
+NFR4: Usability
+- New users complete first test without instructions
+- Key actions achievable in 3 clicks or fewer
+- Consistent interface patterns throughout
+- Accessibility considered (keyboard navigation, colour contrast)
+
+NFR5: Compatibility
+- Chrome, Firefox, Safari, Edge supported
+- Modern browsers only (ES6+ JavaScript required)
+- No Internet Explorer support
+- Responsive design covers 320px to 2560px widths
+
+NFR6: Maintainability
+- TypeScript for type safety and documentation
+- Component-based architecture (reusable pieces)
+- Consistent code style (ESLint, Prettier)
+- Clear folder structure
+
+
+1.4.3. Security Requirements
+
+Protection measures. Data safety. User trust.
+
+SR1: Authentication Security
+- Passwords hashed using industry-standard algorithms (bcrypt via Firebase)
+- Sessions expire after inactivity
+- Multi-factor authentication available (via Firebase)
+- OAuth 2.0 for third-party login
+
+SR2: Data Protection
+- All traffic encrypted via HTTPS
+- Database encrypted at rest
+- User data not shared with third parties (except AI generation necessity)
+- Personal data minimised
+
+SR3: Access Control
+- Users access only their own data
+- Admin functions protected by role-based access
+- API endpoints authenticated
+- CORS configured correctly
+
+SR4: GDPR Compliance
+- Users can view their stored data
+- Users can request data deletion
+- Users can export their data
+- Privacy policy clearly explains data usage
+- Consent obtained at registration
+
+SR5: Input Validation
+- All user inputs sanitised
+- SQL/NoSQL injection prevented
+- XSS attacks mitigated
+- Rate limiting prevents abuse
+
+Requirements complete. Not exhaustive but sufficient. Covers what matters. Implementation chapters will show how these were met.
+
+
+

@@ -1,0 +1,68 @@
+1. ANALYTICAL PART
+
+1.1. Analysis of the Problem Domain
+
+
+1.1.1. Typing Proficiency in the Digital Era
+
+Typing speed matters more now than ever. Remote work exploded. COVID pushed everyone online. Now? Can't go back. Pew Research says 35% of remote-capable workers do it full-time. That's a lot of keyboards.
+
+But here's the thing. Basic digital skills? Missing for many. World Economic Forum puts it at around a third of workers. They lack fundamental computer competence. Typing included. Big problem when everything's digital.
+
+Speed differences are real. Average person types maybe 40 WPM. Professional typists? 65-75 WPM. Transcriptionists and court reporters? Over 200 WPM with specialised equipment. Gap's massive.
+
+Why does this matter for work? Simple. Faster typing means more output. Less cognitive load on the mechanical part. More brainpower for actual thinking. Studies back this up. Touch typing correlates with better writing quality. Not just speed - quality.
+
+Schools struggle here. Formal typing instruction? Mostly gone. Kids learn by pecking at phones. Then they hit the workforce. Hunt and peck. Two fingers. Staring at keys. Inefficient.
+
+This creates opportunity. People want to improve. They search for typing tests. They want feedback. They want practice. Market exists. Question is: what kind of tool serves them best?
+
+
+1.1.2. Characteristics of Typing Assessment Systems
+
+Typing test platforms share common DNA. Text appears. User types it. System measures. Sounds simple. It's not.
+
+Core metrics. WPM - words per minute. Industry standard. But calculated how? Different platforms, different methods. Raw WPM vs Net WPM. Errors handled differently. Some penalise. Some don't. Confusing for users comparing scores across platforms.
+
+Accuracy measurement. Percentage of correct characters. Or correct words. Or both. Real-time feedback vs end-of-test summary. Each approach has trade-offs. Immediate feedback can stress users. Delayed feedback loses teaching moments.
+
+Test content matters. Random words? Sentences? Quotes? Code snippets? Each tests different skills. Random words isolate pure typing. Sentences add punctuation and flow. Code adds symbols and formatting. Good platforms offer variety.
+
+User experience elements. Clean interface or cluttered? Dark mode option? Customisable fonts? Sound effects? These seem trivial. They're not. Users practise for hours. Small annoyances compound.
+
+Progress tracking. History of attempts. Charts and graphs. Personal bests. Streaks. Gamification. These features drive engagement. Without them? Users test once and leave. With them? They come back.
+
+Account systems. Guest mode vs registration. Social login options. Data portability. Privacy controls. Each decision has implications. More features means more data. More data means more responsibility.
+
+
+1.1.3. AI Integration in Educational Software
+
+AI in education isn't new anymore. ChatGPT changed everything. November 2022. Suddenly everyone paid attention. But AI-assisted learning existed before. Just quieter.
+
+What can AI do for typing practice? Content generation. Endless fresh text. No repeating the same passages. Personalised difficulty. Topic preferences. User asks for programming-related text? AI delivers. Medical terminology? Done.
+
+Current landscape. Most typing platforms don't use AI. They rely on static content. Curated quotes. Public domain texts. Works fine. But limited. Users exhaust the content eventually.
+
+Challenges with AI content. Quality control. AI can produce nonsense. Grammatically correct nonsense, but still. Needs guardrails. Prompt engineering. Content filtering. Not trivial to implement well.
+
+Cost considerations. API calls cost money. Per-token pricing. High-volume usage adds up fast. Rate limiting becomes necessary. Free tier vs premium tier decisions. Business model implications.
+
+Latency issues. User clicks generate. Waits for API response. Network delay. Processing delay. User gets impatient. Caching helps. Pregeneration helps. But complexity increases.
+
+Privacy angle. AI requests go to external servers. User preferences revealed. Topic choices logged somewhere. GDPR implications. Need clear policies. User consent. Data handling transparency.
+
+Benefits worth the hassle? Potentially. Fresh content keeps users engaged. Personalisation improves relevance. Competitive advantage over static-content platforms. Trade-offs exist. Implementation requires care.
+
+
+1.1.4. Summary of Problem Domain Analysis
+
+Key points from this analysis. Digital skills gap exists. Typing proficiency matters for productivity. Market opportunity is clear.
+
+Existing solutions work but have limits. Static content gets stale. AI integration offers freshness. Privacy concerns need addressing. User experience determines engagement.
+
+Technical requirements emerging. Real-time metrics. Accurate WPM calculation. Progress tracking. Account management. AI content generation with safeguards. GDPR compliance throughout.
+
+This sets the stage. Next section examines specific existing solutions. What they do well. Where they fall short. Competitive landscape mapping.
+
+
+

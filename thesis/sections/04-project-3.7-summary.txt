@@ -1,0 +1,25 @@
+3.7. Summary of Project Part
+
+
+Looking back at this chapter, what strikes me is how every decision connects to the others. Pick a different database and the security model changes. Choose a different AI provider and rate limiting works differently. Each section covered a piece, but they're really one system that happened to be easier to explain in parts.
+
+The architecture choice set everything else in motion. Going serverless with Firebase meant I didn't spend weeks configuring infrastructure. That time went into features instead. It also meant accepting Firebase's way of doing things - Firestore's document model, their authentication flow, their rules syntax. Not always my first choice on how things should work, but consistent and well-documented choices that somebody else debugged already.
+
+The database design section showed how Firestore's structure influenced data modeling. NoSQL doesn't mean "no schema" - it means thinking about access patterns before deciding how to store things. Those eleven collections emerged from asking "what queries will I need?" rather than "what entities exist?" The denormalization that would horrify database professors makes the application faster and cheaper to run.
+
+API design became surprisingly important once real features started emerging. Early versions had endpoints appearing randomly wherever I needed functionality. Migrating to the organized structure took effort, but now finding code is predictable. The error handling patterns established there propagate throughout - users see friendly messages while I get detailed logs for debugging.
+
+UI design was where design component libraries proved their worth. Building everything from scratch would have taken months. Shadcn/ui and 21st.dev provided the foundation, but customization made ZenType look like its own product rather than a template. The glass morphism theme decisions affected every visual element, creating coherence across pages that took deliberate effort to achieve.
+
+Security stopped being an afterthought once I understood Firebase Custom Claims. The admin panel, subscription management, rate limiting - these all build on the same identity foundation. A user is authenticated. Their token contains claims. Every protected operation checks those claims. Simple pattern, applied consistently, creates security that's hard to break without being hard to use.
+
+AI integration taught me the most about working with external services. Gemini doesn't always return valid JSON. Prompts that work perfectly on test data fail with edge cases. Building reliability on top of probabilistic outputs required thinking about failure modes I'd never considered. The rate limiting wasn't about cost - though that mattered - but about preventing abuse from automated scripts.
+
+What I didn't expect was how much this project taught about software engineering beyond just coding. Reading Firebase documentation for hours before writing anything. Sketching database schemas on paper. Actually thinking about what happens when things go wrong. My coursework covered these topics theoretically. Building something real made them stick.
+
+The implementation section comes next, where these designs become actual code. The planning documented here made that implementation dramatically smoother than my initial attempts. Not smooth - software development is never smooth - but manageable. Problems could be isolated to specific layers. Debugging meant checking one thing at a time rather than wondering where to even start.
+
+Whether these exact technical choices would work for another project depends entirely on context. A typing test application for thousands of users might need different infrastructure. An enterprise system would require different security considerations. But the approach - thinking through architecture before coding, documenting decisions for future reference, accepting trade-offs consciously rather than accidentally - that applies universally. This chapter captures what I learned about planning before building, and why that planning matters.
+
+
+

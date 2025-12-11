@@ -1,0 +1,66 @@
+4.10. User and Administrator Guides
+
+Documentation matters more than developers usually admit. I wrote these guides partly to fulfill thesis requirements, but they've already saved me time when testing new features - having a reference for how things should work beats trying to remember every flow.
+
+
+4.10.1. User Guide
+
+Getting Started
+
+Anyone can try ZenType without an account. Visit the home page, click "Begin Your Practice," and you're immediately in the test selection screen. Pick any practice test and start typing. This guest mode helped me test anonymously and shows new visitors what the app does before asking them to register.
+
+Creating an account unlocks more features: test history, progress charts, and AI-generated tests. The signup page offers two paths - email/password registration or Google OAuth. I recommend Google sign-in because it's faster and means one less password to remember. Either way, email verification isn't required - I wanted to reduce friction for new users.
+
+Taking a Typing Test
+
+The test page has three tabs: Practice, AI Generated, and History. Practice tests are pre-made content organized by topic (technology, nature, sports, science) and difficulty (easy, medium, hard). Select a test card to see details, then click "Start Typing" when ready.
+
+The timer begins when you type the first character. Type the displayed text as accurately as possible. Correct characters appear green, mistakes appear red. The stats bar updates in real-time showing current WPM, accuracy percentage, and remaining time. When time expires or you finish the text, results save automatically.
+
+AI Generated tests let you create custom content. Enter a topic (anything you want to practice), select difficulty and duration, then click "Generate AI Test." The system creates unique text matching your parameters. Premium users can generate unlimited tests; free users get five per day.
+
+Understanding Your Results
+
+After each test, check your dashboard for updated stats. The progress charts show WPM and accuracy trends over time. Average WPM, total tests completed, and current rank appear in the stats cards. Ranks progress from E (beginner) through D, C, B, A, to S (expert).
+
+The history tab on the test page shows all previous attempts. Each entry displays the date, test type, WPM achieved, and accuracy. Clicking an entry reveals more details about that specific test.
+
+Managing Your Account
+
+Settings are available from the user menu in the header. Theme preferences (ten options from Matrix Code to Soft Lavender) and font choices (five monospace, five decorative) save to your profile. Toggle sound effects and visual feedback based on your preference.
+
+Privacy settings live on a dedicated page. View your stored data by clicking "Export My Data" - this downloads a JSON file containing everything ZenType knows about you. To delete your account, navigate to the danger zone section in settings, type DELETE, re-authenticate with your password or Google popup, and confirm. All data disappears within minutes.
+
+
+4.10.2. Administrator Guide
+
+Admin access requires a special account with the admin claim set in Firebase. My setup uses two admin levels: regular admin (can view dashboards and user data) and super admin (can modify roles and delete users).
+
+Admin Dashboard
+
+The admin panel is accessible at /admin from the main navigation when logged in as an admin. The dashboard shows aggregate statistics: total users, tests taken today, AI tests generated this week, and subscription revenue if applicable.
+
+User management lives under /admin/users. Search for users by email or username. Click a user card to see their complete profile: account creation date, last login, test history, subscription status, admin claims. Super admins can promote users to admin status or revoke existing admin access.
+
+The analytics section displays usage patterns: peak hours, popular test topics, average session duration. These metrics help understand how people actually use the application.
+
+Audit Logs
+
+Every sensitive action gets logged. Navigate to /admin/audit-log to see the complete audit trail. Filter by action type (user signup, password change, account deletion), date range, or specific user. Each log entry includes timestamp, correlation ID, IP address, and action details.
+
+The audit log is especially important for GDPR compliance. If a user requests information about their data processing, the audit log proves exactly what happened and when.
+
+Content Management
+
+Premade tests are managed through Firestore directly - there's no admin UI for test creation yet. To add a new practice test, insert a document into the test_contents collection with content, difficulty, timeLimit, topic, and language fields. The test appears automatically in the practice tab.
+
+AI generation parameters can be tuned in the Cloud Function configuration, but this requires code changes and redeployment. Adjusting word counts per duration or temperature settings affects all generated content.
+
+Troubleshooting
+
+Most issues stem from deployment sync problems. If users report features not working, first check that the frontend version matches expectations. The footer displays the build timestamp. If it's outdated, trigger a new deployment from Firebase App Hosting.
+
+CORS errors in the browser console indicate misconfigured Cloud Functions. Verify the production URL appears in the allowed origins list for all functions. After updating, redeploy with firebase deploy --only functions.
+
+
+

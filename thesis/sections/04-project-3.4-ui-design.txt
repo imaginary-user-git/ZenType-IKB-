@@ -1,0 +1,86 @@
+3.4. User Interface Design
+
+When I started building ZenType's interface, I had one guiding principle: keep the focus on typing. Every design decision circles back to that. Too many typing applications clutter their screens with stats, buttons, and options that distract from the core experience. I wanted something cleaner.
+
+The foundation came from shadcn/ui, which is less a traditional component library and more a collection of accessible, customizable React components you can copy directly into your project. Their philosophy matched mine - they describe it as "a set of beautifully-designed, accessible components and a code distribution platform" where "the top layer of your component code is open for modification" (ui.shadcn.com/docs). That openness mattered because I knew I'd need to customize heavily for a typing-focused application.
+
+
+3.4.1. Component Architecture and Prebuilt Integration
+
+Rather than building everything from scratch, I assembled ZenType's interface from multiple component sources. The components.json configuration file shows the setup - I'm using the "new-york" style variant with React Server Components enabled, TypeScript, and Tailwind CSS variables for theming (components.json, lines 1-20).
+
+The core UI components come from shadcn/ui, built on top of Radix UI primitives. Looking at my package.json (lines 14-30), I'm using quite a few Radix packages: accordion, alert-dialog, avatar, checkbox, dialog, dropdown-menu, label, popover, select, switch, tabs, toast, and tooltip. Each handles accessibility automatically - keyboard navigation, focus management, ARIA attributes - which saved weeks of development time.
+
+For the progress tracking charts on the dashboard, I found what I needed on 21st.dev, a community component marketplace. They have a whole category of chart components under their "progress chart" search (21st.dev/community/components/search?q=progress+chart). The component I adapted uses Recharts under the hood - that's the "composable charting library built on React components" that's become standard for React data visualization (recharts.org). What I liked about the 21st.dev approach was getting a styled, ready-to-use component rather than configuring Recharts from scratch.
+
+Looking at my actual implementation (components/ui/line-chart.tsx, lines 1-100), you can see how I adapted the chart component. It wraps Recharts primitives with a ChartContext system that manages configuration, theming, and tooltip styling. The component includes automatic dark mode support through CSS variables - something I had to add because the original didn't handle theme switching as gracefully as I needed.
+
+
+3.4.2. Progress Chart Customizations
+
+The progress chart for the dashboard (components/dashboard/progress-chart.tsx) tracks WPM and accuracy over time. Here's what I modified from the original 21st.dev base:
+
+I created custom tooltips that show more context than the default. When you hover over a data point, you see the date, the exact WPM or accuracy value, and the time of the test (lines 44-77). The original just showed the number. I also added custom color schemes - #00BFFF for WPM (the "ZenType blue") and #5D3FD3 for accuracy (the secondary purple). Those colors appear in the chart config objects (lines 23-36).
+
+The empty state handling was entirely custom. When there's no data yet, the component shows a friendly message with a TrendingUp icon rather than a broken or confusing chart (lines 88-99). Small detail, but important for new users.
+
+One technical challenge: I wanted subtle glow effects on the chart lines. The SVG filter definitions (lines 146-164) create drop shadows with the theme colors. Getting the blur values right took some trial and error - too much looks gaudy, too little doesn't add any depth.
+
+
+3.4.3. Typing Interface Design
+
+The typing test interface required the most original work. There's no component library for "typing test with real-time character highlighting" - that's specialized enough that I built it from scratch.
+
+The central design decision was a dark background with monospaced text. According to my theme system documentation (docs/theme-system/theme-system.current.md), I implemented 10 different typing themes ranging from standard (subtle gradients) to vibrant multi-color options. All themes work in both light and dark modes.
+
+The glass card effect that appears throughout the app uses CSS custom properties for cross-theme consistency. Looking at globals.css (lines 45-52 and 84-92), I defined glassmorphism variables: --glass-bg, --glass-border, --glass-shadow, and --glass-blur. These change between light and dark modes to maintain readability. Light mode uses 70% white opacity with a 15px blur; dark mode uses 40% dark opacity with a 20px blur.
+
+One problem I hit: the glass-card CSS class was overriding gradient backgrounds in the typing area. The theme system documentation (docs/theme-system/theme-system.current.md, lines 72-96) explains the fix - I had to remove the glass-card class from certain elements and manually apply the border and shadow styles that I actually wanted.
+
+
+3.4.4. Virtual Keyboard Component
+
+I added a virtual keyboard component that highlights the current key you're supposed to type (components/ui/virtual-keyboard.tsx). It's a simple implementation - three rows of letter keys plus a spacebar, with the active key getting the primary color treatment and a subtle scale transform.
+
+The component is optional and togglable in settings. Some users find it helpful for learning touch typing; others find it distracting. Making it optional was the right call.
+
+
+3.4.5. Theme and Font Customization
+
+The customization system turned out more complex than expected. According to my theme documentation (docs/theme-system/theme-system.current.md, lines 42-56), the final implementation includes 10 themes and 10 fonts. The fonts split into two categories: 5 monospaced fonts for traditional typing (Fira Code, JetBrains Mono, Source Code Pro, Roboto Mono, Ubuntu Mono) and 5 decorative fonts for users who want something different (Playfair Display, Lobster, Pacifico, Merriweather, Righteous).
+
+The font choices are defined in globals.css (lines 97-110) using CSS custom properties. This approach means changing fonts at runtime requires no JavaScript - just swapping the CSS variable value.
+
+One font caused problems: Bebas Neue. It's an all-caps display font, which made it impossible for users to distinguish capital letters from lowercase during typing tests. I replaced it with Merriweather (theme-system.current.md, lines 99-103). Small oversight, important fix.
+
+
+3.4.6. Dark and Light Mode Implementation
+
+Theme switching uses next-themes, a library specifically for Next.js applications (components/theme-provider.tsx). The implementation is minimal - just wrapping the app with NextThemesProvider - but the CSS variable system does the heavy lifting.
+
+The light mode styling required extra attention. My styling documentation (docs/ui/styling-system.md, lines 79-105) notes that development happened primarily in dark mode, leaving light mode as an afterthought initially. I went back and fixed contrast issues, particularly around the glass morphism effects that became too transparent in light mode.
+
+
+3.4.7. Responsive Considerations
+
+I kept the responsive approach simple. The typing interface works best on desktop or tablet screens - trying to do touch typing on a phone doesn't make much sense. The layout uses Tailwind's responsive utilities for basic adjustments, but I focused design effort on the 1024px+ viewport where most users will practice.
+
+
+[IKB Sources Used]
+- components.json - shadcn/ui configuration
+- package.json (lines 1-70) - dependencies including Radix UI, Recharts, next-themes
+- components/ui/line-chart.tsx (291 lines) - Chart component implementation
+- components/dashboard/progress-chart.tsx (353 lines) - Progress chart customization
+- components/ui/glass-card.tsx (23 lines) - Glass morphism component
+- components/ui/virtual-keyboard.tsx (57 lines) - Virtual keyboard implementation
+- app/globals.css (lines 1-180) - CSS variables and theme system
+- docs/ui/styling-system.md (288 lines) - Styling architecture documentation
+- docs/theme-system/theme-system.current.md (493 lines) - Theme system implementation
+
+[External References]
+- shadcn/ui documentation: ui.shadcn.com/docs
+- 21st.dev component marketplace: 21st.dev/community/components/search?q=progress+chart
+- Recharts library: recharts.org
+
+
+

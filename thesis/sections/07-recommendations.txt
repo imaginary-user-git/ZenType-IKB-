@@ -1,0 +1,33 @@
+RECOMMENDATIONS
+
+Building ZenType showed me plenty of things I'd do differently next time, and features I wish I'd had time to finish. Here's what I'd tell anyone picking up this project - or starting something similar.
+
+
+1. The difficulty selection is too manual right now. Users pick easy, medium, or hard themselves. But the system already knows their WPM history and accuracy trends - so why not use that? Someone smashing 80 WPM on medium tests every day should automatically see harder content. The database is ready for this, it's just frontend work and tweaking the AI prompts.
+
+
+2. Caching would save real money. Every AI test costs API credits and takes around four seconds. If twenty people all want "technology" tests at medium difficulty in the same hour, that's twenty separate Gemini calls for essentially identical output. Storing popular combinations for a few hours - Redis, or even Firestore with expiration times - would cut costs and make things faster.
+
+
+3. The admin dashboard needs proper cohort tracking. Right now I can see total users and tests taken today. What I can't see is whether people stick around. How many folks who signed up in October are still using the app in December? Which test types keep people engaged? That kind of data would actually help decide what to build next.
+
+
+4. Mobile is basically broken. Desktop typing works great. Phone typing? Completely different beast. Touch keyboards behave differently, screens are smaller, people make different kinds of mistakes. A proper mobile version would mean redesigning the whole typing interface, not just shrinking the existing one.
+
+
+5. Set up AI-assisted workflows from day one on future projects. I stumbled into using AI tools for testing and documentation partway through - should've done it from the start. Writing test cases, checking for obvious bugs, generating boilerplate, keeping docs updated - all stuff that runs fine without me babysitting it. Next project, I'm budgeting setup time for this upfront.
+
+
+6. Multiplayer typing races would be fun. The leaderboard shows rankings, but people can't actually compete head-to-head. Firebase already handles real-time sync, so building race mode is mostly about coordinating test content and timing between players. Would add a social element the current version lacks.
+
+
+7. Other languages would expand the audience significantly. The AI can generate text in lots of languages - German, Spanish, French, whatever - but my prompts and validation only handle English properly. Supporting more languages means rewriting prompts, handling different character sets, maybe even calculating WPM differently for languages where "word" doesn't mean the same thing.
+
+
+8. The documentation system I built deserves its own writeup. Writing down decisions as I made them - instead of trying to remember everything at the end - saved me constantly during this thesis. Other developers could use the same approach. Maybe I'll open-source it as a template.
+
+
+For anyone doing thesis work or similar projects: embrace the AI coding tools, seriously. They handle the boring mechanical stuff efficiently - test generation, error checking, documentation - which frees you up for the parts that actually need thinking. But figure out early which tasks benefit from automation versus which need a human brain. That distinction is the real skill. This project taught it to me through trial and error, and honestly that knowledge is more valuable than the app itself.
+
+
+

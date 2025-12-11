@@ -1,0 +1,177 @@
+2. TECHNICAL TASK
+
+
+This document formalises the project scope. Agreement between student and supervisor. What will be built. How it will be assessed.
+
+
+2.1. Title of Thesis
+
+"Design and Development of AI-Enhanced Typing Test Web Application"
+
+Short title: ZenType
+
+The thesis covers the full development lifecycle. Analysis. Design. Implementation. Testing. Documentation.
+
+
+2.2. Content of Analytical and Research Study
+
+The analytical part investigates:
+- Touch typing pedagogy and skill development theory
+- Existing typing test platforms (features, limitations, opportunities)
+- Modern web technology stacks suitable for the project
+- AI content generation capabilities and API options
+- Security and privacy requirements for web applications
+- GDPR compliance for European user data
+
+Research methods:
+- Literature review of typing skill development
+- Comparative analysis of existing platforms
+- Technology evaluation based on project requirements
+- Security best practices review
+
+
+2.3. Functions of the Designed Information System
+
+Core functions:
+1. User registration and authentication (email, Google OAuth)
+2. Typing test execution with real-time feedback
+3. Performance calculation (WPM, accuracy metrics)
+4. AI-generated practice text on user-specified topics
+5. Historical performance tracking and visualisation
+6. Global leaderboard with filtering options
+7. User preferences management
+8. GDPR-compliant data handling
+
+Supporting functions:
+- Dark and light theme options
+- Account management and deletion
+- Admin dashboard for system monitoring
+
+
+2.4. Documents and Instructions of Information System Description
+
+Project documentation includes:
+- System architecture overview
+- Database schema documentation
+- API endpoint specifications
+- Security implementation details
+- Deployment instructions
+- User guide (in-application)
+- Administrator guide
+
+Code documentation:
+- TypeScript interfaces and types
+- Component documentation
+- Function-level comments where complexity warrants
+
+
+2.5. Information System Design and Development Tools
+
+Frontend:
+- Next.js 14+ (React framework)
+- TypeScript (type safety)
+- Tailwind CSS (styling)
+- shadcn/ui (component library)
+
+Backend:
+- Firebase Authentication
+- Cloud Firestore (database)
+- Cloud Functions for Firebase (server logic)
+- Firebase Admin SDK (server-side operations)
+- Firebase App Hosting (deployment)
+
+AI Integration:
+- Google Gemini API (content generation)
+
+Development Environment:
+- Visual Studio Code (primary IDE)
+- GitHub Copilot with Claude AI assistant
+- Git and GitHub (version control)
+- ESLint and Prettier (code quality)
+- pnpm (package manager)
+
+MCP Tools (Model Context Protocol):
+- Microsoft Playwright MCP (browser automation testing)
+- Firecrawl MCP (web research and data extraction)
+
+Administration and Monitoring:
+- Firebase Console (project management, database, auth)
+- Google Cloud Console (logging, monitoring, functions)
+- Firebase Admin SDK (user management, custom claims)
+
+Research Tools:
+- Firecrawl API (technology comparisons, web scraping)
+- ZeroGPT (AI detection verification for thesis)
+
+
+2.6. Software and Hardware Requirements
+
+Development Environment:
+- Node.js 18+ runtime
+- pnpm package manager (preferred over npm)
+- Modern web browser for testing
+- Firebase CLI for deployment
+- VS Code with Copilot extension
+
+Server Requirements:
+- Firebase free tier sufficient for development
+- Blaze plan recommended for production (pay-as-you-go)
+- No dedicated server hardware required (serverless architecture)
+
+Client Requirements:
+- Modern web browser (Chrome, Firefox, Safari, Edge)
+- JavaScript enabled
+- Internet connection
+- Physical keyboard (for typing tests)
+
+
+2.7. Testing and Assessment of Information System
+
+Testing approach:
+- Microsoft Playwright MCP for automated browser testing
+- End-to-end user flow verification (login, test, results, logout)
+- Real browser interactions simulating human behaviour
+- Dialog handling (prompts, confirmations, alerts)
+- Cross-browser compatibility verification
+- Manual exploratory testing for edge cases
+
+Testing methodology:
+- Human demonstration recorded in learning logs
+- Agent replication of demonstrated workflows
+- Pattern documentation for future reference
+- Continuous verification before code commits
+
+Assessment criteria:
+- Functional requirements met (all 8 verified)
+- Performance targets achieved (sub-3-second loads)
+- Security measures implemented (Firebase Auth, rules)
+- GDPR compliance verified (deletion, export, consent)
+- Code quality standards maintained (TypeScript strict)
+- Documentation completeness (IKB system)
+
+
+2.8. Requirements for Presentation of the Thesis
+
+Thesis structure follows university guidelines. Sections include:
+- Summary (Lithuanian and English)
+- Introduction
+- Analytical Part
+- Technical Task
+- Project Part
+- Implementation Part
+- Conclusions
+- Recommendations
+- References
+- Annexes
+
+Page limit: approximately 60-80 pages excluding annexes.
+Formatting: standard academic format per faculty requirements.
+Submission: digital version required, printed copy as specified.
+
+
+
+
+Student signature: _______________________     Date: _______________
+
+Supervisor signature: _____________________     Date: _______________
+

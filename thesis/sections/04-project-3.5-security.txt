@@ -1,0 +1,96 @@
+3.5. Authentication and Security Design
+
+Security wasn't something I tacked on at the end - it shaped every architectural decision from the start. One of the Firebase team's YouTube videos really drove this home for me. In "What is Firebase Authentication?", Rachel Myers and Peter Friese from the Firebase Developer Relations team explain that "building secure applications is more important than ever" and that "users trust apps with the most sensitive information" (Firebase, 2021). That stuck with me. When you're building a system that stores user data, tracks performance metrics, and eventually handles payments, getting security wrong isn't an option.
+
+I also spent quite a bit of time listening to The Firebase Podcast while working on this project. The show dives deep into Firebase products and features episodes specifically about security rules - like "15 minutes to learn Security Rules" and "7 Security Rules features you should know" (The Firebase Podcast, 2021). What I appreciated most was how the podcast reinforced Firebase's philosophy: you don't build everything from scratch. It's like building a car - you don't start by manufacturing tires and spark plugs when you can get reliable components and focus your energy on what makes your vehicle unique. Firebase gives you authentication, database, hosting, and security rules out of the box, so you can focus on building the actual application.
+
+The core challenge was this: I needed a system that could handle regular users, premium subscribers, and administrators - each with different permissions - while keeping the complexity manageable for a solo developer. Firebase Authentication gave me the foundation, but the role-based access control layer on top required careful planning.
+
+
+3.5.1. Authentication Flow
+
+ZenType supports three ways to sign in: email and password, Google OAuth, and anonymous guest access. That last one might seem odd for a typing test app, but I wanted people to try the tests without creating an account first. The friction of forced registration kills conversion rates. The Firebase video actually covers this well - they explain how authentication (knowing who someone is) differs from authorization (knowing what they're allowed to do), and how both work together through ID tokens and security rules (Firebase, 2021).
+
+Looking at my login implementation (app/login/page.tsx, lines 10-90), the authentication flow uses Firebase's client SDK directly. For email login, it's straightforward - signInWithEmailAndPassword handles the heavy lifting. Google login uses signInWithPopup with a GoogleAuthProvider, which opens the familiar Google consent screen. Anonymous login calls signInAnonymously and creates a temporary session.
+
+What happens after login is more interesting. The AuthProvider context (context/AuthProvider.tsx, lines 25-85) listens for authentication state changes and immediately tries to fetch or create the user's Firestore profile. If someone logs in for the first time, the system creates their profile document automatically. The code comment calls this "emergency profile creation" - probably overdramatic, but it captures the idea that a user should never end up in a logged-in state without a profile.
+
+Firebase handles JWT tokens automatically on the client side. Every authenticated request includes the user's ID token, which the backend can verify. Tokens expire after one hour, but the Firebase SDK refreshes them transparently. I didn't have to build any token refresh logic myself (firebase.google.com/docs/auth).
+
+
+3.5.2. Role-Based Access Control
+
+Here's where things get more complex. Firebase's documentation on custom claims (firebase.google.com/docs/auth/admin/custom-claims) describes them as "custom attributes on user accounts" that enable "various access control strategies, including role-based access control." That's exactly what I needed.
+
+My RBAC system defines three user levels through custom claims stored in the JWT token itself. The AdminClaims interface in my type definitions (lib/types/database.ts) specifies four boolean fields: admin, superAdmin, canDeleteUsers, and canManageSubscriptions. According to my PRD (docs/admin-panel/admin-panel.prd.md, lines 54-72), this creates a clear hierarchy:
+
+Regular users have no custom claims - they can take tests, view their stats, and manage their own profile. Admins (admin: true) can access the admin dashboard and view user data but can't make destructive changes. Super admins get all four flags set to true and can promote other users, delete accounts, and modify subscriptions.
+
+The middleware that enforces these roles lives in lib/admin-middleware.ts. I built five functions here: requireAdmin for basic admin access, requireSuperAdmin for elevated permissions, requirePermission for granular checks, isAdmin for quick boolean checks, and getAdminClaims for UI purposes. Each function extracts the Bearer token from the request header, verifies it using Firebase Admin SDK, and checks the appropriate custom claim.
+
+One thing I learned from Firebase's documentation: "Custom claims are limited in size. Passing a custom claims payload greater than 1000 bytes will throw an error." That's why I kept the claims minimal - just booleans. Anything more complex goes in Firestore.
+
+
+3.5.3. Admin Panel Architecture
+
+The admin panel lives at /admin with its own separate login flow. Looking at my implementation status document (docs/admin-panel/admin-panel.current.md), the panel reached 100% completion across seven phases: foundation, user management, subscription system, simple mode, audit and analytics, bug fixes, and authentication provider display.
+
+The admin login page (app/admin/login/page.tsx) differs from the regular login in one critical way: after Firebase authenticates the user, it makes an additional API call to /api/v1/admin/auth/verify. This endpoint checks whether the authenticated user actually has admin claims. Regular users who somehow navigate to /admin/login will authenticate successfully with Firebase but then get rejected by the verification step with "Access denied. This account does not have admin privileges."
+
+The admin route structure follows a predictable pattern. There's /admin/users for the user list with search and filtering, /admin/users/[uid] for individual user details, /admin/subscriptions for subscription management, /admin/analytics for usage dashboards, and /admin/audit-log for tracking admin actions. Each route's API endpoint uses the appropriate middleware - requireAdmin for read-only operations, requireSuperAdmin for anything that modifies data.
+
+User management from the admin side includes viewing profiles, changing subscription tiers, suspending accounts, promoting users to admin, and deleting accounts entirely. My current.md file (lines 165-195) shows that all these operations go through dedicated API endpoints: PUT for profile updates, POST /suspend for account suspension, POST /promote for role changes, and DELETE for account deletion. Every action requires confirmation and gets logged.
+
+
+3.5.4. Subscription System
+
+The subscription architecture ties into both the payment system and the rate limiting for AI test generation. Looking at my Firestore schema (docs/FIRESTORE_SCHEMA.md, lines 168-205), the subscriptions collection stores one document per user with fields for tier (free or premium), status (active, cancelled, expired, or trial), and rate limiting counters.
+
+The rate limiting fields matter most: aiTestsUsedToday tracks daily AI test usage, aiTestDailyLimit sets the cap (5 for free, -1 for premium meaning unlimited), and aiTestResetDate triggers counter resets at midnight UTC. The schema also includes placeholders for Stripe integration - stripeCustomerId, stripeSubscriptionId, and stripePriceId - which will connect to payment processing when I add that feature.
+
+The subscription tiers themselves are simple by design. Free users get unlimited access to the 528 pre-made tests and 5 AI-generated tests per day. Premium users get unlimited AI tests. According to my PRD (docs/admin-panel/admin-panel.prd.md, lines 156-170), premium pricing is set at $3 per month or $30 per year, though the payment integration is marked for a future phase.
+
+What's interesting from a security perspective: users can read their own subscription document but can't write to it. The Firestore rules (firestore.rules, lines 25-30) explicitly block client writes with "allow write: if false". Only the Firebase Admin SDK running on the server can modify subscription data. This prevents users from upgrading themselves to premium by manipulating client-side requests.
+
+
+3.5.5. Firestore Security Rules
+
+The security rules file (firestore.rules) defines who can read and write each collection. I organized it into four categories: admin-only collections with no client access, user collections with restricted writes, user collections with full read/write for the owner, and public read collections.
+
+The strictest category includes adminAuditLog and adminUsers - both have "allow read, write: if false" which means only the Firebase Admin SDK can touch them. The subscriptions collection falls into the second category: users can read their own data (useful for displaying their tier in the UI) but can't write.
+
+User profiles and test results allow owners to read and write their own documents. The rules use request.auth.uid to verify ownership. For test results, the check is slightly different - it looks at the userId field within the document rather than the document ID.
+
+Public collections like test_contents and the leaderboard tables allow anyone to read but block all client writes. The pre-made tests need to be publicly accessible for the typing interface to work, but I definitely don't want users creating their own "official" tests.
+
+One catch-all rule at the bottom denies everything not explicitly permitted: "match /{document=**} { allow read, write: if false }". This is a security best practice - any new collection I add will be locked down by default until I write specific rules for it.
+
+
+3.5.6. Audit Logging
+
+Every admin action gets logged to the adminAuditLog collection. The schema (docs/FIRESTORE_SCHEMA.md, lines 208-250) captures who did what, when, and to whom. Each entry includes the admin's user ID and email, their role at the time, the action type (like 'user_updated' or 'subscription_updated'), the target user if applicable, and a detailed changes array showing before and after values.
+
+The action types cover everything: user CRUD operations, subscription changes, role modifications, AI limit adjustments, and even admin login and logout events. This creates a complete audit trail for GDPR compliance - if a user requests information about how their data was accessed or modified, the audit log has the answers.
+
+The changes array is particularly useful. Rather than just logging "subscription updated," it records the specific field ('subscription.tier'), the old value ('free'), and the new value ('premium'). This granular tracking makes it possible to answer questions like "who upgraded this user and when?"
+
+
+[IKB Sources Used]
+- app/login/page.tsx (223 lines) - Regular user authentication flow
+- app/admin/login/page.tsx (223 lines) - Admin-specific login implementation
+- context/AuthProvider.tsx (121 lines) - Authentication state management
+- lib/admin-middleware.ts (303 lines) - RBAC middleware functions
+- lib/types/database.ts - AdminClaims interface definition
+- firestore.rules (100 lines) - Security rules for all collections
+- docs/admin-panel/admin-panel.prd.md (615 lines) - Admin panel requirements
+- docs/admin-panel/admin-panel.current.md (2276 lines) - Implementation status
+- docs/FIRESTORE_SCHEMA.md (lines 165-300) - Subscription and audit schemas
+
+[External References]
+- Firebase Authentication Documentation: firebase.google.com/docs/auth
+- Firebase Custom Claims for RBAC: firebase.google.com/docs/auth/admin/custom-claims
+- Firebase (2021). "What is Firebase Authentication?" [Video]. YouTube, Better Safe Than Sorry series. Available at: youtube.com/watch?v=vBUk293QSKY (Accessed: December 2024). Presented by Peter Friese and Rachel Myers, Firebase Developer Relations.
+- The Firebase Podcast (2021). Available at: firebasepodcast.libsyn.com. Episodes consulted: "15 minutes to learn Security Rules", "7 Security Rules features you should know", "Security wrap-up with Rachel Myers".
+
+
+

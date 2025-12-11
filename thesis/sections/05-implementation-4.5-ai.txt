@@ -1,0 +1,58 @@
+4.5. AI Integration Implementation
+
+
+Adding AI content generation sounded straightforward until I actually tried it. User types a topic, system calls an API, text comes back. But getting consistent, usable typing test content from a language model required iteration that I hadn't anticipated. The final system works reliably, though the path there involved multiple dead ends.
+
+
+4.5.1. Gemini API Integration
+
+Google's Gemini serves as the AI backbone. Specifically Gemini 2.0 Flash, chosen for speed over raw capability. Typing tests don't need the most sophisticated model - they need fast response times so users aren't staring at spinners.
+
+The integration lives in functions/src/genkit_functions.ts. GoogleGenerativeAI from the official SDK handles communication with Google's servers. The API key loads from environment configuration, never hardcoded, never committed to version control.
+
+Prompt engineering took more experimentation than expected. The buildSystemPrompt function constructs instructions that tell Gemini exactly what kind of content to produce. Word count targets vary by time limit - 50 words for 30-second tests, 100 for one minute, 200 for two minutes, 500 for five. Getting these numbers right required testing. Too few words and fast typists finish early. Too many and the interface scrolls awkwardly.
+
+Difficulty levels adjust vocabulary and sentence complexity. Easy mode uses simple words and straightforward structures. Hard mode incorporates specialized terminology and longer sentences with varied punctuation. The prompts describe these expectations explicitly because vague instructions produce inconsistent results.
+
+The generation call includes safety settings that block harmful content. HarmBlockThreshold.BLOCK_MEDIUM_AND_ABOVE filters harassment, hate speech, and explicit content. Users can't generate offensive typing tests even if they try creative prompt engineering. The safety filters run server-side before content ever reaches the client.
+
+Temperature and top_p parameters control output randomness. Temperature at 0.7 produces varied but coherent text. Lower values make output more deterministic and repetitive. Higher values increase creativity but risk nonsensical sentences. The current settings emerged from generating hundreds of test samples and evaluating which parameters produced the most engaging content.
+
+
+4.5.2. Content Validation
+
+Raw AI output can't go directly to users. The model sometimes includes formatting that breaks the typing interface - bullet points, headers, line breaks. Sometimes it ignores word count instructions entirely. Validation catches these issues before content reaches the frontend.
+
+Word count verification happens first. The function counts words in the generated text and checks against the target. If the count falls outside acceptable range, the system can either reject the content or regenerate. Currently it accepts reasonable variations - asking for 100 words might get 95 or 110, and that's fine. Drastically wrong counts indicate the model misunderstood the prompt.
+
+Format validation strips problematic characters. Line breaks get removed. Markdown symbols like asterisks and underscores get cleaned. The result should be a single continuous paragraph suitable for character-by-character typing comparison.
+
+Error handling covers multiple failure modes. API timeouts occur when Gemini's servers are overloaded. Rate limits kick in if too many requests arrive too quickly. Content filtering blocks generation entirely for certain prompts. Each failure path returns a structured error that the frontend can display helpfully rather than crashing silently.
+
+Logging captures generation metadata for debugging and analysis. Topic, difficulty, time limit, user ID, generation timestamp, word count achieved. These logs help identify patterns when users report issues. If one topic consistently produces poor content, the logs reveal it.
+
+
+4.5.3. User Interface Integration
+
+The frontend manages AI generation state alongside other test modes. aiTest state holds generated content. isGenerating controls the loading indicator. hasAiTest determines whether to show content or the generation form.
+
+Tab switching preserves AI-generated content. Users can generate a test, switch to practice mode, then return to the AI tab and find their generated content still there. This required careful state management - early versions cleared the content when tabs changed, forcing users to regenerate repeatedly.
+
+The generation handler wraps the Cloud Function call. httpsCallable creates a callable reference to the backend function. Input validation happens client-side first to provide instant feedback, but the real validation occurs server-side where it can't be bypassed.
+
+Loading states give users feedback during the multi-second generation process. The button disables, a spinner appears, the interface signals that something is happening. Without these indicators, users click repeatedly thinking their first click didn't register.
+
+Error messages translate technical failures into actionable guidance. Generic errors say "try again" or "try a different topic." Authentication errors redirect to login. Rate limit errors explain when the user can generate again. The goal is telling users what they can do, not what went wrong internally.
+
+
+4.5.4. Summary
+
+The AI integration demonstrates how wrapper services around external APIs provide better control than direct integration. The Cloud Function layer handles authentication, rate limiting, content validation, and error transformation. The frontend just calls a function and receives either clean content or a meaningful error.
+
+What surprised me most was the prompt engineering effort. Getting reliable, appropriately-sized content from Gemini required explicit instructions that felt almost mechanical. Natural language prompts like "write a typing test about technology" produced wildly variable results. Structured prompts with specific requirements produced consistent output.
+
+The system generates thousands of unique tests without manual content creation. Users can practice typing about any topic they choose, at any difficulty level, for any duration. That flexibility wouldn't be practical with manually curated content.
+
+
+
+

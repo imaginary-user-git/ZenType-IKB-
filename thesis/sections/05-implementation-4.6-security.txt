@@ -1,0 +1,48 @@
+4.6. Security Implementation
+
+Security wasn't something I implemented as an afterthought - it shaped my code from the very first commit. When I started writing ZenType's security layer, I kept thinking about the Firebase team's advice: treat your security rules like a fortress, not window dressing. That stuck with me.
+
+Here's how I approached it: I built three distinct security layers that work together. The first layer is Firestore Security Rules - the database-level gatekeeper that runs on Firebase's servers. The second is my admin middleware - custom TypeScript code that validates tokens and checks permissions for API routes. And the third layer is the Next.js middleware that handles request tracing and correlation IDs for debugging security events.
+
+
+4.6.1. Firestore Security Rules
+
+The security rules file (firestore.rules) defines exactly who can read and write each collection. I organized them into four categories based on access patterns, and honestly, getting this structure right took several iterations.
+
+My strictest category covers admin-only collections: adminLogs, errorLogs, analytics_events, server_config, and admin_activity. These use allow read, write: if false - which means only the Firebase Admin SDK (running on my server) can touch them. Regular users can't even read these collections, let alone write to them.
+
+For restricted write collections, I took a different approach. The subscriptions collection follows this pattern: allow read: if request.auth.uid == userId followed by allow write: if false. Users can view their own subscription status, but they can't modify it - that's handled entirely server-side to prevent billing manipulation.
+
+The third category - user-accessible collections - is where things get more nuanced. For userProfiles, testResults, and aiGeneratedTests, I use allow read, write: if request.auth.uid == userId. This ownership check is straightforward: if your user ID matches the document path, you can access it. But I added an extra validation layer for writes to ensure required fields are present and data types match expectations.
+
+What's interesting from a security perspective is my public read category. Collections like test_contents and premade_tests use allow read: if true combined with allow write: if false. That last one might seem odd for a typing test app, but I wanted people to try the tests without creating an account first. The friction of forced registration kills conversion rates. So test content is readable by anyone, but only admins can create or modify tests.
+
+At the bottom of my rules file sits a catch-all: match /{document=**} { allow read, write: if false; }. This denies access to anything I haven't explicitly allowed - a safety net in case I forgot to lock down a new collection.
+
+
+4.6.2. API Security Measures
+
+For my API routes, I built a custom middleware system in lib/admin-middleware.ts. This gave me granular control over who can access what, beyond what Firestore rules alone provide.
+
+The middleware uses JWT verification through Firebase Admin SDK. Every admin request must include an Authorization header with a Bearer token. The extractToken function pulls the token from the header, then verifyAdminToken validates it against Firebase's servers. If the token is missing, expired, or invalid, the request dies right there with a 403 error.
+
+I designed three levels of access checks. The first is requireAdmin - this is for basic admin dashboard access, viewing analytics, and reading user lists. It checks that the decoded token contains an admin: true claim. The second level, requireSuperAdmin, gates more dangerous operations like promoting users or modifying subscriptions. These operations need the superAdmin: true claim.
+
+The third level is requirePermission, which lets me check specific capabilities. My AdminClaims interface includes booleans for canDeleteUsers and canManageSubscriptions. This way, I can grant an admin user-management powers without giving them subscription access, or vice versa.
+
+Here's what the flow looks like in an actual route handler (simplified from my admin API):
+
+   const auth = await requireSuperAdmin(request);
+   if (!auth.authorized) {
+     return Response.json({ error: auth.error }, { status: 403 });
+   }
+   // proceed with protected operation
+
+Every failed authorization attempt gets logged with the user ID and requested permission. This creates an audit trail - if someone's testing boundaries, I'll see it in my admin logs.
+
+One thing I learned while building this: Next.js middleware (middleware.ts) runs at the edge, before requests hit my API routes. I use it for correlation ID generation - each request gets a unique identifier that flows through every log entry. When a security event occurs, I can trace the entire request journey using that correlation ID. It's not security enforcement per se, but it makes debugging security incidents much faster.
+
+The combination of Firestore rules (server-enforced, can't be bypassed) plus API middleware (application-level, flexible) plus request tracing (observability layer) gives me defense in depth. If one layer fails, the others still provide protection. That's the security posture I wanted from the start.
+
+
+

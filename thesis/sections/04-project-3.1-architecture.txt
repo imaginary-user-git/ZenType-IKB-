@@ -1,0 +1,56 @@
+3. PROJECT PART
+
+3.1. System Architecture Overview
+
+
+When I started planning ZenType, I made a mistake most developers make: I jumped straight into coding. Built a few components, got something rendering on screen, felt productive. Then reality hit. I didn't know where the database would live. Wasn't sure how authentication would work. Had no plan for deployment. Three weeks of "progress" went into the trash.
+
+That painful restart taught me something I should've known from my software engineering courses: architecture matters more than code. You can rewrite a function in an afternoon. Rewriting how your entire system connects together? That's weeks of pain. This section documents the decisions I actually thought through before writing another line of code.
+
+
+3.1.1. High-Level Architecture
+
+After that false start, I spent time researching how modern web applications actually get built. Not toy projects or tutorials - real applications handling real users. The pattern that kept appearing was serverless architecture, and once I understood it, everything clicked.
+
+Traditional web apps need servers. Physical or virtual machines running 24/7, waiting for requests. You pay whether anyone visits or not. You handle operating system updates, security patches, scaling when traffic spikes. For a company with DevOps teams? Fine. For a solo thesis project? Nightmare.
+
+Serverless flips this completely. Cloud providers manage all the infrastructure. Code runs on-demand. Pay only for actual execution time. A function that runs once per hour costs almost nothing. Same function running constantly during finals week? Scales automatically. Firebase's free tier easily covers development. Even moderate production traffic stays affordable.
+
+The system breaks into three logical layers, though physically everything lives in Google's data centers.
+
+The client layer runs entirely in the user's browser. It's a Next.js React application - basically JavaScript that downloads once and handles everything you see on screen. Component rendering, user input processing, animation, all happens locally. When data needs to come from or go to the server, the client makes HTTPS requests and waits for responses. The browser is doing most of the work. Server doesn't re-render pages every click like old PHP sites.
+
+The backend layer is Firebase. That's where user identity gets managed through Firebase Authentication. That's where data persists in Cloud Firestore. That's where server-side logic executes through Cloud Functions. The Firebase Admin SDK connects these pieces and handles privileged operations like creating admin users. I'm not running any servers myself. Google handles all of that.
+
+External services round out the picture. Google's Gemini API generates the AI typing tests. Firebase App Hosting deploys the whole application. These services communicate through well-documented APIs. When something doesn't work, I'm usually searching documentation, not debugging server configurations.
+
+Data flows through this system predictably. User clicks something in the browser. React component handles the interaction and decides if it needs data. If so, it calls an API route through an HTTP request. The route validates the request, figures out what Firebase operation to perform, executes it, and sends results back. Browser receives JSON, component updates, user sees the result. That loop happens hundreds of times in a typical session. Simple enough to trace when debugging. Structured enough to handle complexity.
+
+
+3.1.2. Architectural Style and Design Principles
+
+Describing the API style honestly requires admitting it's kind of a hybrid. The textbook RESTful approach says resources have URLs, HTTP verbs indicate operations, and responses use standard status codes. ZenType mostly follows this. Want to fetch tests? GET /api/tests. Want to filter by difficulty? Add query parameters: /api/tests?difficulty=medium. Standard stuff.
+
+But some operations don't fit REST naturally. Generating an AI test isn't really reading or creating a "resource" - it's invoking a process. Firebase Cloud Functions handle these with RPC-style calls. Client invokes a function by name, passes parameters, gets results. Purists might object. In practice, it works cleanly.
+
+Five principles guided architectural decisions, though I didn't consciously articulate them until writing this thesis.
+
+Security first is the boring answer that nobody finds exciting until something breaks. Every design decision started with "what could go wrong here?" Protected routes require authentication. Server validates all input regardless of what the client supposedly checked. Database rules exist as the last line of defense even if application code has bugs. Paranoid? Maybe. But I've seen too many breach reports start with "trusted client-side validation."
+
+Clean separation grew from fixing my own messy code. Early prototypes had React components directly calling Firestore. Worked fine initially. Then I needed to change the data format. Suddenly I'm editing files across the entire frontend. Nightmare. Now components only handle display. Hooks abstract data fetching. API routes contain business logic. When I change how data is stored, components don't care. They call the same hook, get the same shape of data.
+
+Fail gracefully came from testing on my apartment's terrible WiFi. Networks drop. APIs timeout. Users close laptops mid-request. Every failure path has a fallback. Error messages tell users what happened in words they understand. System logs tell me exactly what failed with enough context to debug without reproducing the issue.
+
+Progressive enhancement matters because I can't control user environments. Someone might access ZenType on a slow mobile connection. Someone might have JavaScript disabled for security reasons. Core functionality - taking a typing test - works in degraded conditions. AI generation, sound effects, fancy animations - these enhance the experience but aren't required. The baseline always functions.
+
+Developer experience sounds self-indulgent but pays off constantly. TypeScript catches errors during development instead of in production. Naming conventions mean I can guess file locations without searching. Folder structure follows patterns I learned from Next.js documentation. Comments explain why, not what. When I return to code after weeks away, I can actually understand it. Future maintainer - probably still me - should be able to navigate without tribal knowledge.
+
+URL design follows community conventions rather than inventing patterns. Collections use plural nouns: /api/tests, /api/profiles. Multi-word paths use kebab-case: /api/submit-test-result. Query parameters handle filtering and sorting. Authentication passes through headers, never URL parameters. Anyone familiar with modern APIs can predict how ZenType's endpoints work.
+
+The architecture isn't innovative. It's deliberately boring. Boring means other developers recognize the patterns. Boring means Stack Overflow has answers when I'm stuck. Boring means the interesting problems are the product features, not fighting infrastructure. Revolutionary architectures are for products trying to change the industry. For a thesis project? Boring works perfectly.
+
+
+
+
+
+

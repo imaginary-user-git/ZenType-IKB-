@@ -1,0 +1,48 @@
+ANNEXES
+
+
+Annex 1. System Screenshots................................................................................................................. XX
+         1.1. Landing Page and Navigation
+         1.2. Test Interface (During Active Typing)
+         1.3. Test Results View with WPM and Accuracy Metrics
+         1.4. User Dashboard with Performance History
+         1.5. Leaderboard with Filtered Rankings
+         1.6. Settings Page (Theme, Font Preferences)
+         1.7. Admin Panel User Management Interface
+
+Annex 2. Database Schema Diagrams.................................................................................................... XX
+         2.1. Firestore Collection Structure Overview
+         2.2. User Data Model and Relationships
+         2.3. Test Results and Leaderboard Data Flow
+
+Annex 3. API Documentation................................................................................................................. XX
+         3.1. REST API Endpoint Reference Table
+         3.2. Cloud Functions API Specification
+         3.3. Request/Response Examples
+
+Annex 4. Firestore Security Rules.......................................................................................................... XX
+         Complete firestore.rules file with inline comments explaining access patterns
+         for users, premadeTests, adminSettings, and testResults collections
+
+Annex 5. Sample Code Excerpts............................................................................................................ XX
+         5.1. Typing Engine Core Logic (typing-area.tsx)
+         5.2. WPM and Accuracy Calculation Functions
+         5.3. AI Content Generation Handler (genkit_functions.ts)
+         5.4. GDPR Data Export Implementation
+
+Annex 6. Test Results and Verification Reports................................................................................... XX
+         6.1. Playwright Automated Test Results
+         6.2. Production Environment Verification Log
+         6.3. GDPR Compliance Checklist with Status
+
+Annex 7. Deployment Configuration.................................................................................................... XX
+         7.1. Firebase Project Configuration (firebase.json)
+         7.2. App Hosting Configuration (apphosting.yaml)
+         7.3. Environment Variables Setup Guide
+
+Annex 8. IKB Documentation Index..................................................................................................... XX
+         Index of Internal Knowledge Base documents created during AI-assisted development,
+         demonstrating the documentation-driven development methodology
+
+
+Note: Page numbers (XX) to be filled after final document assembly. Annexes are provided as supplementary material and are paginated separately from the main thesis text.

@@ -1,0 +1,51 @@
+4.3. Database Implementation
+
+
+Working with Firestore felt different from traditional SQL databases I'd used before. No tables, no schemas to define upfront, no joins to worry about. Just throw data at it and figure out the structure later. That flexibility proved both liberating and dangerous during development.
+
+
+4.3.1. Firestore Integration
+
+The Firebase client SDK handles the heavy lifting of database connections. Initialization happens once in lib/firebase/client.ts, creating a singleton instance that every component shares. No connection pooling to manage, no credentials to rotate. Firebase handles all of that automatically based on the project configuration.
+
+Database operations use Firestore's modular API. The import statements pull in specific functions rather than loading the entire library. Doc, getDoc, setDoc, updateDoc, collection, addDoc, query, where, orderBy. Each function does one thing. Composing them creates the exact operation needed without unnecessary overhead.
+
+Reading a document looks like this conceptually. Create a reference with doc and the collection path. Call getDoc on that reference. Check if the snapshot exists. Extract the data. TypeScript interfaces ensure the data matches expected shapes, catching type mismatches at compile time rather than runtime.
+
+Writing follows similar patterns. SetDoc creates or overwrites a document at a specific path. UpdateDoc modifies existing fields without touching others. AddDoc generates a unique ID and creates a new document. The choice depends on whether you need control over document IDs or whether auto-generated ones work fine.
+
+Real-time listeners add complexity but enable powerful features. The onSnapshot function attaches a callback that fires whenever the underlying data changes. Authentication state in AuthProvider.tsx uses this pattern. When a user's profile updates anywhere - different browser tab, admin panel, background process - the local state refreshes automatically. No polling, no manual refresh buttons, no stale data issues.
+
+The subscription model handles cleanup carefully. Each listener returns an unsubscribe function. Storing this function and calling it during component unmount prevents memory leaks. Forget the cleanup and you get listeners piling up, firing callbacks for components that no longer exist. React strict mode caught several of these during development by double-mounting components.
+
+Error handling wraps every database operation. Try-catch blocks capture failures. Meaningful error messages help debugging. The console.log statements scattered throughout the codebase serve as a debugging trail during development. Most will get removed before production, but they've been invaluable for tracking down issues where data flows unexpectedly.
+
+
+4.3.2. Data Access Patterns
+
+Collection names live in a COLLECTIONS constant object. Profiles, testResults, aiGeneratedTests, test_contents, leaderboard_all_time, leaderboard_daily, leaderboard_weekly, subscriptions, adminAuditLog. Using constants prevents typos from creating phantom collections that exist but contain nothing because the name was misspelled.
+
+User profiles use the Firebase Auth UID as the document ID. This pattern simplifies access control. When I need your profile, I know exactly where it lives without querying. Doc db, profiles, uid. Done. No searching, no indexing needed, constant time access. Test results work differently since users have many results. Auto-generated IDs with userId as a field enable queries like "all results for this user" sorted by date.
+
+Queries build progressively. Collection reference first, then where clauses filter results, orderBy sorts them, limit caps the count. The where clause constraint that Firestore enforces bit me several times. Certain query combinations require composite indexes. Firebase's error messages point to a URL that creates the missing index, which is helpful but also means queries that work in development might fail in production if the index wasn't deployed.
+
+Pagination uses cursor-based approach rather than offset. Firestore doesn't support skip functionality efficiently. Instead, startAfter with the last document from the previous page handles continuation. The practice tests endpoint in the API implements this pattern, returning 20 tests at a time with a nextPageToken for subsequent requests.
+
+Batch operations wrap multiple writes into atomic transactions. Either all succeed or none do. Creating a test result, updating the user's statistics, and updating leaderboard entries happen together. If any step fails, the entire batch rolls back. This prevents partially updated states that would require complex recovery logic.
+
+The security rules layer prevents unauthorized access even if client code is compromised. Each collection has explicit read and write rules. Profiles allow reading and writing only when the authenticated user's UID matches the document ID. Leaderboards allow public reads but server-only writes. Admin collections block all client access entirely. These rules execute server-side, making them the true authorization boundary rather than just suggestions.
+
+Write operations that modify user-facing data go through the API layer rather than direct client writes for sensitive collections. Subscription changes, admin actions, leaderboard updates. This pattern keeps business logic centralized and auditable. The client SDK could theoretically write to these collections if the rules allowed, but restricting them to server-side operations provides better control over what changes get made and when.
+
+
+4.3.3. Summary
+
+The database implementation prioritizes simplicity over optimization. Direct document access when IDs are known. Queries with minimal clauses when searching. Real-time listeners for frequently changing data. Server-side rules as the actual security boundary. Batch operations for multi-document consistency.
+
+Looking back at early decisions, the collection structure held up reasonably well. Splitting leaderboards into daily, weekly, and all-time collections avoided complex queries. Using UIDs as document IDs for single-document-per-user collections simplified access. The subscription and audit collections being server-side only prevented entire categories of security issues.
+
+What would change? Index planning should have happened earlier. Several times during development, a query failed because the required composite index didn't exist. Adding indexes requires deployment and time to build. Planning them upfront would have saved debugging sessions where "it worked yesterday" meant "the index finally finished building."
+
+
+
+

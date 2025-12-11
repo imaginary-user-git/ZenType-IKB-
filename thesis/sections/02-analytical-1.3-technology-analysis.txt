@@ -1,0 +1,110 @@
+1.3. Technology Stack Analysis
+
+
+Choosing technologies. Not random. Every pick matters. Wrong choice early? Pain later. This section explains the decisions.
+
+
+1.3.1. Frontend Framework Selection
+
+Three main options in 2024-2025. React. Vue. Next.js. Each has fans. Each has trade-offs.
+
+React. The incumbent. Facebook's baby. Massive ecosystem. Jobs everywhere. Component-based. Virtual DOM. Fast enough for most things. But it's just a library. Routing? Add it. Server rendering? Add it. State management? Pick one of dozens. Flexibility or fragmentation? Depends who you ask.
+
+Vue. The friendly one. Gentle learning curve. Clear documentation. Single-file components. Built-in state management. Template syntax some love, some hate. Smaller ecosystem than React. Fewer jobs. But passionate community.
+
+Next.js. React plus opinions. Vercel's framework. App Router since version 13. Server components. API routes built in. File-based routing. No decisions paralysis. Just build. Enterprise adoption growing fast. The 2025 standard for React apps, according to many developers.
+
+Why Next.js for ZenType? Several reasons. React foundation means huge ecosystem access. Built-in API routes simplify backend needs. Server-side rendering helps SEO. TypeScript support excellent. Deployment options plenty. And I'd used it before. Familiarity matters when deadlines exist.
+
+Trade-off accepted. Vercel lock-in concerns exist. Some developers complain about over-engineering. Valid points. But for this project? Benefits outweighed risks.
+
+
+1.3.2. Backend and Database Selection
+
+Backend-as-a-Service options. Firebase. Supabase. AWS Amplify. Self-hosted alternatives exist too. But BaaS saves time.
+
+Firebase. Google's platform. NoSQL database (Firestore). Real-time sync built in. Authentication ready to go. Cloud Functions for server logic. Hosting included. Free tier generous. Scales automatically. The catch? Vendor lock-in. NoSQL means no joins. Pricing can spike unpredictably at scale.
+
+Supabase. The open-source alternative. PostgreSQL underneath. SQL queries. Real-time too. Auth included. Growing fast. Developer darling in 2024-2025. But younger platform. Fewer tutorials. Some features still maturing.
+
+AWS Amplify. Amazon's offering. Powerful. Complex. Steeper learning curve. Better for teams with AWS experience already. Overkill for solo projects often.
+
+Firebase won for ZenType. Why? Authentication system mature and proven. Google OAuth integration seamless (same company). Firestore handles the data shapes needed. Cloud Functions cover server-side logic. App Hosting deployment straightforward. Free tier covers development and light usage. Documentation extensive. Problems? Stack Overflow has answers.
+
+Database structure. Firestore's document model fits user profiles and test results well. No complex relational queries needed. Users have tests. Tests have results. Simple hierarchy. NoSQL handles it fine.
+
+
+1.3.3. AI Integration Options
+
+AI content generation. The differentiator. Two main API options considered. OpenAI. Google Gemini.
+
+OpenAI GPT models. The famous one. ChatGPT's backbone. GPT-4 powerful. GPT-3.5 cheaper. API well-documented. Massive community. Most tutorials reference it. But pricing higher. Rate limits can frustrate. And it's a separate vendor from the rest of the stack.
+
+Google Gemini API. Newer player. Multimodal from the start. Competitive pricing - often cheaper on input tokens. Free tier available. And here's the key: same ecosystem as Firebase. Google Cloud integration tighter. Billing unified. One vendor relationship simpler.
+
+Gemini chosen. Cost-effective for text generation. Integration with Google Cloud smoother. Free tier useful for development. Quality sufficient for typing test content. No need for GPT-4 level reasoning here. Just coherent paragraphs about various topics.
+
+Implementation approach. API called from Cloud Functions. Not client-side. Why? API keys stay secret. Rate limiting controlled server-side. Caching possible. User can't bypass limits by inspecting browser.
+
+Content quality control. Prompt engineering matters. Specific instructions about length, difficulty, topic. Content filtering for inappropriate outputs. Edge cases handled. Not perfect but good enough for typing practice text.
+
+
+1.3.4. Security and Compliance Considerations
+
+Security not optional. Especially with user data. Especially in Europe. GDPR applies.
+
+Authentication security. Firebase Auth handles the hard parts. Password hashing. Session management. OAuth token handling. No rolling own crypto. That's how breaches happen.
+
+Database security. Firestore Security Rules. Declarative access control. Users can only read their own data. Write operations validated. Admin-only operations protected. Rules tested before deployment.
+
+API security. Cloud Functions behind HTTPS. CORS configured properly. (Took debugging. Firebase App Hosting CORS is tricky.) Authentication tokens validated on every request. Rate limiting implemented.
+
+GDPR requirements addressed:
+- Data minimisation. Only collect what's needed.
+- Right to deletion. Account deletion wipes all user data.
+- Transparency. Privacy policy explains what's collected and why.
+- Consent. Users agree to terms during signup.
+- Data portability. Users can request their data.
+
+Firebase's Delete User Data extension. Automates cleanup when accounts deleted. Firestore documents. Storage files. All removed. Tested manually to verify.
+
+Encryption. Data encrypted in transit (TLS). Data encrypted at rest (Firebase default). Keys managed by Google. Good enough for this application type.
+
+Third-party considerations. AI requests go to Google's servers. User preferences revealed indirectly. Privacy policy discloses this. Users consent by using the feature. Topic of typed text not stored by ZenType after generation.
+
+Security isn't perfect. Never is. But reasonable measures implemented. Defense in depth. Multiple layers. Good enough for a typing test platform handling non-sensitive personal data.
+
+
+1.3.5. Development and Research Tools
+
+Development didn't happen in isolation. Various tools supported the process. Worth documenting.
+
+Primary Development Environment:
+- Visual Studio Code. The IDE. Extensions make it powerful.
+- GitHub Copilot. AI coding assistant integrated into VS Code. Uses Claude models for suggestions.
+- Git and GitHub. Version control. Code hosting. Issue tracking.
+- pnpm. Package manager. Faster than npm. Stricter dependency handling.
+
+MCP Tools (Model Context Protocol):
+- Microsoft Playwright MCP. Browser automation. Tests run like a human would interact. Click buttons. Fill forms. Check results. Invaluable for verification.
+- Firecrawl MCP. Web research tool. Scrapes and searches websites. Used for technology comparisons and gathering current information.
+
+Firebase and Google Tools:
+- Firebase Console. Project management dashboard. Database viewer. Auth management. Hosting control.
+- Google Cloud Console. Logs. Monitoring. Function metrics. Error tracking.
+- Firebase Admin SDK. Server-side user management. Custom claims for admin roles. Secure operations.
+- Firebase CLI. Deployment commands. Local emulation. Project configuration.
+
+AI Research and Comparison Tools:
+- Yupp.ai. Model comparison platform. Tested different AI models side by side. Helped understand which models work best for different tasks. Tried various Claude versions here.
+- ZeroGPT. AI detection tool. Verified thesis content passes as human-written.
+- Various AI chat interfaces. Testing prompts. Comparing outputs. Finding optimal approaches.
+
+[Additional AI tools used during development - to be expanded as remembered]
+
+Research approach was iterative. Try a tool. See if it helps. Keep it or move on. Not every tool stayed in the workflow. But each contributed something to understanding the problem space or improving the solution.
+
+The MCP tools deserve special mention. Playwright MCP transformed testing. Instead of manual clicking through flows, automated browser sessions verify functionality. Real browser. Real interactions. Catches issues that unit tests miss. Firecrawl MCP enabled rapid research. Technology comparisons that would take hours became quick searches.
+
+
+

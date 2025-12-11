@@ -1,0 +1,80 @@
+3.6. AI Integration Design
+
+Honestly, integrating AI wasn't part of my original plan at all. It grew out of frustration. After I'd built 528 pre-made tests covering everything from JavaScript to medieval history, the obvious hit me: users would always want something I hadn't thought of. A Rust programmer might want memory management content. Someone studying marine biology might prefer coral reef ecosystems. No matter how many tests I created, someone would want something different.
+
+That frustration pushed me toward generative AI. What started as a "maybe someday" feature ended up becoming central to the whole project. The thesis title says "AI-Enhanced" and I mean it - that's not just buzzword padding. Monkeytype and TypingClub offer static content only. This actually sets ZenType apart.
+
+I spent a lot of time with Google's AI documentation trying to figure out how Gemini works. The generous free tier hooked me - perfect for a student project where I'm not exactly flush with cash. I also went down a YouTube rabbit hole watching Google AI demos to see what other developers were building. One thing that really stood out was how Gemini handles content safety on its own. I would've struggled to build those filters myself.
+
+
+3.6.1. Content Generation Pipeline
+
+The system runs on Google's Gemini 2.0 Flash through Firebase Cloud Functions. Basic flow looks like this: user makes a request, Cloud Function processes it, calls Gemini, gets text back, sends it to the user. Sounds straightforward. It wasn't.
+
+The generateAiTest function lives in functions/src/index.ts (lines 309-500). When someone hits "Generate AI Test" in the interface, the frontend fires off a call with topic, difficulty, and timeLimit. There's also an optional userInterests array - more on that later.
+
+Before Gemini sees anything, the function runs through validation. Is the user logged in? Have they hit their rate limit? Is the input actually valid? Topic needs to be a real string under 200 characters. Difficulty has to be exactly "Easy", "Medium", or "Hard" - no creative interpretations. And saveTest needs to be true or false, nothing else.
+
+When validation fails, the function throws an HttpsError with details about what went wrong. I added this after spending way too many hours debugging vague error messages. Now everything logs with prefixes like "🔍 DEBUG:" and "🚨 DEBUG:" so I can actually trace problems in the Firebase console.
+
+The real generation happens in genkit_functions.ts. The generateTypingText function constructs a system prompt based on difficulty. Easy mode tells Gemini to stick with simple vocabulary and straightforward sentences. Medium allows some specialized terms and mixed complexity. Hard mode goes full professional terminology with complex sentence structures.
+
+Here's something I'm kinda proud of: word count scales automatically with time limit. A 30-second test gets roughly 50 words because nobody types faster than that. A 5-minute test gets around 500. The prompt literally tells Gemini "Generate EXACTLY ~{targetWordCount} words." It mostly listens.
+
+The prompt also demands a single continuous paragraph with proper punctuation and varied sentence lengths. That last bit matters more than you'd think - predictable sentence patterns let users develop a typing rhythm that doesn't match real-world scenarios. Defeats the whole purpose.
+
+The personalization feature took extra work but it's worth it. Users can set interests in their profile, stored in the profiles collection. When someone generates a test, the function checks for interests and appends them to the prompt: "USER INTERESTS: {interests}. If possible, relate the content to these interests while staying on topic." So a test about "renewable energy" for someone interested in "economics" might emphasize cost comparisons and market trends.
+
+The Gemini configuration in genkit_functions.ts (lines 133-160) uses temperature 0.7 for balanced creativity, topK at 40, topP at 0.95 for nucleus sampling, and maxOutputTokens at 1024. More than enough for any typing test.
+
+Safety settings were non-negotiable. I configured HarmCategory filters to block harassment, hate speech, sexually explicit content, and dangerous content at BLOCK_MEDIUM_AND_ABOVE. Last thing I need is my typing test generating something offensive because someone tried prompt injection.
+
+After Gemini returns text, there's cleanup: trim whitespace, replace newlines with spaces, collapse multiple spaces. Whatever formatting Gemini decided on, the typing test gets clean text.
+
+
+3.6.2. Rate Limiting Strategy
+
+AI APIs cost money. That's just reality. Even with Gemini's generous free tier, I couldn't let users hammer the endpoint. One malicious actor running a script could burn through my entire quota in minutes.
+
+So I built two layers of protection. The first layer in rate-limiter.ts does general throttling - nobody can spam generateAiTest more than a few times per minute. Stops automated attacks and also catches bugs where client code accidentally loops.
+
+The second layer in subscription-rate-limiter.ts handles the business model stuff. Free users get 5 AI tests per day. Premium users get unlimited. The checkAiTestLimit function runs before every generation request to enforce this.
+
+Tracking happens in the subscriptions collection. Each user document stores aiTestsUsedToday (counter that goes up after each successful generation), aiTestDailyLimit (5 for free, -1 for premium which means unlimited), and aiTestResetDate (triggers the counter reset at midnight UTC).
+
+When a free user tries to generate test number 6, they get a clear message explaining they've hit the limit and can upgrade for unlimited access. I went back and forth on whether this should be a "soft" limit with warnings or a "hard" cutoff. Went with hard. Gemini costs add up.
+
+The UI in app/test/page.tsx shows remaining tests on page load. Users see "3 of 5 AI tests remaining today" instead of hitting a wall out of nowhere. That transparency helps a lot with frustration.
+
+
+3.6.3. Error Handling and Fallbacks
+
+Things break. APIs time out. Networks glitch. I've learned (the hard way, multiple times) that vague error messages destroy user experience faster than almost anything else.
+
+The Cloud Function wraps everything in try-catch blocks with specific error types. HttpsError with 'unauthenticated' means the user isn't logged in. 'invalid-argument' means bad input data - wrong difficulty value, empty topic, that kind of thing. 'resource-exhausted' fires when rate limits hit. 'internal' covers everything else that explodes unexpectedly.
+
+For those internal failures, there's a fallback. If Gemini dies completely, the function returns placeholder content saying the AI service is temporarily unavailable. Not great, but way better than an infinite spinner.
+
+Timeouts matter too. Gemini gets generous time because generating 500 words can take a few seconds. The overall Cloud Function has its own timeout so nothing runs forever eating resources.
+
+I log everything obsessively. Authentication checks, rate limit checks, prompt building, API calls, response processing - all of it generates log entries with context. When production broke (and it has, more than once), those logs saved me hours of guessing.
+
+
+3.6.4. Security Considerations
+
+Security here overlaps with section 3.5 but some stuff is AI-specific.
+
+The Gemini API key lives in Firebase secrets using defineSecret('GEMINI_API_KEY'). Never touches client code. The Cloud Function grabs it at runtime through environment injection. Basic stuff but easy to mess up.
+
+User topics get trimmed and length-checked before hitting the API. Gemini has its own safety filters but I'd rather not test them with obviously malicious input. Belt and suspenders.
+
+Generated text gets validated before going back to users. Empty responses or weird formatting trigger the fallback path. Can't have broken content reaching the typing interface.
+
+AI generation requires authentication, unlike the pre-made tests anyone can view. That creates accountability. If someone manages to generate something awful through prompt manipulation, I have their user ID for follow-up.
+
+Rate limiting does double duty here - it's not just about cost. It also caps how much damage a prompt injection attack can do. Even if someone cracks Gemini's filters, they get 5 tries per day on a free account before getting blocked.
+
+And critically: subscription checks happen server-side. Users can't modify localStorage to claim premium status. The Cloud Function queries Firestore directly before allowing any generation. Client never gets trusted on this.
+
+
+

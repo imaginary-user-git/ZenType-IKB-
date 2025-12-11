@@ -1,0 +1,41 @@
+SUMMARY (ENGLISH)
+
+
+[Student Full Name], 2025, Development of a Secure, AI-Enhanced Web-Based Typing Performance Assessment System, Bachelor's Thesis, Vilnius University Kaunas Faculty, Institute of Social Sciences and Applied Informatics, XX pages.
+
+
+SUMMARY
+
+This thesis tackles a gap I noticed while testing typing platforms - none of them combined AI-generated content with genuine GDPR compliance. The aim was building a system that does both, and ZenType is the result.
+
+The research started with an uncomfortable statistic: 92% of jobs require digital skills, but roughly a third of workers don't have basic computer proficiency. With remote work becoming standard (35% of eligible workers now work from home full-time according to Pew Research) and 65% of businesses using AI tools, typing proficiency matters more than it used to. Existing platforms like Monkeytype excel at core typing mechanics but skip the privacy compliance piece entirely. That's the opening this project fills.
+
+The developed system, ZenType, provides a comprehensive typing assessment platform featuring:
+
+- AI-powered test generation using Google's Gemini 1.5 Flash, creating custom content based on user-selected topics rather than pulling from static word banks
+- Real-time WPM and accuracy calculation with Net WPM metrics that penalize errors (matching industry standards from established competitors)
+- Full GDPR compliance including cookie consent banners, data export functionality, transparent privacy policies, and complete account deletion via Firebase's Delete User Data extension
+- Role-based access control separating regular users, premium subscribers, and administrators
+- Admin dashboard for user management with comprehensive audit logging
+- Theme customization and font preferences synced across devices
+
+Key technologies employed include:
+
+- Next.js 15 with App Router for the frontend, providing server-side rendering and API routes
+- Firebase ecosystem handling authentication (email/password plus Google Sign-In), Firestore for real-time database operations, Cloud Functions for serverless backend logic, and App Hosting for deployment
+- TypeScript throughout the codebase catching type errors at compile time rather than runtime
+- Tailwind CSS with shadcn/ui components for rapid UI development without sacrificing customization
+- Playwright for automated browser testing, verifying production flows actually work
+
+The thesis concludes that:
+
+All five objectives set out in the introduction were achieved. The competitor analysis revealed opportunities competitors weren't addressing. GDPR requirements were examined and implemented - the right to erasure proved trickiest, requiring data cleanup across multiple database collections. The three-layer serverless architecture emerged through iteration and now supports feature additions without rewrites. Development with Next.js, Firebase, and TypeScript produced a working production system. Testing confirmed the platform matches competitors on core functionality while adding AI generation and privacy compliance they lack.
+
+Beyond the technical deliverables, this project changed how I think about development workflows. Working with AI-assisted tools showed me which tasks genuinely need human judgment and which can be delegated to automated systems. That efficiency lesson - knowing where to draw the line between mechanical work and creative problem-solving - will shape future projects more than any specific technology choice.
+
+
+Thesis scope. About XX pages of main text. XX tables. XX figures. Annexes separate.
+
+
+Keywords. Typing assessment. Web applications. GDPR compliance. Firebase. Next.js. Artificial intelligence. User experience. Cloud computing. Serverless architecture.
+
