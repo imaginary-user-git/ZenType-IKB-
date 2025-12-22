@@ -1,0 +1,461 @@
+This document shows all the prompts that was used to generate the images using Nano Banana Pro.
+
+
+Figure 1 The Typing Software Market Landscape 2024-2025
+Source: Complied by author* generated with nano banana pro in google ai studio based on the research. 
+::Create a professional, visually stunning infographic titled "The Typing Software Market Landscape 2024-2025" with the following EXACT data and structure:
+HEADER SECTION:
+⦁	Title: "Typing Speed Test Software Market Analysis"
+⦁	Subtitle: "Why Digital Typing Proficiency Matters in the Modern Workforce"
+⦁	Color scheme: Professional blue gradient with accent orange/yellow
+SECTION 1 - THE DIGITAL SKILLS GAP (Left Column):
+⦁	Large statistic: "92%" with label "of jobs require digital skills"
+⦁	Supporting stat: "1/3" with label "of workers have low or no digital skills"
+⦁	Source citation: "National Skills Coalition, 2023"
+⦁	Icon: Computer/keyboard visual
+SECTION 2 - REMOTE WORK REVOLUTION (Center):
+⦁	Circular chart showing: "35%" of workers now work from home full-time
+⦁	Label: "Remote Work Adoption"
+⦁	Supporting text: "Typing proficiency is now a critical remote work skill"
+⦁	Source: "Pew Research Center, 2023"
+SECTION 3 - MARKET GROWTH (Right Column):
+⦁	Upward trending arrow/graph showing market expansion
+⦁	Key text: "Typing Software Market experiencing rapid growth"
+⦁	Bullet points:
+• Education sector adoption
+• Corporate training programs
+• Healthcare administration
+• Remote workforce development
+⦁	Sources: "Cognitive Market Research, LinkedIn Pulse, Apiary 2024"
+SECTION 4 - TECHNOLOGY ADOPTION BOTTOM BAR:
+⦁	Three icons with stats:
+• AI Integration: "Organizations rapidly adopting GenAI tools" (McKinsey 2024)
+• Cloud Computing: "Multi-cloud strategies now standard" (Flexera 2024)
+• Workplace Tech: "20+ key technology workplace trends" (Krook 2024)
+FOOTER:
+⦁	Text: "ZenType: Professional Typing Assessment Platform"
+⦁	Tagline: "Building Digital Literacy for Tomorrow's Workforce"
+DESIGN SPECIFICATIONS:
+⦁	Modern flat design style
+⦁	Clean typography (sans-serif)
+⦁	Data visualizations with clear labels
+⦁	Professional business presentation quality
+⦁	Aspect ratio: 16:9 (landscape) for presentation slides
+⦁	High contrast for readability
+⦁	Include subtle grid pattern background
+
+-----------
+Figure 5 Entity Relationship Diagram
+Source: Created with Gemini 3 in AI Studio 
+
+------
+Exact prompt: ERD DIAGRAM GENERATION PROMPT FOR ZENTYPE TYPING TEST APPLICATION
+========================================================================
+
+Create an Entity-Relationship Diagram (ERD) for a typing test web application 
+using Firebase Firestore as the database. Use standard ERD notation with:
+- Rectangles for entities
+- Diamonds for relationships
+- Ovals for attributes (show only primary keys and foreign keys on diagram)
+- Crow's foot notation for cardinality (1:1, 1:N, M:N)
+
+The diagram should be clear, professional, and suitable for a Bachelor's thesis.
+Use black and white only (no colors). Include a legend explaining the notation.
+
+================================================================================
+ENTITIES (11 COLLECTIONS)
+================================================================================
+
+ENTITY 1: profiles
+Primary Key: id (Firebase Auth UID)
+Attributes: email, displayName, createdAt, bio, preferredThemeId, 
+            preferredFontId, settings, stats
+
+ENTITY 2: subscriptions
+Primary Key: userId (Firebase Auth UID)
+Foreign Key: userId references profiles.id
+Attributes: tier, status, aiTestsUsedToday, aiTestDailyLimit, 
+            stripeCustomerId, stripeSubscriptionId, startDate, endDate
+
+ENTITY 3: testResults
+Primary Key: id (auto-generated)
+Foreign Keys: userId references profiles.id
+              testId references test_contents.id OR aiGeneratedTests.id
+Attributes: testType, wpm, accuracy, timeSpent, completedAt, mistakes
+
+ENTITY 4: test_contents
+Primary Key: id (auto-generated)
+Attributes: text, difficulty, category, source, wordCount, timeLimit
+
+ENTITY 5: aiGeneratedTests
+Primary Key: id (auto-generated)
+Foreign Key: userId references profiles.id
+Attributes: text, prompt, difficulty, category, wordCount, isPublic
+
+ENTITY 6: leaderboard_all_time
+Primary Key: id (Firebase Auth UID)
+Foreign Key: id references profiles.id
+Attributes: displayName, bestWpm, bestAccuracy, testsCompleted, lastUpdated
+
+ENTITY 7: leaderboard_weekly
+Primary Key: id (Firebase Auth UID)
+Foreign Key: id references profiles.id
+Attributes: displayName, bestWpm, bestAccuracy, testsCompleted, weekStart
+
+ENTITY 8: leaderboard_daily
+Primary Key: id (Firebase Auth UID)
+Foreign Key: id references profiles.id
+Attributes: displayName, bestWpm, bestAccuracy, testsCompleted, date
+
+ENTITY 9: adminAuditLog
+Primary Key: id (auto-generated)
+Foreign Keys: adminUserId references adminUsers.userId
+              targetUserId references profiles.id
+Attributes: timestamp, action, changes, metadata, success
+
+ENTITY 10: adminUsers
+Primary Key: userId (Firebase Auth UID)
+Foreign Key: userId references profiles.id
+Attributes: email, preferences, createdAt, lastLoginAt
+
+ENTITY 11: generate_ai_test_limiter
+Primary Key: id (Firebase Auth UID)
+Foreign Key: id references profiles.id
+Attributes: requestCount, lastRequest, resetTime
+
+================================================================================
+RELATIONSHIPS
+================================================================================
+
+1. profiles ---(1:1)--- subscriptions
+   Label: "has subscription"
+   
+2. profiles ---(1:N)--- testResults
+   Label: "completes"
+   
+3. profiles ---(1:N)--- aiGeneratedTests
+   Label: "creates"
+   
+4. profiles ---(1:1)--- leaderboard_all_time
+   Label: "ranked in"
+   
+5. profiles ---(1:1)--- leaderboard_weekly
+   Label: "ranked in"
+   
+6. profiles ---(1:1)--- leaderboard_daily
+   Label: "ranked in"
+   
+7. profiles ---(1:1)--- generate_ai_test_limiter
+   Label: "limited by"
+   
+8. test_contents ---(1:N)--- testResults
+   Label: "used in"
+   
+9. aiGeneratedTests ---(1:N)--- testResults
+   Label: "used in"
+   
+10. adminUsers ---(1:N)--- adminAuditLog
+    Label: "performs"
+    
+11. profiles ---(1:1)--- adminUsers
+    Label: "may be"
+    Note: Not all profiles are admin users
+
+================================================================================
+LAYOUT REQUIREMENTS
+================================================================================
+
+Arrange entities in logical groups:
+
+TOP ROW (User Core):
+    [profiles] in center - this is the central entity
+
+SECOND ROW (User Extensions):
+    [subscriptions] - [generate_ai_test_limiter] - [adminUsers]
+
+THIRD ROW (Content):
+    [test_contents] - [aiGeneratedTests]
+
+FOURTH ROW (Results):
+    [testResults] in center
+
+BOTTOM ROW (Leaderboards):
+    [leaderboard_daily] - [leaderboard_weekly] - [leaderboard_all_time]
+
+SIDE (Administrative):
+    [adminAuditLog] connected to adminUsers
+
+================================================================================
+NOTATION LEGEND (include in diagram)
+================================================================================
+
+Include a small legend box showing:
+- Rectangle = Entity
+- Oval = Attribute  
+- Diamond = Relationship
+- PK = Primary Key
+- FK = Foreign Key
+- ||--|| = One to One
+- ||--<  = One to Many
+
+================================================================================
+OUTPUT FORMAT
+================================================================================
+
+Generate as a clean, professional diagram suitable for:
+- A4 paper size
+- Black and white printing
+- Bachelor's thesis appendix
+- Font: Times New Roman or similar serif font
+- Clear labels on all relationships
+- No overlapping lines
+
+Title: "Figure X. Entity-Relationship Diagram of ZenType Database"
+Source: "Source: compiled by author"
+------------
+Figure 9 ZenType Technology Stack
+Source: created by author using Nano Banana Pro 
+
+-------------REGENERATE the Technology Stack infographic with these CORRECTIONS:
+
+1. REMOVE Stripe completely - it's NOT implemented yet
+2. LAYER 3 should ONLY have: Google Gemini 2.0 Flash API (no Stripe)
+3. LAYER 4 DEV TOOLS should include:
+   - pnpm, Playwright MCP, ESLint, Git
+   - Zod, Prettier, VS Code, GitHub Copilot
+   - Firecrawl MCP, Gemini (for diagrams)
+4. STATS SIDEBAR: Change "17 Dependencies" to "40+ Dependencies"
+
+Keep everything else the same: 528 Pre-made Tests, 11 Firestore Collections, 5 User Roles, 2 Themes, 100% TypeScript.
+
+Caption: "Figure 10: ZenType Technology Stack Overview"
+Source: compiled by the author.
+-----------Figure 3 Level 0 Data Flow Diagram
+Source: made by the author using nano banana pro 
+---------------
+Create a professional Data Flow Diagram (DFD) Level 0 for a web application called "ZenType". This is for an academic thesis and must follow standard DFD notation (Gane-Sarson or Yourdon-DeMarco style).
+
+DIAGRAM SPECIFICATIONS:
+- Style: Professional technical diagram for university thesis
+- Use standard DFD notation:
+  - Rounded rectangles (or circles) for PROCESSES
+  - Open-ended rectangles for DATA STORES
+  - Rectangles for EXTERNAL ENTITIES
+  - Arrows for DATA FLOWS with labels
+- Colors: Blue for processes, green for data stores, orange for external entities
+- High resolution, 16:9 landscape format
+- All text clearly legible
+
+EXTERNAL ENTITIES (rectangles on edges):
+1. "User" (left side) - Guest, Registered, Premium users
+2. "Administrator" (bottom left) - Admin and Super Admin
+3. "Google Gemini API" (right side) - External AI service
+
+PROCESSES (rounded rectangles/circles, numbered):
+P1. "User Authentication" (center-left)
+    - Handles login, registration, session management
+    
+P2. "Test Management" (center)
+    - Handles test selection, loading, execution
+    
+P3. "AI Content Generation" (center-right)
+    - Handles communication with Gemini API
+    
+P4. "Results Processing" (bottom-center)
+    - Calculates WPM, accuracy, saves results
+    
+P5. "Leaderboard Management" (bottom-right)
+    - Updates rankings, retrieves leaderboard data
+    
+P6. "Admin Operations" (bottom-left)
+    - User management, analytics, audit logging
+
+DATA STORES (open-ended rectangles, labeled D1, D2, etc.):
+D1. "profiles" - User profile data
+D2. "testResults" - Completed test results
+D3. "test_contents" - Pre-made typing tests (528 tests)
+D4. "subscriptions" - User subscription tiers
+D5. "aiGeneratedTests" - AI-created test content
+D6. "leaderboard" - Rankings (daily/weekly/all-time)
+D7. "adminAuditLog" - Admin action history
+
+DATA FLOWS (arrows with labels):
+
+From User:
+- User → P1: "Login credentials"
+- User → P2: "Test selection (mode, difficulty)"
+- User → P2: "Keystroke input"
+
+To User:
+- P1 → User: "Auth status, profile data"
+- P2 → User: "Test content, real-time feedback"
+- P4 → User: "Final results (WPM, accuracy)"
+- P5 → User: "Leaderboard rankings"
+
+Internal Flows:
+- P1 ↔ D1: "Read/Write profile"
+- P1 ↔ D4: "Read subscription tier"
+- P2 → D3: "Fetch pre-made test"
+- P2 → P3: "AI generation request"
+- P3 → D5: "Store generated test"
+- P3 ↔ Gemini API: "Prompt / Generated text"
+- P2 → P4: "Raw test data"
+- P4 → D2: "Save test result"
+- P4 → D1: "Update user stats"
+- P4 → P5: "Check leaderboard qualification"
+- P5 ↔ D6: "Read/Update rankings"
+
+Admin Flows:
+- Administrator → P6: "Management commands"
+- P6 → Administrator: "User data, analytics"
+- P6 ↔ D1: "Read/Modify profiles"
+- P6 ↔ D4: "Modify subscriptions"
+- P6 → D7: "Log admin actions"
+
+Caption:
+"Figure 8: ZenType Data Flow Diagram (Level 0)"
+"Source: compiled by the author."
+
+Think carefully about DFD conventions: data flows should be labeled with what data moves (not actions), processes transform data, data stores are passive repositories. Ensure all external entities are outside the system boundary and all data stores are inside.
+-------------------
+Figure 10 ZenType Automated Deployment diagram .
+Source: created by author using Nano banana pro
+
+<!-- DIAGRAM GENERATION PROMPT FOR FIGURE 23:
+
+Create a professional deployment architecture diagram for ZenType using the following specifications:
+
+**DIAGRAM STYLE:**
+- Modern, clean design with rounded rectangles and clear icons
+- Use a dark or light professional color scheme (blues, grays, greens for success states)
+- Arrows showing data/request flow direction with labels
+- Group related components in dashed-border containers
+- Use recognizable icons: VS Code logo, GitHub logo, Firebase flame, Google Cloud icon, browser icon
+
+**LEFT SECTION - DEVELOPMENT ENVIRONMENT (Container: "Developer Workstation"):**
+┌─────────────────────────────────────────────────────────────────────┐
+│  VS Code IDE                                                        │
+│  ┌─────────────────┐    ┌─────────────────────────────────────────┐ │
+│  │ Frontend Code   │    │ Backend Code (functions/)               │ │
+│  │ (app/, lib/)    │    │ Cloud Functions, Firebase Admin SDK     │ │
+│  └────────┬────────┘    └────────────────┬──────────────────────┘ │
+│           │                              │                          │
+│           ▼                              ▼                          │
+│  ┌─────────────────┐         ┌─────────────────────────────────┐  │
+│  │ pnpm dev        │         │ firebase deploy --only functions │  │
+│  │ localhost:3000  │         │ (via Firebase CLI)               │  │
+│  └────────┬────────┘         └──────────────┬──────────────────┘  │
+└───────────┼─────────────────────────────────┼──────────────────────┘
+            │                                 │
+            ▼                                 │
+    ┌───────────────┐                        │
+    │ Local Testing │                        │
+    │ (Browser)     │                        │
+    └───────┬───────┘                        │
+            │                                 │
+            ▼                                 │
+**CENTER SECTION - VERSION CONTROL & CI/CD:**                │
+┌─────────────────────────────────────────────┐              │
+│  GitHub Repository                          │              │
+│  ┌─────────────────────────────────────────┐│              │
+│  │ Feature Branch → Pull Request → main   ││              │
+│  └─────────────────────────────────────────┘│              │
+└────────────────────┬────────────────────────┘              │
+                     │ Push to main                          │
+                     ▼                                        │
+┌─────────────────────────────────────────────┐              │
+│  Firebase App Hosting Rollout               │              │
+│  ┌─────────────────────────────────────────┐│              │
+│  │ 1. Trigger build                        ││              │
+│  │ 2. Install dependencies (pnpm)          ││              │
+│  │ 3. Build Next.js production bundle      ││              │
+│  │ 4. Deploy to Cloud Run                  ││              │
+│  └─────────────────────────────────────────┘│              │
+└────────────────────┬────────────────────────┘              │
+                     │                                        │
+                     ▼                                        │
+**RIGHT SECTION - GOOGLE CLOUD PLATFORM / FIREBASE (Container: "GCP Project: ZenType"):**
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                                                                             │
+│  ┌──────────────────────────────────────────────────────────────────────┐  │
+│  │ IAM & Permissions                                                    │  │
+│  │ ┌─────────────────────────────────────────────────────────────────┐ │  │
+│  │ │ firebase-app-hosting-compute@...gserviceaccount.com             │ │  │
+│  │ │ Roles: App Hosting Compute Runner, Developer Connect Read Token │ │  │
+│  │ └─────────────────────────────────────────────────────────────────┘ │  │
+│  │ ┌─────────────────────────────────────────────────────────────────┐ │  │
+│  │ │ firebase-adminsdk@...gserviceaccount.com                        │ │  │
+│  │ │ Roles: Cloud Functions Admin, Firestore Agent, Auth Admin      │ │  │
+│  │ └─────────────────────────────────────────────────────────────────┘ │  │
+│  └──────────────────────────────────────────────────────────────────────┘  │
+│                                                                             │
+│  ┌─────────────────┐   ┌─────────────────┐   ┌─────────────────────────┐  │
+│  │ Firebase App    │   │ Cloud Functions │   │ Firestore Database      │  │
+│  │ Hosting         │   │ (Node.js 18)    │   │ (NoSQL)                 │  │
+│  │ ────────────────│   │ ────────────────│   │ ────────────────────────│  │
+│  │ Production URL: │   │ • generateAiTest│   │ • profiles              │  │
+│  │ zentype--.      │   │ • updateLeader- │   │ • testResults           │  │
+│  │ europe-west4.   │   │   board         │   │ • test_contents         │  │
+│  │ hosted.app      │◄──│ • scheduledReset│◄──│ • leaderboard_*         │  │
+│  └────────┬────────┘   └────────┬────────┘   └─────────────────────────┘  │
+│           │                     │                         ▲                │
+│           │                     │                         │                │
+│           │                     ▼                         │                │
+│           │            ┌─────────────────┐               │                │
+│           │            │ Firebase Auth   │───────────────┘                │
+│           │            │ ────────────────│                                 │
+│           │            │ • Email/Password│                                 │
+│           │            │ • Google OAuth  │                                 │
+│           └────────────┤ • Custom Claims │                                 │
+│                        └─────────────────┘                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+                     │
+                     ▼
+**BOTTOM - END USER:**
+┌───────────────────────────────────────┐
+│  End User (Browser)                   │
+│  ┌─────────────────────────────────┐  │
+│  │ https://zentype--zentype-65eb3. │  │
+│  │ europe-west4.hosted.app         │  │
+│  └─────────────────────────────────┘  │
+└───────────────────────────────────────┘
+
+**ARROW LABELS:**
+- Developer → GitHub: "git push (feature branch)"
+- GitHub → App Hosting: "Automatic trigger on main merge"
+- App Hosting → IAM: "Requests permissions"
+- IAM → App Hosting: "Grants compute roles"
+- App Hosting → Hosting: "Deploys production build"
+- VS Code → Functions: "firebase deploy --only functions"
+- Functions ↔ Firestore: "Read/Write via Admin SDK"
+- Functions ↔ Auth: "Verify tokens, manage users"
+- Hosting → Auth: "Authentication requests"
+- Hosting → Functions: "HTTPS callable functions"
+- Hosting → End User: "Serves Next.js application"
+
+**COLOR CODING:**
+- Blue: Frontend/Hosting components
+- Orange: Firebase services (Auth, Firestore, Functions)
+- Green: Successful deployment flow arrows
+- Gray: GCP infrastructure (IAM, Cloud Run)
+- Purple: Development environment
+
+**ICONS TO USE:**
+- VS Code: Official VS Code blue icon
+- GitHub: GitHub Octocat or logo
+- Firebase: Orange flame icon
+- Google Cloud: GCP logo
+- Database: Cylinder icon for Firestore
+- Lock: For Auth service
+- Function: Lambda/function icon for Cloud Functions
+- Globe: For production URL
+- User: Person icon for end user
+
+**OUTPUT FORMAT:**
+- PNG or SVG at 1920x1080 resolution minimum
+- White or transparent background
+- All text legible at 100% zoom
+- Professional diagram suitable for academic thesis
+
+---------
+on my first generation it created a logo of vs code  in purple color which is just visual studio so I modify the prompt with just one extra word blue icon next to vs code
